@@ -9,11 +9,11 @@
 <meta property="og:title" content="Wordbound | Bryant Le">
 <meta property="og:description" content="A fantasy game for kids where spelling is how you attack and fixing grammar is how you defend.">
 <meta property="og:url" content="https://bryantle.net/wordbound.html">
-<meta property="og:image" content="https://bryantle.net/images/og-bryantle.png">
+<meta property="og:image" content="https://bryantle.net/images/og-wordbound.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bryantle.net/images/og-bryantle.png">
+<meta name="twitter:image" content="https://bryantle.net/images/og-wordbound.png">
 <title>Wordbound | Bryant Le</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C0532D'/%3E%3Ctext x='32' y='45' font-family='Georgia, serif' font-style='italic' font-weight='700' font-size='36' fill='%23FBF8F1' text-anchor='middle'%3Eb.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -193,16 +193,8 @@
   @media (prefers-reduced-motion: reduce) { dialog.lb[open] { animation: none; } .cs-flow img:hover, .cs-cover img:hover { transform: none; } }
 
   /* wordbound */
-  .wb-cover { background: #1E1D19; color: #FBF8F1; border-radius: 22px; padding: clamp(28px, 5vw, 64px); margin-bottom: 30px; display: grid; gap: 22px; }
-  .wb-kicker { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #CFC9BC; font-weight: 600; }
-  .wb-sentence { font-family: 'Newsreader', serif; font-size: clamp(28px, 4.6vw, 56px); line-height: 1.25; font-weight: 500; }
-  .wb-sentence s { color: #8E8A7E; text-decoration-color: #E0754F; text-decoration-thickness: 3px; }
-  .wb-sentence ins { text-decoration: none; color: #F2A07E; font-style: italic; }
-  .wb-bar { height: 8px; border-radius: 999px; background: rgba(251,248,241,0.14); overflow: hidden; }
-  .wb-bar span { display: block; height: 100%; width: 38%; background: #E0754F; border-radius: 999px; }
-  .wb-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 15px; color: #CFC9BC; }
-  .wb-pill { border: 1.5px solid #F2A07E; color: #F2A07E; font-weight: 600; padding: 6px 16px; border-radius: 999px; font-size: 14px; }
   .cs-cover.bw img { opacity: 0.96; }
+  .cs-flow video { display: block; width: 100%; height: auto; border-radius: 10px; background: #1E1D19; }
   .cs-cards.grid2 { grid-template-columns: 1fr 1fr; }
   @media (max-width: 560px) { .cs-cards.grid2 { grid-template-columns: 1fr; } }
 </style>
@@ -232,12 +224,7 @@
       <div><dt>Team</dt><dd>Bryant Le, Kristy Le, Matthew Nguyen<span class="sub">Typo Studios</span></dd></div>
       <div><dt>Tools</dt><dd>Figma<span class="sub">INFO 498, UW</span></dd></div>
     </dl>
-    <div class="wb-cover" role="img" aria-label="Illustration of the defend turn. An enemy attacks with the sentence Their going too the libary. The player fixes it to They're going to the library before the timer runs out and raises a shield.">
-      <p class="wb-kicker">Enemy turn &nbsp;/&nbsp; Fix the sentence</p>
-      <p class="wb-sentence"><s>Their</s> <ins>They&rsquo;re</ins> going <s>too</s> <ins>to</ins> the <s>libary</s> <ins>library</ins>.</p>
-      <div class="wb-bar"><span></span></div>
-      <div class="wb-row"><span>3 of 3 mistakes fixed</span><span class="wb-pill">Shield up</span></div>
-    </div>
+    <div class="cs-cover"><img decoding="async" src="images/wordbound/title.webp" width="1600" height="900" alt="Wordbound title art. A yellow train with Word Bound painted on its cars and the tagline Spell it out."></div>
   </section>
 
   <section class="cs-sec">
@@ -246,6 +233,7 @@
       <p class="cs-lead">Lots of kids hate spelling because it feels like a test. We wanted it to feel like a superpower.</p>
       <p>In Wordbound, magic comes from words. A gang of living typos called the Spellacons steals the village&rsquo;s magic dictionary, and every spell goes dark. Every spell except Robin&rsquo;s. Robin can feel the magic inside words but can&rsquo;t spell, and has spent years hiding mistakes behind jokes.</p>
       <p>To get the dictionary back, Robin rides the Reading Express with Cheese, a sarcastic conductor cat, and fights the Spellacons region by region. The final boss is Errata, who was banished from the village long ago for misspelling a word. Robin&rsquo;s arc is our message. Mistakes aren&rsquo;t something to hide. They&rsquo;re how you get better.</p>
+      <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/characters.webp" width="1600" height="900" alt="Character lineup. Cheese the mentor cat, Robin the hero in a blue wizard hat, and Boarius, a Spellacon boar."></div><figcaption class="cs-cap"><b>The cast.</b> Cheese the mentor, Robin the hero, and Boarius, the first Spellacon you fight.</figcaption></figure>
     </div>
   </section>
 
@@ -296,19 +284,33 @@
   </section>
 
   <section class="cs-sec">
-    <header><p class="cs-num">(05)</p><h2>Mechanics</h2></header>
+    <header><p class="cs-num">(05)</p><h2>Watch the demo</h2></header>
     <div class="cs-body">
-      <div class="cs-cards">
-        <div class="cs-card"><span class="k">01</span><h3>Spell to attack</h3><p>On Robin&rsquo;s turn you spell words to deal damage. Cast a verb like &ldquo;annihilate&rdquo; or summon a noun with an adjective, like a &ldquo;pungent marinade.&rdquo; Harder words hit harder. Enemies drop hints about their weakness, and the right word lands a critical hit.</p></div>
-        <div class="cs-card"><span class="k">02</span><h3>Correct to defend</h3><p>On the enemy&rsquo;s turn, the Spellacon attacks with a sentence full of mistakes. Fix them all before the timer runs out to raise a shield. Run out of time and Robin takes damage.</p></div>
-        <div class="cs-card"><span class="k">03</span><h3>The spellbook grows</h3><p>Every page you collect adds words to Robin&rsquo;s spellbook. More words means more attacks, so learning is how Robin gets stronger.</p></div>
+      <p>One full fight against Boarius, from the first taunt to the end screen.</p>
+      <div class="cs-flow"><video controls playsinline preload="metadata" poster="images/wordbound/demo-poster.webp" width="1280" height="720" aria-label="Wordbound gameplay demo"><source src="video/wordbound-demo.mp4" type="video/mp4"></video></div>
+      <p class="cs-cap"><b>Gameplay demo.</b> Animated by Matthew Nguyen. About a minute long.</p>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <header><p class="cs-num">(06)</p><h2>One battle, start to finish</h2></header>
+    <div class="cs-body">
+      <p>Every fight runs on two turns. On yours, you spell words to attack. On the enemy&rsquo;s, you fix its broken sentence to defend. Every page you win adds words to Robin&rsquo;s spellbook, so learning is how Robin gets stronger.</p>
+      <div class="cs-shots">
+        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/1-hint.webp" width="1600" height="900" alt="Player turn. Cheese comments on Boarius's nose and hints to use something stinky."></div><figcaption class="cs-cap"><b>1. Read the hint.</b> Cheese points at Boarius&rsquo;s big nose and says to find something real stinky. That&rsquo;s the weakness.</figcaption></figure>
+        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/2-spell.webp" width="1600" height="900" alt="The spellbook keyboard opens and the player types Pungent beverage."></div><figcaption class="cs-cap"><b>2. Spell it.</b> The spellbook opens as a keyboard. You type an adjective and a noun, like &ldquo;pungent beverage.&rdquo;</figcaption></figure>
+        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/3-crit.webp" width="1600" height="900" alt="Critical hit on Boarius, who yells OINK."></div><figcaption class="cs-cap"><b>3. Crit it.</b> Match the weakness and you land a critical hit. Harder words hit harder.</figcaption></figure>
+        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/4-incoming.webp" width="1600" height="900" alt="Enemy turn. Boarius attacks with a sentence full of spelling mistakes."></div><figcaption class="cs-cap"><b>4. Incoming.</b> Boarius attacks with a sentence full of spelling and grammar mistakes.</figcaption></figure>
+        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/5-fix.webp" width="1600" height="900" alt="The player fixes the enemy's sentence on the keyboard with a timer running."></div><figcaption class="cs-cap"><b>5. Fix it.</b> You get 30 seconds to fix every mistake and raise a shield. Run out of time and Robin takes the hit.</figcaption></figure>
+        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/6-defeated.webp" width="1600" height="900" alt="Boarius defeated with an empty health bar."></div><figcaption class="cs-cap"><b>6. Defeated.</b> Boarius goes down and admits he got seasoned.</figcaption></figure>
+        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/7-summary.webp" width="1600" height="900" alt="Battle summary screen with words learned, battle stats, and rewards including a recovered dictionary page."></div><figcaption class="cs-cap"><b>7. What you learned.</b> The summary shows new words, your accuracy, and the dictionary page you recovered. Cheese adds a backhanded compliment.</figcaption></figure>
       </div>
       <p class="cs-note">Hints stop kids from spamming one easy word. If they get stuck, Cheese steps in with a clue.</p>
     </div>
   </section>
 
   <section class="cs-sec">
-    <header><p class="cs-num">(06)</p><h2>Design pillars</h2></header>
+    <header><p class="cs-num">(07)</p><h2>Design pillars</h2></header>
     <div class="cs-body">
       <div class="cs-cards grid2">
         <div class="cs-card"><span class="k">01</span><h3>Mistakes are okay</h3><p>Nothing punishes being wrong. A missed word just means trying again.</p></div>
@@ -320,21 +322,21 @@
   </section>
 
   <section class="cs-sec">
-    <header><p class="cs-num">(07)</p><h2>My role</h2></header>
+    <header><p class="cs-num">(08)</p><h2>My role</h2></header>
     <div class="cs-body">
       <p>I did most of the UI/UX design. Kristy drew the characters and most of the visuals, and Matthew animated the gameplay demo.</p>
-      <p>The defend turn needs the most care. A 7 year old has to read a sentence, spot every mistake, and fix it under a timer. The timer adds pressure, but a miss only costs a little health. That&rsquo;s the &ldquo;mistakes are okay&rdquo; pillar showing up in the UI.</p>
+      <p>The defend turn needs the most care. A 7 year old has to read a sentence, spot every mistake, and fix it in 30 seconds. The timer adds pressure, but a miss only costs a little health. That&rsquo;s the &ldquo;mistakes are okay&rdquo; pillar showing up in the UI.</p>
     </div>
   </section>
 
   <section class="cs-sec">
-    <header><p class="cs-num">(08)</p><h2>What I learned</h2></header>
+    <header><p class="cs-num">(09)</p><h2>What I learned</h2></header>
     <div class="cs-body">
       <div class="cs-two">
         <div class="cs-card"><h3>From the pivot</h3><ul><li>Killing a project you like is a design decision.</li><li>Start with the problem, then find the mechanic.</li><li>A message stuck on top never feels real.</li></ul></div>
         <div class="cs-card"><h3>From Wordbound</h3><ul><li>The system is the message.</li><li>Know exactly who you&rsquo;re designing for.</li><li>Kids can tell when a game is homework.</li></ul></div>
       </div>
-      <p class="cs-note">This project is a work in progress. Screens and the gameplay demo are coming soon, and I&rsquo;ll update this page after playtesting.</p>
+      <p class="cs-note">This project is a work in progress. More regions and Spellacons are on the way, and I&rsquo;ll update this page after playtesting.</p>
     </div>
   </section>
 

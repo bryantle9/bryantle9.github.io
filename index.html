@@ -269,16 +269,7 @@
   .logo .yr { font-family: 'Work Sans', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; color: var(--ink-soft); margin-left: 8px; vertical-align: 3px; }
   @media (max-width: 520px) { .logo { font-size: 19px; } .logo .yr { display: none; } }
   @media (max-width: 400px) { .nav-links a[href$="#about"] { display: none; } }
-  .wb-banner { background: #1E1D19; }
-  .wb-mini { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(22px, 4vw, 48px); color: #FBF8F1; transition: transform 0.4s ease; }
-  .wb-banner:hover .wb-mini { transform: scale(1.02); }
-  .wb-mini-k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #CFC9BC; font-weight: 600; }
-  .wb-mini-s { font-family: 'Newsreader', serif; font-size: clamp(24px, 3.2vw, 42px); line-height: 1.25; font-weight: 500; }
-  .wb-mini-s s { color: #8E8A7E; text-decoration-color: #E0754F; text-decoration-thickness: 3px; }
-  .wb-mini-s ins { text-decoration: none; color: #F2A07E; font-style: italic; }
-  .wb-mini-bar { display: block; height: 7px; border-radius: 999px; background: rgba(251,248,241,0.14); overflow: hidden; }
-  .wb-mini-bar span { display: block; height: 100%; width: 38%; background: #E0754F; }
-  @media (prefers-reduced-motion: reduce) { .wb-mini { transition: none; } }
+  .wb-banner { background: #fff; }
 </style>
 </head>
 <body>
@@ -417,11 +408,7 @@
 
   <div class="project reveal stagger">
     <a class="bw-banner wb-banner" href="wordbound.html" aria-label="Read the Wordbound case study">
-      <div class="wb-mini" aria-hidden="true">
-        <span class="wb-mini-k">Enemy turn / Fix the sentence</span>
-        <span class="wb-mini-s"><s>Their</s> <ins>They&rsquo;re</ins> going <s>too</s> <ins>to</ins> the <s>libary</s> <ins>library</ins>.</span>
-        <span class="wb-mini-bar"><span></span></span>
-      </div>
+      <img src="images/wordbound/title-card.webp" width="1500" height="900" alt="Wordbound title art, a yellow train with Word Bound painted on its cars and the tagline Spell it out">
     </a>
     <div class="project-info">
       <h3 class="p-title serif" style="view-transition-name: wb-title">Wordbound</h3>
