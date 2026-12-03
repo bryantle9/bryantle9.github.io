@@ -165,6 +165,18 @@
   .lb .lb-count { position: fixed; top: 32px; left: 24px; color: #CFC9BC; font-size: 14px; letter-spacing: 0.08em; }
   @media (max-width: 640px) { .lb .lb-prev, .lb .lb-next { top: auto; bottom: 20px; transform: none; } }
   @media (prefers-reduced-motion: reduce) { dialog.lb[open] { animation: none; } .cs-flow img:hover, .cs-cover img:hover { transform: none; } }
+  /* sea salt cream sketch */
+  .ssc { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 10px 0 14px; }
+  .ssc-card { background: #F1EBE0; border-radius: 20px; padding: 24px; }
+  .ssc-tag { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 14px; display: block; }
+  .ssc-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ssc-name { font-weight: 600; font-size: 16px; flex: 1 1 130px; }
+  .ssc-unit { display: block; font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .ssc-step { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 6px; font-size: 15px; white-space: nowrap; }
+  .ssc-step b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--cream); font-weight: 600; }
+  .ssc-step .v { min-width: 18px; text-align: center; font-weight: 600; }
+  .ssc-note { font-size: 15px; color: #3A3832; margin-top: 14px; }
+  @media (max-width: 860px) { .ssc { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -254,7 +266,30 @@
   </section>
 
   <section class="cs-sec">
-    <header><p class="cs-num">(06)</p><h2>What's next</h2></header>
+    <header><p class="cs-num">(06)</p><h2>A problem I&rsquo;m still solving</h2></header>
+    <div class="cs-body">
+      <p class="cs-lead">Guests keep getting double the Sea Salt Cream. Not because the kitchen messes up. Because the menu does.</p>
+      <p>Every Sea Salt Cream order comes with two. When guests mark &ldquo;1,&rdquo; they think they&rsquo;re getting one, and then two show up. The number counts orders, but guests read it as cups. I see this on shift and haven&rsquo;t found a fix I&rsquo;m happy with yet. Here&rsquo;s where I&rsquo;m starting.</p>
+      <div class="ssc" role="img" aria-label="Sketch comparing two quantity controls. Today the item shows Sea Salt Cream with a stepper set to 1, and guests expect one cup but get two. The idea labels the item 2 per order and the stepper reads 1 order, 2 cups.">
+        <div class="ssc-card"><span class="ssc-tag">Today</span>
+          <div class="ssc-item"><span class="ssc-name">Sea Salt Cream</span><span class="ssc-step"><b>&minus;</b><span class="v">1</span><b>+</b></span></div>
+          <p class="ssc-note">Guest expects 1 cup. Two arrive.</p></div>
+        <div class="ssc-card"><span class="ssc-tag">The idea</span>
+          <div class="ssc-item"><span class="ssc-name">Sea Salt Cream<span class="ssc-unit">2 per order</span></span><span class="ssc-step"><b>&minus;</b><span class="v">1 order &middot; 2 cups</span><b>+</b></span></div>
+          <p class="ssc-note">The guest sees what they&rsquo;re getting before they tap.</p></div>
+      </div>
+      <p class="cs-cap"><b>Sketch, not final.</b> I&rsquo;ll design and test this properly in Figma.</p>
+      <div class="cs-cards">
+        <div class="cs-card"><span class="k">01</span><h3>Name the unit</h3><p>&ldquo;2 per order&rdquo; goes right under the dish name, not in fine print.</p></div>
+        <div class="cs-card"><span class="k">02</span><h3>Count what they get</h3><p>The stepper says &ldquo;1 order &middot; 2 cups,&rdquo; so the mistake gets caught at the tap.</p></div>
+        <div class="cs-card"><span class="k">03</span><h3>Back it up</h3><p>Show two cups in the photo, and list &ldquo;2 cups&rdquo; on the review screen before it goes to the server.</p></div>
+      </div>
+      <p>The open question is whether guests read any of it. Testing with real guests will tell me which fix actually changes what they order.</p>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <header><p class="cs-num">(07)</p><h2>What's next</h2></header>
     <div class="cs-body">
       <div class="cs-two">
         <div class="cs-card"><h3>Next steps</h3><ul><li>Test the flow with coworkers and a few guests, and see where they hesitate.</li><li>Compare how often orders go wrong on paper vs digital.</li><li>Let guests add items mid meal without starting over.</li></ul></div>
