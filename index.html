@@ -269,6 +269,16 @@
   .logo .yr { font-family: 'Work Sans', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; color: var(--ink-soft); margin-left: 8px; vertical-align: 3px; }
   @media (max-width: 520px) { .logo { font-size: 19px; } .logo .yr { display: none; } }
   @media (max-width: 400px) { .nav-links a[href$="#about"] { display: none; } }
+  .wb-banner { background: #1E1D19; }
+  .wb-mini { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(22px, 4vw, 48px); color: #FBF8F1; transition: transform 0.4s ease; }
+  .wb-banner:hover .wb-mini { transform: scale(1.02); }
+  .wb-mini-k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #CFC9BC; font-weight: 600; }
+  .wb-mini-s { font-family: 'Newsreader', serif; font-size: clamp(24px, 3.2vw, 42px); line-height: 1.25; font-weight: 500; }
+  .wb-mini-s s { color: #8E8A7E; text-decoration-color: #E0754F; text-decoration-thickness: 3px; }
+  .wb-mini-s ins { text-decoration: none; color: #F2A07E; font-style: italic; }
+  .wb-mini-bar { display: block; height: 7px; border-radius: 999px; background: rgba(251,248,241,0.14); overflow: hidden; }
+  .wb-mini-bar span { display: block; height: 100%; width: 38%; background: #E0754F; }
+  @media (prefers-reduced-motion: reduce) { .wb-mini { transition: none; } }
 </style>
 </head>
 <body>
@@ -290,7 +300,7 @@
   <div class="hero-inner reveal stagger">
     <div class="hero-meta"><span>UX design and research</span><span>Informatics &middot; University of Washington &middot; Seattle</span></div>
     <h1 class="headline serif">I design for the moments <span class="soft">people get stuck.</span></h1>
-    <p class="lede">I'm Bryant. I watch where people get stuck, then design the fix. So far that's a five language ordering menu and a detective game I'm leading with two teammates.</p>
+    <p class="lede">I'm Bryant. I watch where people get stuck, then design the fix. So far that's a five language ordering menu and a spelling game for kids I'm building with two teammates.</p>
     <div class="hero-ctas"><a class="cta" href="#work">See my work</a><a class="cta ghost" href="contact.html">Get in touch</a></div>
   </div>
 </section>
@@ -406,17 +416,21 @@
   </div>
 
   <div class="project reveal stagger">
-    <a class="bw-banner" href="by-witness.html" aria-label="Read the By Witness case study">
-      <img src="images/by-witness/reveal.webp" alt="By Witness reveal screen, the player's sketch stamped Wrong Face next to the real robber">
+    <a class="bw-banner wb-banner" href="wordbound.html" aria-label="Read the Wordbound case study">
+      <div class="wb-mini" aria-hidden="true">
+        <span class="wb-mini-k">Enemy turn / Fix the sentence</span>
+        <span class="wb-mini-s"><s>Their</s> <ins>They&rsquo;re</ins> going <s>too</s> <ins>to</ins> the <s>libary</s> <ins>library</ins>.</span>
+        <span class="wb-mini-bar"><span></span></span>
+      </div>
     </a>
     <div class="project-info">
-      <h3 class="p-title serif" style="view-transition-name: bw-title">By Witness</h3>
+      <h3 class="p-title serif" style="view-transition-name: wb-title">Wordbound</h3>
       <div class="tags">
         <span class="tag">Game Design</span>
         <span class="tag">UI/UX</span>
       </div>
-      <p class="p-desc">A story driven game about a sketch artist in a corrupt Old West town. One leading question can put an innocent man on a wanted poster. I led a team of three and designed the core mechanics in Figma.</p>
-      <a class="p-link" href="by-witness.html">Read the case study &rarr;</a>
+      <p class="p-desc">A fantasy game for kids 7 to 10 where spelling is how you attack and fixing grammar is how you defend. It started as a detective game called By Witness until we killed it and started over. I designed most of the UI/UX in Figma.</p>
+      <a class="p-link" href="wordbound.html">Read the case study &rarr;</a>
     </div>
   </div>
 </section>
@@ -424,7 +438,7 @@
 <section id="about">
   <div class="about-grid reveal stagger">
     <div class="about-side"><p class="sec-num">02 &middot; About</p><p class="say-it">Bryant Le <span>[BRY-ant LEY]</span></p></div>
-    <p class="about-statement">I pay attention to where people get stuck. <span class="soft">Four years in food service taught me to read a room fast. Running the budget for a campus club taught me to plan around real numbers. Leading a game team taught me to make the call. Testing my designs with real people is next.</span></p>
+    <p class="about-statement">I pay attention to where people get stuck. <span class="soft">Four years in food service taught me to read a room fast. Running the budget for a campus club taught me to plan around real numbers. Scrapping a game we liked and starting over taught me to make the call. Testing my designs with real people is next.</span></p>
     <dl class="about-facts">
       <div><dt>Studying</dt><dd>BS Informatics</dd></div>
       <div><dt>Graduating</dt><dd>June 2028</dd></div>
