@@ -268,11 +268,17 @@
   .logo { font-family: 'Newsreader', serif; font-weight: 700; font-size: 25px; text-decoration: none; white-space: nowrap; letter-spacing: -0.005em; }
   .logo .yr { font-family: 'Work Sans', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; color: var(--ink-soft); margin-left: 8px; vertical-align: 3px; }
   @media (max-width: 520px) { .logo { font-size: 19px; } .logo .yr { display: none; } }
-  @media (max-width: 400px) { .nav-links a[href$="about.html"] { display: none; } }
   .wb-banner { background: #fff; }
   .about-more { grid-column: 2; font-size: 16px; font-weight: 500; }
   .about-more a { text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 760px) { .about-more { grid-column: 1; } }
+  /* clean hero */
+  #hero { min-height: 0; padding: 110px 5vw 90px; }
+  #hero .hero-inner { max-width: 1440px; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 22px; }
+  h1.headline { max-width: none; font-size: clamp(44px, 6vw, 84px); line-height: 1.02; margin: 0 0 22px; }
+  #hero .lede { font-size: clamp(19px, 1.8vw, 23px); max-width: 40ch; margin-bottom: 34px; }
+  @media (max-width: 760px) { #hero { padding: 60px 5vw 64px; } }
 </style>
 </head>
 <body>
@@ -283,19 +289,14 @@
   <div class="nav-links">
     <a href="#work">work</a>
     <a href="about.html">about</a>
-    <a href="resume.html" id="resume-link">resume</a>
-    <a class="nav-cta" href="contact.html">contact me</a>
   </div>
 </nav>
 
 <section id="hero">
-  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="grain"></div>
   <div class="hero-inner reveal stagger">
-    <div class="hero-meta"><span>UX design and research</span><span>Informatics &middot; University of Washington &middot; Seattle</span></div>
-    <h1 class="headline serif">I design for the moments <span class="soft">people get stuck.</span></h1>
-    <p class="lede">I'm Bryant. I watch where people get stuck, then design the fix. So far that's a five language ordering menu and a spelling game for kids I'm building with two teammates.</p>
-    <div class="hero-ctas"><a class="cta" href="#work">See my work</a><a class="cta ghost" href="contact.html">Get in touch</a></div>
+    <h1 class="headline serif">Hi, I&rsquo;m Bryant Le</h1>
+    <p class="lede">UX Designer &middot; Informatics Student @ UW Seattle</p>
+    <div class="hero-ctas"><a class="cta" href="#work">See my work</a><a class="cta ghost" href="about.html#say-hi">Get in touch</a></div>
   </div>
 </section>
 
@@ -449,7 +450,7 @@
 
 <footer id="footer">
   <div class="end serif">Looking for a UX or data intern for summer 2027?</div>
-  <a class="cta" href="contact.html">Get in touch</a>
+  <a class="cta" href="about.html#say-hi">Get in touch</a>
   <br>
   <a class="email" href="mailto:bryant.le9@outlook.com" id="email-link">bryant.le9@outlook.com</a>
   <br>
