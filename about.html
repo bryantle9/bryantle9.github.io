@@ -228,6 +228,10 @@
   .tk dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
   .tk dd { font-size: 17px; }
   @media (max-width: 600px) { .tk div { grid-template-columns: 1fr; gap: 4px; } }
+  .ab-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: center; }
+  .ab-photo { margin: 0; }
+  .ab-photo img { display: block; width: 100%; max-width: 420px; height: auto; margin-left: auto; border-radius: 22px; border: none; }
+  @media (max-width: 860px) { .ab-top { grid-template-columns: 1fr; gap: 32px; } .ab-photo { order: -1; } .ab-photo img { max-width: 300px; margin: 0; } }
 </style>
 </head>
 <body>
@@ -244,6 +248,8 @@
 
 <main id="main">
   <section class="cs-hero">
+    <div class="ab-top">
+    <div class="ab-intro">
     <h1 class="cs-title">About</h1>
     <p class="cs-one">I grew up on games and tech. Now I want to learn how they&rsquo;re made.</p>
     <p class="ab-say">Bryant Le <span>[BRY-ant LEY]</span></p>
@@ -251,6 +257,9 @@
       <a class="primary" href="resume.html">View resume</a>
       <a href="https://www.linkedin.com/in/le-bryant" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:bryant.le9@outlook.com">Email me</a>
+    </div>
+    </div>
+    <figure class="ab-photo"><img src="images/bryant.webp" width="960" height="1200" alt="Bryant Le smiling in a red áo dài with a gold embroidered dragon, in front of a wood wall."></figure>
     </div>
     <dl class="cs-facts">
       <div><dt>Studying</dt><dd>BS Informatics<span class="sub">UW Information School</span></dd></div>
@@ -299,18 +308,6 @@
         <div><dt>Data and code</dt><dd>Excel, R, Claude Code, Java (learning)</dd></div>
         <div><dt>Everyday</dt><dd>GitHub Pages, Word, PowerPoint, Outlook, Google Slides</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section class="cs-sec" id="say-hi">
-    <header><p class="cs-num">(05)</p><h2>Say hi</h2></header>
-    <div class="cs-body">
-      <p class="cs-lead">I&rsquo;m looking for UX internships for summer 2027.</p>
-      <p>Email is the best way to reach me. I&rsquo;m also on LinkedIn.</p>
-      <div class="ab-btns">
-        <a class="primary" href="mailto:bryant.le9@outlook.com">bryant.le9@outlook.com</a>
-        <a href="https://www.linkedin.com/in/le-bryant" target="_blank" rel="noopener">linkedin.com/in/le-bryant</a>
-      </div>
     </div>
   </section>
 </main>
