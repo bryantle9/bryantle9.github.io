@@ -273,8 +273,8 @@
   .about-more a { text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 760px) { .about-more { grid-column: 1; } }
   /* clean hero */
-  #hero { min-height: 0; padding: 110px 5vw 90px; }
-  #hero .hero-inner { max-width: 1440px; }
+  #hero { min-height: 0; padding: 110px 5vw 90px; max-width: 1440px; margin: 0 auto; }
+  #hero .hero-inner { max-width: none; }
   .hero-eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 22px; }
   h1.headline { max-width: none; font-size: clamp(44px, 6vw, 84px); line-height: 1.02; margin: 0 0 22px; }
   #hero .lede { font-size: clamp(19px, 1.8vw, 23px); max-width: 40ch; margin-bottom: 34px; }
@@ -295,7 +295,7 @@
 
 <section id="hero">
   <div class="hero-inner reveal stagger">
-    <h1 class="headline serif">Hi, I&rsquo;m Bryant Le</h1>
+    <h1 class="headline serif">Hi, I&rsquo;m Bryant</h1>
     <p class="lede">UI/UX Designer &middot; Informatics Student @ UW Seattle</p>
     <div class="hero-ctas"><a class="cta" href="#work">See my work</a><a class="cta ghost" href="mailto:bryant.le9@outlook.com">Get in touch</a></div>
   </div>
