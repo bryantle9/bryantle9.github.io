@@ -201,6 +201,20 @@
   .cs-flow video { display: block; width: 100%; height: auto; border-radius: 10px; background: #1E1D19; }
   .cs-cards.grid2 { grid-template-columns: 1fr 1fr; }
   @media (max-width: 560px) { .cs-cards.grid2 { grid-template-columns: 1fr; } }
+
+  /* on this page jump links */
+  .cs-toc { position: sticky; top: var(--navh, 88px); z-index: 40; background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 0; }
+  .cs-toc ol { list-style: none; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; padding: 10px 0; }
+  @media (max-width: 1100px) { .cs-toc ol { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); } }
+  .cs-toc ol::-webkit-scrollbar { display: none; }
+  .cs-toc .lbl { display: none; }
+  .cs-toc a { display: block; white-space: nowrap; font-size: 14px; color: var(--ink-soft); text-decoration: none; padding: 6px 10px; border-radius: 999px; transition: background .15s, color .15s; }
+  .cs-toc a:hover { color: var(--ink); background: #F1EBE0; }
+  .cs-toc a.on { color: var(--cream); background: var(--ink); }
+  .cs-sec { scroll-margin-top: calc(var(--navh, 88px) + 56px); }
+  .cs-sec > header { top: calc(var(--navh, 88px) + 80px); }
+  .cs-toc + .cs-sec { border-top: none; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
@@ -232,7 +246,9 @@
     <div class="cs-cover"><img decoding="async" src="images/wordbound/title.webp?v=2" width="1600" height="900" alt="Wordbound logo. Gold block letters with a small train running through them and the tagline Spell it out, on a cream card over a painted forest."></div>
   </section>
 
-  <section class="cs-sec">
+  <div class="cs-toc" role="navigation" aria-label="On this page"><ol><li><a href="#overview">Overview</a></li><li><a href="#where-it-started">Where it started</a></li><li><a href="#who-its-for">Who it's for</a></li><li><a href="#the-world">The world</a></li><li><a href="#core-loop">Core loop</a></li><li><a href="#watch-the-demo">Demo</a></li><li><a href="#one-battle-start-to-finish">One battle</a></li><li><a href="#how-it-grows">How it grows</a></li><li><a href="#designing-the-ui">Designing the UI</a></li><li><a href="#design-pillars">Design pillars</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></div>
+
+  <section class="cs-sec" id="overview">
     <header><p class="cs-num">(01)</p><h2>Overview</h2></header>
     <div class="cs-body">
       <p class="cs-lead">Lots of kids hate spelling because it feels like a test. We wanted it to feel like a superpower.</p>
@@ -245,7 +261,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="where-it-started">
     <header><p class="cs-num">(02)</p><h2>Where it started</h2></header>
     <div class="cs-body">
       <p class="cs-lead">Wordbound didn&rsquo;t start as Wordbound. It started as a detective game in the Old West.</p>
@@ -262,7 +278,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="who-its-for">
     <header><p class="cs-num">(03)</p><h2>Who it's for</h2></header>
     <div class="cs-body">
       <p>Kids 7 to 10 in grade school, playing on PC. That&rsquo;s when they build spelling and grammar skills and decide whether they like reading and writing at all. The battles are light fantasy with no gore, so we pitched it as Rated E.</p>
@@ -274,7 +290,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="the-world">
     <header><p class="cs-num">(04)</p><h2>The world</h2></header>
     <div class="cs-body">
       <p class="cs-lead">The world is the message too. The village threw its mistakes away instead of fixing them, and those words came back as monsters.</p>
@@ -286,7 +302,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="core-loop">
     <header><p class="cs-num">(05)</p><h2>Core loop</h2></header>
     <div class="cs-body">
       <div class="loop" role="img" aria-label="Core loop. In every region you ride the Phantom Express, explore the region, battle the Spellacon, and collect the page. Then you move to a harder region. After every page is back, you face Errata.">
@@ -303,7 +319,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="watch-the-demo">
     <header><p class="cs-num">(06)</p><h2>Watch the demo</h2></header>
     <div class="cs-body">
       <p>One full fight against Boarius, from the first taunt to the end screen.</p>
@@ -312,7 +328,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="one-battle-start-to-finish">
     <header><p class="cs-num">(07)</p><h2>One battle, start to finish</h2></header>
     <div class="cs-body">
       <p>Every fight runs on two turns. On yours, you spell words to attack. On the enemy&rsquo;s, you fix its broken sentence to defend. Every page you win adds words to Robin&rsquo;s spellbook, so learning is how Robin gets stronger.</p>
@@ -329,7 +345,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="how-it-grows">
     <header><p class="cs-num">(08)</p><h2>How it grows</h2></header>
     <div class="cs-body">
       <p>The point is to get kids to reach for harder words on their own. So we made harder words worth more.</p>
@@ -343,7 +359,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="designing-the-ui">
     <header><p class="cs-num">(09)</p><h2>Designing the UI</h2></header>
     <div class="cs-body">
       <p class="cs-lead">Our players are 7. They should be thinking about spelling, not menus.</p>
@@ -360,7 +376,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="design-pillars">
     <header><p class="cs-num">(10)</p><h2>Design pillars</h2></header>
     <div class="cs-body">
       <div class="cs-cards grid2">
@@ -372,7 +388,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="what-i-learned">
     <header><p class="cs-num">(11)</p><h2>What I learned</h2></header>
     <div class="cs-body">
       <div class="cs-two">
@@ -417,6 +433,26 @@
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   let x0 = null; lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+</script>
+<script>
+(function () {
+  var toc = document.querySelector('.cs-toc'); if (!toc) return;
+  var siteNav = document.querySelector('body > nav');
+  function setNavH() { if (siteNav) document.documentElement.style.setProperty('--navh', siteNav.offsetHeight + 'px'); }
+  setNavH(); window.addEventListener('resize', setNavH);
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var list = toc.querySelector('ol'), current = null;
+  function update() {
+    var line = (siteNav ? siteNav.offsetHeight : 88) + toc.offsetHeight + 40, idx = -1;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].getBoundingClientRect().top <= line) idx = i; }
+    if (idx === current) return; current = idx;
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (idx >= 0) { var a = links[idx]; var l = a.offsetLeft - list.offsetLeft, r = l + a.offsetWidth;
+      if (l < list.scrollLeft || r > list.scrollLeft + list.clientWidth) list.scrollTo({ left: l - 24, behavior: 'smooth' }); }
+  }
+  window.addEventListener('scroll', update, { passive: true }); update();
 })();
 </script>
 </body>

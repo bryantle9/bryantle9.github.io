@@ -177,6 +177,20 @@
   .ssc-step .v { min-width: 18px; text-align: center; font-weight: 600; }
   .ssc-note { font-size: 15px; color: #3A3832; margin-top: 14px; }
   @media (max-width: 860px) { .ssc { grid-template-columns: 1fr; } }
+
+  /* on this page jump links */
+  .cs-toc { position: sticky; top: var(--navh, 88px); z-index: 40; background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 0; }
+  .cs-toc ol { list-style: none; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; padding: 10px 0; }
+  @media (max-width: 1100px) { .cs-toc ol { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); } }
+  .cs-toc ol::-webkit-scrollbar { display: none; }
+  .cs-toc .lbl { display: none; }
+  .cs-toc a { display: block; white-space: nowrap; font-size: 14px; color: var(--ink-soft); text-decoration: none; padding: 6px 10px; border-radius: 999px; transition: background .15s, color .15s; }
+  .cs-toc a:hover { color: var(--ink); background: #F1EBE0; }
+  .cs-toc a.on { color: var(--cream); background: var(--ink); }
+  .cs-sec { scroll-margin-top: calc(var(--navh, 88px) + 56px); }
+  .cs-sec > header { top: calc(var(--navh, 88px) + 80px); }
+  .cs-toc + .cs-sec { border-top: none; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
@@ -208,7 +222,9 @@
     <div class="cs-cover"><img class="" loading="lazy" decoding="async" src="images/the-ticket/all-screens.webp" width="2400" height="918" alt="All five screens of the digital menu side by side: language selection, appetizers, wontons, review order, and order submitted."></div>
   </section>
 
-  <section class="cs-sec">
+  <div class="cs-toc" role="navigation" aria-label="On this page"><ol><li><a href="#overview">Overview</a></li><li><a href="#the-issue">The issue</a></li><li><a href="#research">Research</a></li><li><a href="#the-product">The product</a></li><li><a href="#the-flow">The flow</a></li><li><a href="#a-problem-im-still-solving">Still solving</a></li><li><a href="#whats-next">What's next</a></li></ol></div>
+
+  <section class="cs-sec" id="overview">
     <header><p class="cs-num">(01)</p><h2>Overview</h2></header>
     <div class="cs-body">
       <p class="cs-lead">I started this project during the 2026 World Cup, when Seattle filled up with fans from all over the world. A lot of them had a language barrier and needed pictures to know what they were ordering.</p>
@@ -217,7 +233,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="the-issue">
     <header><p class="cs-num">(02)</p><h2>The issue</h2></header>
     <div class="cs-body">
       <div class="cs-cards">
@@ -228,7 +244,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="research">
     <header><p class="cs-num">(03)</p><h2>Research</h2></header>
     <div class="cs-body">
       <p>I documented pain points during my own food running shifts: where orders went wrong, what guests asked about, and which dishes got mixed up most.</p>
@@ -243,7 +259,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="the-product">
     <header><p class="cs-num">(04)</p><h2>The product</h2></header>
     <div class="cs-body">
       <div class="cs-cards">
@@ -255,7 +271,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="the-flow">
     <header><p class="cs-num">(05)</p><h2>The flow</h2></header>
     <div class="cs-body">
       <div class="cs-flow" style="grid-template-columns: repeat(3, 1fr)"><img class="" loading="lazy" decoding="async" src="images/the-ticket/1-language.webp" width="981" height="1920" alt="Language selection screen with five languages"><img class="" loading="lazy" decoding="async" src="images/the-ticket/2-appetizers.webp" width="981" height="1920" alt="Appetizers screen with table info, dietary badges, and quantity controls"><img class="" loading="lazy" decoding="async" src="images/the-ticket/3-wontons.webp" width="981" height="1920" alt="Wontons screen showing spicy wontons and wonton soup with photos and descriptions"></div>
@@ -265,7 +281,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="a-problem-im-still-solving">
     <header><p class="cs-num">(06)</p><h2>A problem I&rsquo;m still solving</h2></header>
     <div class="cs-body">
       <p class="cs-lead">Guests keep getting double the Sea Salt Cream. Not because the kitchen messes up. Because the menu does.</p>
@@ -288,7 +304,7 @@
     </div>
   </section>
 
-  <section class="cs-sec">
+  <section class="cs-sec" id="whats-next">
     <header><p class="cs-num">(07)</p><h2>What's next</h2></header>
     <div class="cs-body">
       <div class="cs-two">
@@ -333,6 +349,26 @@
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   let x0 = null; lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+</script>
+<script>
+(function () {
+  var toc = document.querySelector('.cs-toc'); if (!toc) return;
+  var siteNav = document.querySelector('body > nav');
+  function setNavH() { if (siteNav) document.documentElement.style.setProperty('--navh', siteNav.offsetHeight + 'px'); }
+  setNavH(); window.addEventListener('resize', setNavH);
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var list = toc.querySelector('ol'), current = null;
+  function update() {
+    var line = (siteNav ? siteNav.offsetHeight : 88) + toc.offsetHeight + 40, idx = -1;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].getBoundingClientRect().top <= line) idx = i; }
+    if (idx === current) return; current = idx;
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (idx >= 0) { var a = links[idx]; var l = a.offsetLeft - list.offsetLeft, r = l + a.offsetWidth;
+      if (l < list.scrollLeft || r > list.scrollLeft + list.clientWidth) list.scrollTo({ left: l - 24, behavior: 'smooth' }); }
+  }
+  window.addEventListener('scroll', update, { passive: true }); update();
 })();
 </script>
 </body>
