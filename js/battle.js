@@ -1,6 +1,6 @@
 // A short, playable Wordbound battle. Mounts on every [data-battle].
 (() => {
-  // word: [damage tier, meaning]
+  // The stinky words Boarius hates most: [damage tier, meaning]. js/words.json covers everything else.
   const WORDS = {
     smelly: [1, 'giving off a strong or bad smell'], stinky: [1, 'having a very bad smell'], gross: [1, 'very unpleasant'],
     nasty: [1, 'very bad or unpleasant'], yucky: [1, 'messy or disgusting'], icky: [1, 'sticky or unpleasant'], dirty: [1, 'not clean'],
@@ -20,8 +20,36 @@
     [['Im', "I'm", 'short for I am'], 'going', ['too', 'to', 'to points at what comes next'], 'bash', ["you're", 'your', 'your means it belongs to you'], 'skull', 'in', ['wit', 'with', 'with ends in th'], 'my', 'head!'],
     [['Their', 'There', 'their means it belongs to them'], 'is', 'no', 'escaping', 'me,', 'so', 'stop', ["you're", 'your', 'your means it belongs to you'], ['runing', 'running', 'double the n before ing'], ['alredy!', 'already!', 'all plus ready, with one l']]
   ];
-  const HINTS = [["Oh brother, I mean look at that thing's honker.", "I'm sure you can come up with something real stinky to make it hurt."], ['Fine. Here is a big one.', 'It starts with P. Seven letters. It stings your nose.'], ['Do I have to do everything?', 'P, U, N, G, E, N, T. Pungent.']];
+  const HINTS = [["Oh brother, I mean look at that thing's honker.", "I'm sure you can come up with something real stinky to make it hurt."], ['Any word works, but he hates bad smells.', 'Try the one that starts with P and stings your nose.'], ['Do I have to do everything?', 'P, U, N, G, E, N, T. Pungent.']];
+  const BASE = 12, RUDE = 20; // damage per tier (stinky words double it), and what a bad word costs Robin
   const SHIELD = { 100: ['Blocked!!', '', 0], 75: ['Chipped', '', 1], 50: ['Cracked', 'mid', 2], 25: ['Breaking!!', 'low', 3], 0: ['Broken', 'low', 4] };
+  // the dictionary: word -> [tier, stinky, meaning], most common first. It loads when someone presses play.
+  let dict = null, loading;
+  const load = () => loading ??= fetch('js/words.json').then(r => r.json()).then(d => { dict = d; }).catch(() => { dict = {}; });
+  const look = w => WORDS[w] ? [WORDS[w][0], 1, WORDS[w][1]] : dict && Object.hasOwn(dict, w) ? dict[w] : null;
+  const power = w => { const [t, stinky] = look(w); return t * BASE * (stinky ? 2 : 1); };
+  function hash(s) {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (const c of s) { a = Math.imul(a ^ c.charCodeAt(0), 2654435761); b = Math.imul(b ^ c.charCodeAt(0), 1597334677); }
+    const x = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909), y = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(x ^ (x >>> 13), 3266489909);
+    return ((y & 0x1fffff) * 4294967296 + (x >>> 0)).toString(36);
+  }
+  // catches swapped symbols, stretched letters, spaced out letters and common endings, but never a word in the dictionary
+  function rude(raw) {
+    const t = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/!(?![a-z])/g, ' ').replace(/[013457@$!]/g, c => ({ 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' }[c]));
+    const toks = t.split(/[^a-z]+/).filter(Boolean), solo = toks.filter(w => w.length === 1).join('');
+    return [...toks, solo].some(w => {
+      if (w.length < 3 || look(w) || SAFE.has(w)) return false;
+      const forms = new Set([w, w.replace(/(.)\1+/g, '$1'), w.replace(/(.)\1{2,}/g, '$1$1')]);
+      for (const f of [...forms]) for (const e of ['s', 'es', 'ed', 'er', 'ers', 'in', 'ing', 'y']) if (f.endsWith(e) && f.length - e.length > 2) forms.add(f.slice(0, -e.length));
+      for (const f of forms) { if (BLOCKED.has(hash(f))) return true; for (let i = 0; i < f.length; i++) for (let n = 4; n <= 7 && i + n <= f.length; n++) if (BLOCKED_ROOTS.has(hash(f.slice(i, i + n)))) return true; }
+      return false;
+    });
+  }
+  // real words that are too small to throw at a boar
+  const SMALL = new Set("the to and of a in i is for that you it on with this was be as at he by from my or we an your so they me if up what has when do no were who had their her which been would she how them other its our than first him into could these us because go where should may did got those s something am part since during mr without against family until let anything everything read seen came american children everyone d per oh t others south m anyone else york b r north c deal whether among myself yourself although child media gonna west e kids london himself dr de re america co june w st tv x april english british l july".split(' '));
+  // harmless words and names that look like blocked ones
+  const SAFE = new Set('tortured torture tortures torturer torturers torturing spicing spicer niger eros bonner pollack shiite shiites cummings hells buggers woop woops whoppers whoopin koons shavers pricking cocked cocking asser chaves jaap bulle spiker spikers puddin diddley pricy sniggering snigger tossers boonies riggers hajji eero jigging helly swallower niggardly cockfighting'.split(' '));
   // where each letter sits on the spellbook, in Figma pixels
   const KEYS = { Q: [676, 669], W: [741, 685], E: [799, 704], R: [856, 719], T: [912, 732], Y: [967, 752], A: [676, 757], S: [734, 770], D: [791, 784], F: [843, 794], G: [899, 813], Z: [705, 835], X: [764, 851], C: [818, 866], U: [1263, 736], I: [1307, 719], O: [1351, 705], P: [1403, 684], H: [1284, 802], J: [1345, 787], K: [1389, 768], L: [1436, 757], V: [1293, 866], B: [1349, 849], N: [1408, 830], M: [1470, 807] };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -57,10 +85,10 @@
       <div class="say bub"></div><div class="cat"></div><div class="ui" style="display:contents"></div><div class="sr-only" aria-live="polite"></div></div>`;
     const $ = s => root.querySelector(s), st = $('.st'), ui = $('.ui'), boar = $('.boar'), live = $('.sr-only');
     const touch = matchMedia('(pointer: coarse)').matches;
-    let foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit;
+    let foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit, hop;
 
     const say = (t, big) => { $('.say').hidden = !t; $('.say').textContent = t || ''; $('.say').classList.toggle('big', !!big); };
-    const cat = (a, b) => { $('.cat').innerHTML = b ? `${a ? `<div class="bub old">${a}</div>` : ''}<div class="bub">${b}</div><img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat">` : ''; $('.cat').hidden = !b; };
+    const cat = (a, b) => { $('.cat').innerHTML = b ? `<img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat"><div class="bub">${a ? `<b>${a}</b> ` : ''}${b}</div>` : ''; $('.cat').hidden = !b; };
     const act = c => { boar.classList.remove('hit', 'bash'); void boar.offsetWidth; boar.classList.add(c); };
     const mode = c => { st.className = 'st ' + (c || ''); cancelAnimationFrame(raf); };
     const focus = s => { const el = $(s); if (el) el.focus({ preventScroll: true }); };
@@ -73,14 +101,14 @@
     // the end card is taller on phones, so bring the top back into view
     const top = () => { const y = root.getBoundingClientRect().top; if (y < 60 || y > innerHeight * .6) root.closest('.demo').scrollIntoView({ block: 'start' }); };
     function start() {
-      foe = 100; robin = 100; used = []; turn = 1; round = 0; hint = 0; fixed = 0; total = 0; crits = 0; potion = true; t0 = performance.now();
+      load(); foe = 100; robin = 100; used = []; turn = 1; round = 0; hint = 0; fixed = 0; total = 0; crits = 0; potion = true; t0 = performance.now();
       boar.classList.remove('down'); menu("OINK! OINK! This little piggy's gonna kick your butt!");
     }
     function menu(line) {
-      mode(); hud('Player'); say(line); cat();
+      mode(); hud('Player'); say(line); cat('', turn === 1 ? "Press Cast and spell any word to attack. I'm here if you get stuck." : 'Your turn. Try a rarer word this time.');
       ui.innerHTML = `<div class="menu"><div><img src="images/play/icon-cast.webp" alt=""><button class="b" data-a="cast">Cast</button></div><div><img src="images/play/cheese.webp" alt=""><button class="b" data-a="cheese">Cheese</button></div><div><img src="images/play/icon-item.webp" alt=""><button class="b" data-a="item">Item</button></div></div>`;
       ui.querySelector('.menu').onclick = e => {
-        const a = e.target.dataset.a; if (a === 'cast') return spell('', 'Type something that smells awful. Harder words hit harder.');
+        const a = e.target.dataset.a; if (a === 'cast') return spell('', 'Spell any word you want. Rare words hit harder, and stinky ones do double.');
         if (a === 'cheese') { const h = HINTS[Math.min(hint++, 2)]; cat(...h); live.textContent = h.join(' '); }
         if (a === 'item') { let t; if (!potion) t = 'You drank the only potion.'; else if (robin > 99) t = 'You are at full health. Save the potion.'; else { potion = false; robin = Math.min(100, robin + 30); hud('Player'); t = 'Potion down. That is 30 HP back.'; } cat('', t); live.textContent = t; }
       };
@@ -91,9 +119,9 @@
     function book(done, label, apos) {
       submit = done;
       const key = l => `<button tabindex="-1" data-k="${l.toLowerCase()}">${l}</button>`, half = t => `<span>${[...t].map(key).join('')}</span>`;
-      return `<div class="pad"><button class="b wide" data-k="go">${label}</button><button class="b" data-k="del">Erase</button>${apos ? `<button class="b" data-k="'" aria-label="Apostrophe">'</button>` : `<button class="b" data-k="back">Back</button>`}</div>
+      return `<div class="pad"><button class="b wide" data-k="go">${label}</button>${apos ? `<button class="b" data-k="prev" aria-label="Previous word">&larr;</button><button class="b" data-k="nxt" aria-label="Next word">&rarr;</button>` : ''}<button class="b" data-k="del">Erase</button>${apos ? `<button class="b" data-k="'" aria-label="Apostrophe">'</button>` : `<button class="b" data-k="back">Back</button>`}</div>
         <div class="book" aria-hidden="true">${Object.entries(KEYS).map(([l, [x, y]]) => `<button tabindex="-1" data-k="${l.toLowerCase()}" ${x > 1095 ? 'class="r"' : ''} style="left:${(x - 470) / 11.3}%;top:${(y - 560) / 3.4}%">${l}</button>`).join('')}</div>
-        <div class="kb"><div>${half('QWERT')}${half('YUIOP')}</div><div>${half('ASDFG')}${half('HJKL')}</div><div>${half('ZXCVB')}<span>${[...'NM'].map(key).join('')}${apos ? `<button class="wd" data-k="'" aria-label="Apostrophe">'</button>` : ''}<button class="wd" data-k="del">Erase</button></span></div><div><span>${apos ? '<button class="wd" data-k="timer">No timer</button>' : '<button class="wd" data-k="back">Back</button>'}</span><span><button class="wd cast" data-k="go">${label}</button></span></div></div>`;
+        <div class="kb"><div>${half('QWERT')}${half('YUIOP')}</div><div>${half('ASDFG')}${half('HJKL')}</div><div>${half('ZXCVB')}<span>${[...'NM'].map(key).join('')}${apos ? `<button class="wd" data-k="'" aria-label="Apostrophe">'</button>` : ''}<button class="wd" data-k="del">Erase</button></span></div><div><span>${apos ? '<button class="wd" data-k="timer">No timer</button><button class="wd" data-k="prev" aria-label="Previous word">&larr;</button>' : '<button class="wd" data-k="back">Back</button>'}</span><span>${apos ? '<button class="wd" data-k="nxt" aria-label="Next word">&rarr;</button>' : ''}<button class="wd cast" data-k="go">${label}</button></span></div></div>`;
     }
     const press = k => {
       if (!active) return; const el = active, a = el.selectionStart, b = el.selectionEnd, v = el.value;
@@ -105,7 +133,7 @@
     st.addEventListener('mousedown', e => { if (e.target.closest('[data-k]')) e.preventDefault(); });
     st.addEventListener('click', e => {
       const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return;
-      if (k === 'go') submit(); else if (k === 'back') menu('OINK! Running away?'); else if (k === 'timer') $('.nt')?.click(); else press(k);
+      if (k === 'go') submit(); else if (k === 'prev' || k === 'nxt') hop(k === 'nxt' ? 1 : -1); else if (k === 'back') menu('OINK! Running away?'); else if (k === 'timer') $('.nt')?.click(); else press(k);
     });
     st.addEventListener('keydown', e => { const b = $(`.book [data-k="${e.key.toLowerCase().replace(/[^a-z]/g, '') || '-'}"]`); if (b && e.key.length === 1) { b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 130); } });
     const field = `type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${touch ? 'inputmode="none"' : ''}`;
@@ -126,39 +154,54 @@
       active = $('.box input'); const run = clock(25, () => spell('Too slow! The spell fizzled.', 'Nothing lost. Try again.'));
       active.oninput = run; active.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; focus('.box input'); active.setSelectionRange(99, 99);
     }
-    function check(raw) {
+    async function check(raw) {
+      if (!dict) { cat('Hold on.', 'I am still flipping through the dictionary.'); await load(); }
       const toks = raw.toLowerCase().split(/[^a-z]+/).filter(Boolean);
-      if (!toks.length) return spell('The spellbook is waiting.', 'Type a word for something that smells awful.');
-      const hits = toks.filter(t => WORDS[t]), fresh = hits.filter(t => !used.includes(t)).sort((a, b) => WORDS[b][0] - WORDS[a][0]);
+      if (!raw.trim()) return spell('The spellbook is waiting.', 'Type any word you can spell.');
+      if (rude(raw)) return punish();
+      const hits = toks.filter(look), fresh = hits.filter(t => !used.includes(t)).sort((a, b) => power(b) - power(a));
       if (!fresh.length && hits.length) return spell(`You already used ${hits[0]}.`, 'One cast per word. Reach for a synonym.');
       if (!fresh.length) {
-        let best = null;
-        for (const t of toks) for (const w in WORDS) { const d = dist(t, w); if (t.length > 3 && d <= (w.length > 6 ? 3 : 2) && (!best || d < best.d)) best = { w, t, d }; }
-        if (best) return spell('Fizzle! So close.', `It's spelled ${mark(best.w, best.t, 'u')}. It means ${WORDS[best.w][1]}.`);
-        return spell(`${esc(toks[0])} isn't stinky enough.`, 'Think rotten food, old socks, or wet dog.');
+        if (toks.length && toks.every(t => SMALL.has(t))) return spell('That word is too small to cast.', 'Try a thing, an action, or a describing word.');
+        const t = toks.sort((a, b) => b.length - a.length)[0] || '', max = t.length > 8 ? 3 : t.length > 4 ? 2 : t.length > 2 ? 1 : 0; let best = null;
+        for (const list of [WORDS, dict]) for (const w in list) { if (Math.abs(w.length - t.length) > max) continue; const d = dist(t, w); if (d <= max && (!best || d < best.d)) best = { w, d }; }
+        if (best) return spell('Fizzle! So close.', `It's spelled ${mark(best.w, t, 'u')}. It means ${look(best.w)[2]}.`);
+        return spell('Fizzle!', "That one isn't in my dictionary. Try another word.");
       }
-      const w = fresh[0], tier = WORDS[w][0]; used.push(w); foe = Math.max(0, foe - tier * 20); if (tier > 1) crits++;
-      mode(); hud('Player'); act('hit'); say('OINK!!!', true); cat(`${w} does ${tier}x damage!`, `It means ${WORDS[w][1]}.`);
-      live.textContent = `${w} does ${tier} times damage. Boarius has ${foe} HP left.`;
-      next(foe ? 'Next' : 'Finish him', foe ? enemy : win, `<div class="crit"><span class="lbl">${tier > 1 ? 'CRITICAL!' : 'HIT!'}</span><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 8l10 14 18-9 1 19 21 3-10 17 13 16-19 6 1 19-19-4-9 15-13-13-17 9-4-18-20-1 9-17L8 50l18-9-3-20 20 4z" fill="none" stroke="#ffe94a" stroke-width="7" stroke-linejoin="round"/></svg></div>`);
+      const w = fresh[0], [tier, stinky, means] = look(w), dmg = power(w), W = w[0].toUpperCase() + w.slice(1); used.push(w); foe = Math.max(0, foe - dmg); if (stinky) crits++;
+      mode(); hud('Player'); act('hit'); say('OINK!!!', true); cat(`${W} does ${tier}x damage${stinky ? ', doubled for the stink' : ''}!`, `It means ${means}.`);
+      live.textContent = `${W} hits for ${dmg}. It means ${means}. Boarius has ${foe} HP left.`;
+      next(foe ? 'Next' : 'Finish him', foe ? enemy : win, `<div class="crit"><span class="lbl">${stinky ? 'CRITICAL!' : 'HIT!'}</span><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 8l10 14 18-9 1 19 21 3-10 17 13 16-19 6 1 19-19-4-9 15-13-13-17 9-4-18-20-1 9-17L8 50l18-9-3-20 20 4z" fill="none" stroke="#ffe94a" stroke-width="7" stroke-linejoin="round"/></svg></div>`);
+    }
+
+    // bad words hurt the player instead
+    function punish() {
+      robin = Math.max(0, robin - RUDE); const text = `That word cost you ${RUDE} HP. Even Boarius wouldn't say that.`;
+      if (robin) spell('Hey! Watch it.', text); else { mode(); say('OINK! You did that to yourself.'); cat('Hey! Watch it.', 'Robin is out of HP. Start over and keep it clean.'); next('Try again', start); live.textContent = 'Robin is out of HP.'; }
+      hud('Player'); void st.offsetWidth; st.classList.add('ouch');
     }
 
     let line; const tip = x => { const t = x[2].replace(new RegExp('^' + strip(x[1]) + ' '), ''); return t[0].toUpperCase() + t.slice(1) + '.'; };
     function enemy() {
       line = LINES[round++ % LINES.length].map(x => Array.isArray(x) ? x : [x, x]);
-      mode(); hud('Enemy'); say(''); cat(); const t = line.map(x => x[0]).join(' '); live.textContent = `Incoming spell. ${t} Find four mistakes.`;
+      mode(); hud('Enemy'); say(''); cat('He can\'t spell.', 'Find the 4 mistakes before you press Fix it.'); const t = line.map(x => x[0]).join(' '); live.textContent = `Incoming spell. ${t} Find four mistakes.`;
       next('Fix it!', fix, `<div class="box in"><div class="tm"><span>20</span><i></i></div><div class="txt">${esc(t)}</div><div class="tag2 lbl">INCOMING SPELL</div></div>`);
     }
     const strip = s => s.replace(/[!,.]+$/, ''), tail = s => s.slice(strip(s).length), ok = (x, v) => norm(v) === norm(x[1]), cased = (x, v) => x[1][0] === x[1][0].toUpperCase() ? v.charAt(0).toUpperCase() + v.slice(1) : v;
     function fix() {
-      mode('typing'); hud('Enemy'); cat(); live.textContent = 'Fix four mistakes. Tab moves between words.';
+      mode('typing'); hud('Enemy'); const how = touch ? 'Tap the arrows to move between words. Press Block when you are done.' : 'Use the arrow keys or space to move between words. Press Enter to block.'; cat('Fix 4 mistakes.', how); live.textContent = how;
       const go = () => block([...ui.querySelectorAll('.w input')].map(i => i.value.trim()));
       ui.innerHTML = `<div class="box fix"><div class="tm"><span></span><i></i></div><div class="txt">${line.map((x, i) => `<span class="w"><b></b><input ${field} data-i="${i}" maxlength="14" value="${esc(strip(x[0]))}" aria-label="Word ${i + 1}"></span>${tail(x[0])}`).join(' ')}</div><div class="tag2 lbl">FIX IT!</div><button class="b nt"></button></div>${book(go, 'Block', true)}`;
       const run = clock(20, go), ins = [...ui.querySelectorAll('.w input')];
       ins.forEach((el, i) => {
         const x = line[i], b = el.previousSibling, draw = () => { const v = el.value; b.innerHTML = x.length > 2 && ok(x, v) ? mark(cased(x, v), strip(x[0]), 'em') : esc(v) || '&nbsp;&nbsp;'; };
-        el.onfocus = () => { active = el; el.select(); }; el.oninput = () => { run(); draw(); }; el.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; draw();
+        el.onfocus = () => { active = el; el.select(); }; el.oninput = () => { run(); draw(); }; draw();
+        el.onkeydown = e => { const m = { Enter: go, ' ': () => hop(1), ArrowRight: () => hop(1), ArrowLeft: () => hop(-1), ArrowDown: () => row(1), ArrowUp: () => row(-1) }[e.key]; if (m) { e.preventDefault(); m(); } };
       });
+      // no clicking needed: hop to the next word, or to the closest word on the line above or below
+      const at = () => ins.indexOf(active), to = i => ins[Math.max(0, Math.min(ins.length - 1, i))].focus({ preventScroll: true });
+      hop = d => to(at() + d);
+      const row = d => { const a = active.getBoundingClientRect(), near = ins.map((el, i) => ({ i, b: el.getBoundingClientRect() })).filter(o => d > 0 ? o.b.top > a.top + 5 : o.b.top < a.top - 5).sort((p, q) => Math.abs(p.b.top - a.top) - Math.abs(q.b.top - a.top) || Math.abs(p.b.left - a.left) - Math.abs(q.b.left - a.left))[0]; if (near) to(near.i); };
       active = ins[0]; ins[0].focus({ preventScroll: true });
     }
     function block(vals) {
@@ -168,7 +211,7 @@
       mode('end'); hud('Enemy'); act('bash'); say('');
       const good = r.map(q => (q.x.length > 2 ? mark(strip(q.x[1]), strip(q.x[0]), 'em') : esc(strip(q.x[0]))) + tail(q.x[1])).join(' '), mine = r.map(q => (q.ok ? (q.x.length > 2 ? mark(cased(q.x, q.v), strip(q.x[0]), 'em') : esc(q.v)) : `<s>${esc(q.v || '___')}</s>`) + tail(q.x[1])).join(' ');
       const why = (miss[0] || traps[0]).x; cat(miss.length ? `You missed ${miss.length}.` : 'Huh. You got them all.', why[2] ? `<u>${esc(strip(why[1]))}</u><br>${tip(why)}` : 'That word was fine before you touched it.');
-      live.textContent = `${name}. Shield at ${pct} percent. Robin has ${Math.round(robin)} HP.`;
+      live.textContent = `${name.replace(/!/g, '')}. Shield at ${pct} percent. Robin has ${Math.round(robin)} HP.`;
       const box = (c, t, l) => `<div class="box ${c}"><div class="txt">${t}</div><div class="tag2 lbl">${l}</div></div>`;
       next(robin ? 'Your turn' : 'Try again', () => { if (!robin) return start(); turn++; menu('Snort. Is that all you got?'); }, `<div class="shout lbl">${miss.length ? 'OOPS!!' : 'BLOCKED!!'}</div><div class="oops2">${box('good', good, 'CORRECT ANSWER')}${miss.length ? box('bad', mine, 'YOUR ANSWER') : ''}</div>
         <div class="sh ${cls}"><svg viewBox="0 0 100 52" aria-hidden="true"><path d="M4 50a46 46 0 0192 0z" fill="#7fb7a8" stroke="#76c6ff" stroke-width="3"/>${cr}</svg><b>${name}</b>${pct}%</div>`);
@@ -177,7 +220,7 @@
       const s = Math.round((performance.now() - t0) / 1000), acc = total ? Math.round(fixed / total * 100) : 100;
       mode('end2'); hud('Player'); boar.classList.add('down'); say(''); cat(); live.textContent = 'Victory! You beat Boarius.';
       const rw = (i, a, b, c = '') => `<div class="rw ${c}"><img src="images/play/${i}.webp" alt=""><span><b>${a}</b>${b}</span></div>`;
-      ui.innerHTML = `<div class="vic"><h4>VICTORY!</h4><div class="vc"><div><h5>Words learned</h5>${used.slice(-3).map(w => `<div class="wd"><b>${w[0].toUpperCase() + w.slice(1)}</b><span>${WORDS[w][1]}</span></div>`).join('')}<hr><h5>Battle stats</h5><dl><dt>Mistakes fixed</dt><dd>${fixed} / ${total}</dd><dt>Accuracy</dt><dd>${acc}%</dd><dt>Critical</dt><dd>${crits}</dd><dt>Time</dt><dd>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</dd></dl><hr><div class="xp"><span>Robin Lv 21 to 22</span><b>+120 XP, level up!</b></div><div class="xpb"><i></i></div></div>
+      ui.innerHTML = `<div class="vic"><h4>VICTORY!</h4><div class="vc"><div><h5>Words learned</h5>${used.slice(-3).map(w => `<div class="wd"><b>${w[0].toUpperCase() + w.slice(1)}</b><span>${look(w)[2]}</span></div>`).join('')}<hr><h5>Battle stats</h5><dl><dt>Mistakes fixed</dt><dd>${fixed} / ${total}</dd><dt>Accuracy</dt><dd>${acc}%</dd><dt>Critical</dt><dd>${crits}</dd><dt>Time</dt><dd>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</dd></dl><hr><div class="xp"><span>Robin Lv 21 to 22</span><b>+120 XP, level up!</b></div><div class="xpb"><i></i></div></div>
         <div><h5>Rewards</h5>${rw('icon-truffle', 'Smelly truffle', 'Item drop')}${rw('icon-page', 'Page 3 of ??? recovered', 'The dictionary grows')}${rw('icon-ency', 'Boarius added', 'Spellacon encyclopedia')}${rw('cheese', 'Cheese', '&ldquo;Not terrible. Don&rsquo;t let it go to your head.&rdquo;', 'ch')}</div></div><button class="again">Play again</button></div>`;
       $('.again').onclick = () => { start(); top(); }; focus('.again'); top();
     }

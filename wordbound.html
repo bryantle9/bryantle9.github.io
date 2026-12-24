@@ -270,7 +270,7 @@
 
   <section class="cs-sec full" id="play">
     <header><h2>Play a battle</h2></header>
-    <div class="cs-body"><p>I designed this fight in Figma, and this version uses those same screens. I also fixed two problems the judges caught. Missed letters get an underline instead of only a color, and every word comes with its meaning.</p><div class="demo"><button class="cover" type="button" aria-label="Play a Wordbound battle"><img src="images/wordbound/title.webp?v=2" width="1600" height="900" alt="Wordbound title screen"><span class="go">Play a battle</span></button><div class="live" data-battle></div></div><p class="cs-cap">Type on your keyboard or tap the spellbook. Art by Kristy Le. I coded this version with Claude.</p><h3>Watch the full demo</h3>
+    <div class="cs-body"><p>I designed this fight in Figma, and this version uses those same screens. I also fixed two problems the judges caught. Missed letters get an underline instead of only a color, and every word comes with its meaning.</p><div class="demo"><button class="cover" type="button" aria-label="Play a Wordbound battle"><img src="images/wordbound/title.webp?v=2" width="1600" height="900" alt="Wordbound title screen"><span class="go">Play a battle</span></button><div class="live" data-battle></div></div><p class="cs-cap">Type on your keyboard or tap the spellbook. In the fix it turn, the arrow keys and space move you between words. Art by Kristy Le. The word meanings come from Princeton&rsquo;s WordNet. I coded this version with Claude.</p><h3>Watch the full demo</h3>
       <p>One full fight against Boarius, from the first taunt to the end screen.</p>
       <div class="cs-flow"><video controls playsinline preload="metadata" poster="images/wordbound/demo-poster.webp" width="1280" height="720" aria-label="Wordbound gameplay demo"><source src="video/wordbound-demo.mp4?v=2" type="video/mp4"></video></div>
       <p class="cs-cap"><b>Gameplay demo.</b> Animated by Matthew Nguyen. About a minute long.</p>
@@ -497,6 +497,7 @@
   setNavH();
 })();
 </script>
+<script src="js/blocked.js"></script>
 <script src="js/battle.js"></script>
 <script src="js/demo.js"></script>
 </body>
