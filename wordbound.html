@@ -16,8 +16,9 @@
 <meta name="twitter:image" content="https://bryantle.net/images/og-wordbound.png?v=2">
 <title>Bryant Le</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <style>
   :root {
     --cream: #FBF8F1;
@@ -230,6 +231,7 @@
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 <link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -265,7 +267,7 @@
 
   <section class="cs-sec" id="overview">
     <header><h2>The short version</h2></header>
-    <div class="cs-body"><dl class="short"><div><dt>Problem</dt><dd>Lots of kids hate spelling because it feels like a test.</dd></div><div><dt>Why now</dt><dd>In 2024, only 31% of US fourth graders scored proficient in reading.</dd></div><div><dt>What I did</dt><dd>I designed most of the UI in Figma and co-wrote the world. I also wrote the story, UI, and world sections of our design doc.</dd></div><div><dt>Outcome</dt><dd>Five judges averaged us at 16 out of 20. Their critiques shaped the version you can play below.</dd></div></dl></div>
+    <div class="cs-body"><dl class="short"><div><dt>Problem</dt><dd>Lots of kids hate spelling because it feels like a test.</dd></div><div><dt>Why now</dt><dd>In 2024, only 31% of US fourth graders scored proficient in reading.</dd></div><div><dt>What I did</dt><dd>I designed most of the UI in Figma and built the world with Matthew. I also wrote the story, UI, and world sections of our design doc.</dd></div><div><dt>Outcome</dt><dd>Five judges averaged us at 16 out of 20. Their critiques shaped the version you can play below.</dd></div></dl></div>
   </section>
 
   <section class="cs-sec full" id="play">
@@ -279,24 +281,25 @@
 
   <section class="cs-sec" id="problem">
     <header><h2>The problem</h2></header>
-    <div class="cs-body"><p class="cs-lead">Lots of kids hate spelling because it feels like a test. We wanted it to feel like a superpower.</p><p>The research backs that up. In 2024, only <a href="https://www.nationsreportcard.gov/reports/reading/2024/g4_8/?grade=4" target="_blank" rel="noopener">31% of US fourth graders</a> scored proficient in reading on the Nation&rsquo;s Report Card. Kids are reading less on their own too. In 2025, only <a href="https://news.harvard.edu/gazette/story/2026/10/reading-decline/" target="_blank" rel="noopener">14% of eighth graders</a> said they read for fun almost every day, down from 27% in 2012. Education experts point to the early grades as the place to fix it, so we aimed at kids 7 to 10.</p><p>We pitched it as the word puzzles of Scribblenauts mixed with the turn based battles of classic Final Fantasy.</p><h3>Who it&rsquo;s for</h3>
+    <div class="cs-body"><p class="cs-lead">Lots of kids hate spelling because it feels like a test. We wanted it to feel like a superpower.</p><p>The research backs that up. In 2024, only <a href="https://www.nationsreportcard.gov/reports/reading/2024/g4_8/?grade=4" target="_blank" rel="noopener">31% of US fourth graders</a> scored proficient in reading on the Nation&rsquo;s Report Card. Kids are reading less on their own too. In 2025, only <a href="https://news.harvard.edu/gazette/story/2026/10/reading-decline/" target="_blank" rel="noopener">14% of eighth graders</a> said they read for fun almost every day, down from 27% in 2012. Robert Jenkins of Harvard&rsquo;s Graduate School of Education told the Harvard Gazette that schools need to focus on the basics in the lower grades, so we aimed at kids 7 to 10.</p><p>We pitched it as the word puzzles of Scribblenauts mixed with the turn based battles of classic Final Fantasy.</p><h3>Who it&rsquo;s for</h3>
       <p>Kids 7 to 10 in grade school, playing on PC. That&rsquo;s when they build spelling and grammar skills and decide whether they like reading and writing at all. The battles are light fantasy with no gore, so we pitched it as Rated E.</p>
       <div class="cs-cards">
         <div class="cs-card"><span class="k">Achievers</span><h3>Collect it all</h3><p>Chase critical hits, perfect shields, and every dictionary page.</p></div>
         <div class="cs-card"><span class="k">Explorers</span><h3>Try every word</h3><p>Test new words to see what each one summons, and meet every Spellacon.</p></div>
       </div>
-      <p>The audience moved twice. We first aimed at teens 12 and up, then went younger. Younger kids are still making up their minds about words, so a game can actually change how they feel.</p>
+      <p>The audience moved twice. We first aimed at teens 12 and up, then went younger. Younger kids are still making up their minds about words, so a game can change how they feel.</p>
     </div>
   </section>
 
   <section class="cs-sec" id="where-it-started">
     <header><h2>The pivot</h2></header>
     <div class="cs-body">
+      <div class="swap" role="img" aria-label="By Witness, crossed out and replaced by Wordbound"><span class="old">By Witness</span><span class="new">Wordbound</span></div>
       <p class="cs-lead">Wordbound started as a detective game in the Old West.</p>
       <p>Our first pitch was By Witness. You played a sketch artist drawing wanted posters from what scared witnesses told you, while a biased sheriff pushed them around. One leading question could put an innocent man on a poster. I built the mechanic examples in Figma, and we cut the trust meter, bribes, and note taking to tighten the loop.</p>
       <figure><div class="cs-cover bw"><img loading="lazy" decoding="async" src="images/by-witness/reveal.webp" width="1600" height="900" alt="By Witness reveal screen. The player's sketch stamped Wrong Face next to the real robber."></div><figcaption class="cs-cap"><b>By Witness, the game we started with.</b> The reveal showed players who got hurt because of their sketch.</figcaption></figure>
       <p>Then our professor called the social impact message weak. We tried reworking it toward racism and policing, but it kept landing the same way. We had a cool mechanic with a message stuck on top. So with weeks left in the quarter, we killed it and started over.</p>
-      <p>This time we flipped the order. We picked the problem first, kids who dislike reading and writing, and only then built mechanics around it.</p>
+      <p>This time we picked the problem first, kids who dislike reading and writing, and then built the mechanics around it.</p>
       <p class="cs-label">What carried over</p>
       <div class="cs-cards">
         <div class="cs-card"><span class="k">01</span><h3>The system is the message</h3><p>By Witness taught us a message works best inside the mechanic. In Wordbound it became a design pillar.</p></div>
@@ -308,22 +311,22 @@
 
   <section class="cs-sec" id="decisions">
     <header><h2>Decisions and trade offs</h2></header>
-    <div class="cs-body"><p class="cs-lead">These four decisions shaped the game, and each one cost us something.</p><div class="calls"><div class="call"><h3>We scrapped a game we liked</h3><div><p><b>Instead of</b> reworking By Witness one more time.</p><p><b>Why.</b> The message kept feeling stuck on top, no matter how we changed it.</p><p><b>What it cost.</b> We lost weeks, and one judge said a few more would have gotten Wordbound there.</p></div></div><div class="call"><h3>Three choices per turn</h3><div><p><b>Instead of</b> a full battle menu.</p><p><b>Why.</b> Our players are 7. They should be thinking about spelling, not menus.</p><p><b>What it cost.</b> Older or stronger players get less strategy to dig into.</p></div></div><div class="call"><h3>The shield breaks in steps</h3><div><p><b>Instead of</b> an all or nothing block.</p><p><b>Why.</b> Each missed mistake knocks off 25%, so one miss only costs a little.</p><p><b>What it cost.</b> The turn has less tension, so the 20 second timer has to carry it, and a timer is harder on slow readers. You can turn it off in the playable version.</p></div></div><div class="call"><h3>Big words hit harder</h3><div><p><b>Instead of</b> the same damage for every word.</p><p><b>Why.</b> Kids reach for harder words when harder words win fights. Smelly does 1x. Poignant does 3x.</p><p><b>What it cost.</b> If you misspell a big word the spell fizzles, which stings for a kid who already feels bad at spelling. The playable version shows the right spelling and lets you try again.</p></div></div></div></div>
+    <div class="cs-body"><p class="cs-lead">These four decisions shaped the game, and each one cost us something.</p><div class="calls"><div class="call"><h3>We scrapped a game we liked</h3><div><p><b>Instead of</b> reworking By Witness one more time.</p><p><b>Why.</b> The message kept feeling stuck on top, no matter how we changed it.</p><p><b>What it cost.</b> We lost weeks, and one judge said a few more would have gotten Wordbound there.</p></div></div><div class="call"><h3>Three choices per turn</h3><div><p><b>Instead of</b> a full battle menu.</p><p><b>Why.</b> Some of our players are 7, and a big menu would pull their attention away from spelling.</p><p><b>What it cost.</b> Older or stronger players get less strategy to dig into.</p></div></div><div class="call"><h3>The shield breaks in steps</h3><div><p><b>Instead of</b> an all or nothing block.</p><p><b>Why.</b> Each missed mistake knocks off 25%, so one miss only costs a little.</p><p><b>What it cost.</b> The turn has less tension, so the 20 second timer has to carry it, and a timer is harder on slow readers. You can turn it off in the playable version.</p></div></div><div class="call"><h3>Big words hit harder</h3><div><p><b>Instead of</b> the same damage for every word.</p><p><b>Why.</b> Kids reach for harder words when harder words win fights. Smelly does 1x. Poignant does 3x.</p><p><b>What it cost.</b> If you misspell a big word the spell fizzles, which stings for a kid who already feels bad at spelling. The playable version shows the right spelling and lets you try again.</p></div></div></div></div>
   </section>
 
   <section class="cs-sec" id="designing-the-ui">
     <header><h2>Designing the UI</h2></header>
     <div class="cs-body">
-      <p class="cs-lead">Our players are 7. They should be thinking about spelling, not menus.</p>
-      <p>I designed most of the UI and wrote the UI section of our design doc. Everything is big, easy to read, and built around typing on a PC keyboard. The turn counter and Previous Spells box sit top left. The enemy&rsquo;s name and HP sit top right. Robin&rsquo;s HP sits bottom left. Kids always know whose turn it is and how the fight is going.</p>
-      <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/ui-menu.webp" width="1600" height="900" alt="Robin's turn with Boarius taunting and a small menu in the bottom right with Cast, Cheese, and Item."></div><figcaption class="cs-cap"><b>Three choices, nothing else.</b> On Robin&rsquo;s turn the menu is just Cast, Cheese, and Item. Cast opens the spellbook keyboard. Cheese gives a hint.</figcaption></figure>
+      <p class="cs-lead">Everything is big, easy to read, and built around typing on a PC keyboard.</p>
+      <p>I designed most of the UI and wrote the UI section of our design doc. The turn counter and Previous Spells box are top left, the enemy&rsquo;s name and HP are top right, and Robin&rsquo;s HP is bottom left, so kids always know whose turn it is and how the fight is going.</p>
+      <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/ui-menu.webp" width="1600" height="900" alt="Robin's turn with Boarius taunting and a small menu in the bottom right with Cast, Cheese, and Item."></div><figcaption class="cs-cap"><b>Three choices.</b> On Robin&rsquo;s turn the menu is just Cast, Cheese, and Item. Cast opens the spellbook keyboard. Cheese gives a hint.</figcaption></figure>
       <p>The defend turn took the most work. A 7 year old has to read a sentence, spot every mistake, and fix it with a timer running. Every letter you fix lights up yellow, so you can see what you changed. The shield breaks down in steps instead of all at once. Each mistake you miss knocks off 25%, so one miss only costs a little.</p>
       <div class="cs-shots">
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/ui-fixit.webp" width="1600" height="900" alt="Fix it screen where corrected letters in the enemy's sentence glow yellow."></div><figcaption class="cs-cap"><b>Fix it.</b> Corrected letters glow yellow.</figcaption></figure>
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/ui-oops.webp" width="1600" height="900" alt="Oops screen showing the correct answer in green above the player's answer in red."></div><figcaption class="cs-cap"><b>Oops.</b> Miss something and your answer sits under the right one, red next to green.</figcaption></figure>
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/shield-states.webp" width="1600" height="900" alt="Four shield states. Blocked at 100%, Chipped at 75%, Cracked at 50%, and Breaking at 25%."></div><figcaption class="cs-cap"><b>Four shield states.</b> Blocked, Chipped, Cracked, Breaking. Kids can read how they did at a glance.</figcaption></figure>
       </div>
-      <p>That&rsquo;s the Mistakes Are Okay pillar showing up in the UI. A wrong answer teaches you the fix instead of just failing you. The Victory screen is where Words Are Power shows up most, since kids watch their spellbook grow after every fight.</p>
+      <p>Our Mistakes Are Okay pillar is why a wrong answer shows you the fix. Words Are Power shows up most on the Victory screen, where kids watch their spellbook grow after every fight.</p>
       <p>Kristy drew the characters and most of the visuals. Matthew animated the gameplay demo and wrote the mechanics and golden path.</p>
     </div>
   </section>
@@ -333,7 +336,7 @@
     <div class="cs-body">
       <div class="cs-cards grid2">
         <div class="cs-card"><span class="k">01</span><h3>Mistakes are okay</h3><p>Nothing punishes being wrong. A missed word just means trying again.</p></div>
-        <div class="cs-card"><span class="k">02</span><h3>Words are power</h3><p>Spelling should feel like gaining power, never like a test.</p></div>
+        <div class="cs-card"><span class="k">02</span><h3>Words are power</h3><p>Spelling should feel like gaining power.</p></div>
         <div class="cs-card"><span class="k">03</span><h3>Grow with the player</h3><p>New regions bring harder words and messier sentences, so there&rsquo;s always something to learn.</p></div>
         <div class="cs-card"><span class="k">04</span><h3>The mechanic is the message</h3><p>Players practice every turn because that&rsquo;s how they win.</p></div>
       </div>
@@ -360,13 +363,13 @@
   <section class="cs-sec" id="one-battle-start-to-finish">
     <header><h2>One battle, start to finish</h2></header>
     <div class="cs-body">
-      <p>Every fight runs on two turns. On yours, you spell words to attack. On the enemy&rsquo;s, you fix its broken sentence to defend. Every page you win adds words to Robin&rsquo;s spellbook, so learning is how Robin gets stronger.</p>
+      <p>Every fight goes back and forth. You spell words to attack, and then you fix the enemy&rsquo;s broken sentence to defend. Every page you win adds words to Robin&rsquo;s spellbook, so learning is how Robin gets stronger.</p>
       <div class="cs-shots">
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/1-hint.webp" width="1600" height="900" alt="Player turn. Cheese comments on Boarius's nose and hints to use something stinky."></div><figcaption class="cs-cap"><b>1. Read the hint.</b> Cheese points at Boarius&rsquo;s big nose and says to find something real stinky. That&rsquo;s the weakness.</figcaption></figure>
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/2-spell.webp" width="1600" height="900" alt="The spellbook keyboard opens and the player types Pungent beverage."></div><figcaption class="cs-cap"><b>2. Spell it.</b> The spellbook opens as a keyboard. You type an adjective and a noun, like &ldquo;pungent beverage.&rdquo; You can&rsquo;t reuse a word in the same battle, so kids reach for synonyms.</figcaption></figure>
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/3-crit.webp" width="1600" height="900" alt="Critical hit on Boarius, who yells OINK."></div><figcaption class="cs-cap"><b>3. Crit it.</b> Match the weakness and you land a critical hit. Harder words hit harder too. &ldquo;Pungent&rdquo; beats &ldquo;smelly&rdquo; even though they mean the same thing.</figcaption></figure>
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/4-incoming.webp" width="1600" height="900" alt="Enemy turn. Boarius attacks with a sentence full of spelling mistakes."></div><figcaption class="cs-cap"><b>4. Incoming.</b> Spellacons charge their attacks with sentences, but they can&rsquo;t write. Boarius&rsquo;s sentence is full of spelling and grammar mistakes.</figcaption></figure>
-        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/5-fix.webp" width="1600" height="900" alt="The player fixes the enemy's sentence on the keyboard with a timer running."></div><figcaption class="cs-cap"><b>5. Fix it.</b> You get 20 seconds to fix the mistakes and build a shield. Every fix makes it stronger. Every miss lets more damage through.</figcaption></figure>
+        <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/5-fix.webp" width="1600" height="900" alt="The player fixes the enemy's sentence on the keyboard with a timer running."></div><figcaption class="cs-cap"><b>5. Fix it.</b> You get 20 seconds to fix the mistakes and build a shield. Every fix makes it stronger, and every miss lets more damage through.</figcaption></figure>
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/6-defeated.webp" width="1600" height="900" alt="Boarius defeated with an empty health bar."></div><figcaption class="cs-cap"><b>6. Defeated.</b> Boarius goes down and admits he got seasoned.</figcaption></figure>
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/7-victory.webp" width="1600" height="900" alt="Victory screen with words learned, battle stats, rewards including a recovered dictionary page and a new Spellacon encyclopedia entry, and a Continue Journey button."></div><figcaption class="cs-cap"><b>7. Victory.</b> New words, mistakes fixed, accuracy, crits, and time. You get the page you recovered, Boarius joins your Spellacon encyclopedia, and Cheese gives you a backhanded compliment. Continue Journey sends you back to the train.</figcaption></figure>
       </div>
@@ -377,9 +380,9 @@
   <section class="cs-sec" id="how-it-grows">
     <header><h2>How it grows</h2></header>
     <div class="cs-body">
-      <p>The point is to get kids to reach for harder words on their own. So we made harder words worth more.</p>
-      <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/damage-tiers.webp" width="1600" height="900" alt="Damage tiers. Smelly does 1x damage, pungent does 2x, and poignant does 3x."></div><figcaption class="cs-cap"><b>Same meaning, more damage.</b> Smelly hits for 1x, pungent for 2x, poignant for 3x. Misspell it and the spell fizzles, so big words are high risk, high reward.</figcaption></figure>
-      <p>Every page you win goes into Robin&rsquo;s grimoire with real definitions and what each word does in battle. Kids can also add pages by typing a word they&rsquo;ve never used before. That means looking up synonyms in a real dictionary actually pays off in the game.</p>
+      <p>We wanted kids to reach for harder words on their own, so we made harder words worth more.</p>
+      <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/damage-tiers.webp" width="1600" height="900" alt="Damage tiers. Smelly does 1x damage, pungent does 2x, and poignant does 3x."></div><figcaption class="cs-cap"><b>Same meaning, more damage.</b> Smelly hits for 1x, pungent for 2x, poignant for 3x. Misspell it and the spell fizzles, so a big word is a bigger risk.</figcaption></figure>
+      <p>Every page you win goes into Robin&rsquo;s grimoire with real definitions and what each word does in battle. Kids can also add pages by typing a word they&rsquo;ve never used before. So looking up synonyms in a real dictionary pays off in the game.</p>
       <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/grimoire.webp" width="1600" height="900" alt="Grimoire pages showing the words caramelize, concasser, crystallize, and curdle with definitions and battle effects."></div><figcaption class="cs-cap"><b>The grimoire.</b> Caramelize buys more time on defense. Concasser does double damage to plant types. Crystallize freezes an enemy for two turns.</figcaption></figure>
       <div class="cs-shots pair">
         <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/enemy-early.webp" width="1600" height="900" alt="Early game enemy Boarius attacking with a short sentence with a few mistakes."></div><figcaption class="cs-cap"><b>Early game.</b> Boarius attacks with a short sentence and a few easy mistakes.</figcaption></figure>
@@ -391,10 +394,10 @@
   <section class="cs-sec" id="the-world">
     <header><h2>The world</h2></header>
     <div class="cs-body">
-      <p class="cs-lead">The world is the message too. The village threw its mistakes away instead of fixing them, and those words came back as monsters.</p><p>In Wordbound, magic comes from words. Every spellcaster draws power from a magic dictionary kept in an old library in Calenor, Robin&rsquo;s mountain village. Robin is 12, can feel the magic humming inside words, and can&rsquo;t spell. Robin&rsquo;s big sister Ivy is the best spellcaster in the village. Robin hides every mistake behind jokes.</p><p>Then a gang of living typos called the Spellacons attacks. Their leader, Errata, rips the dictionary apart, splits the pages among the generals, and takes Ivy. Every spell in the realm goes dark.</p><p>A stray cat named Cheese finds Robin in the ruins. He has guarded the dictionary for 200 years, and he runs the Phantom Express, a ghost train that only shows up when the realm is in danger. Together they ride region by region to win the pages back and save Ivy. Errata was banished from the village long ago for misspelling words. Every misspelled word the village threw away after that ended up with Errata and came to life as a Spellacon. Robin&rsquo;s arc is our message, that making mistakes is how you get better.</p><figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/characters.webp?v=2" width="1600" height="900" alt="Robin, a young spellcaster in a pink hat and blue cape reading a book, next to Cheese, a black cat in a red conductor cap."></div><figcaption class="cs-cap"><b>Robin and Cheese.</b> The hero and the mentor, drawn by Kristy.</figcaption></figure>
-      <p>I co-wrote the worldbuilding with Matthew. Each region of the realm is run by a Spellacon general holding a stolen page, and each general controls one kind of word. General Hamton runs the food words, so the first region is the Forests of Flavor and Robin learns cooking words like caramelize and concasser there. Later regions bring harder words and messier sentences. The last stop is the gray edge of the world where every thrown away word ended up. That&rsquo;s where Errata holds Ivy.</p>
+      <p class="cs-lead">The village threw its mistakes away instead of fixing them, and those words came back as monsters.</p><p>In Wordbound, magic comes from words. Every spellcaster draws power from a magic dictionary kept in an old library in Calenor, Robin&rsquo;s mountain village. Robin is 12, can feel the magic humming inside words, and can&rsquo;t spell. Robin&rsquo;s big sister Ivy is the best spellcaster in the village. Robin hides every mistake behind jokes.</p><p>Then a gang of living typos called the Spellacons attacks. Their leader, Errata, rips the dictionary apart, splits the pages among the generals, and takes Ivy. Every spell in the realm goes dark.</p><p>A stray cat named Cheese finds Robin in the ruins. He has guarded the dictionary for 200 years, and he runs the Phantom Express, a ghost train that only shows up when the realm is in danger. Together they ride region by region to win the pages back and save Ivy. Errata was banished from the village long ago for misspelling words. Every misspelled word the village threw away after that ended up with Errata and came to life as a Spellacon. Robin&rsquo;s arc is our message, that making mistakes is how you get better.</p><figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/characters.webp?v=2" width="1600" height="900" alt="Robin, a young spellcaster in a pink hat and blue cape reading a book, next to Cheese, a black cat in a red conductor cap."></div><figcaption class="cs-cap"><b>Robin and Cheese.</b> The hero and the mentor, drawn by Kristy.</figcaption></figure>
+      <p>Matthew and I built the world together. Each region of the realm is run by a Spellacon general holding a stolen page, and each general controls one kind of word. General Hamton runs the food words, so the first region is the Forests of Flavor and Robin learns cooking words like caramelize and concasser there. Later regions bring harder words and messier sentences. The last stop is the gray edge of the world where every thrown away word ended up. That&rsquo;s where Errata holds Ivy.</p>
       <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/world-map.webp" width="1156" height="587" alt="Hand drawn map of the realm with the Forests of Flavor, Candy Valley, Mount Count, Frost Mountain Range, Dual Spires, Infernal Tunnel, and the Magic Dictionary."></div><figcaption class="cs-cap"><b>The realm.</b> Every region teaches its own set of words. Cheese tells you what&rsquo;s waiting at each stop, so kids pick where to go next.</figcaption></figure>
-      <p>Every page Robin wins back fixes a little more of the realm. Players see that ignoring mistakes is what broke the world, and fixing them is what saves it.</p>
+      <p>The realm broke because people ignored their mistakes, so every page Robin wins back fixes a little more of it.</p>
       <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/storyboard-1.webp" width="1179" height="882" alt="Storyboard sketches. Spellacons tear through the library, Errata holds up the dictionary, Robin hides in a doorway, and the Phantom Express pulls up."></div><figcaption class="cs-cap"><b>Opening storyboard.</b> The Spellacons raid the library, Errata takes the dictionary, and the Phantom Express arrives for Robin.</figcaption></figure>
       <figure><div class="cs-flow"><img loading="lazy" decoding="async" src="images/wordbound/storyboard-2.webp" width="1600" height="424" alt="Storyboard sketches of Robin holding a torn book, Robin sulking near Ivy, and a figure on a hill under a beam of light from a book."></div><figcaption class="cs-cap"><b>Robin and Ivy.</b> Robin grows up in Ivy&rsquo;s shadow, which is why every mistake feels so heavy.</figcaption></figure>
     </div>
@@ -403,18 +406,18 @@
   <section class="cs-sec" id="outcome">
     <header><h2>The outcome</h2></header>
     <div class="cs-body">
-      <p class="cs-lead">Five judges scored Wordbound at our final showcase. We averaged 16 out of 20.</p>
-      <div class="cs-cards">
-        <div class="cs-card"><span class="k">Social impact</span><h3>4.4 / 5</h3></div>
-        <div class="cs-card"><span class="k">Execution</span><h3>4.0 / 5</h3></div>
-        <div class="cs-card"><span class="k">Presentation</span><h3>3.8 / 5</h3></div>
-        <div class="cs-card"><span class="k">Creativity</span><h3>3.8 / 5</h3></div>
+      <p class="cs-lead">Five judges scored Wordbound at our final showcase, and we averaged 16 out of 20.</p>
+      <div class="cs-cards scores">
+        <div class="cs-card"><span class="k">Social impact</span><h3 data-count>4.4 / 5</h3></div>
+        <div class="cs-card"><span class="k">Execution</span><h3 data-count>4.0 / 5</h3></div>
+        <div class="cs-card"><span class="k">Presentation</span><h3 data-count>3.8 / 5</h3></div>
+        <div class="cs-card"><span class="k">Creativity</span><h3 data-count>3.8 / 5</h3></div>
       </div>
       <p>Social impact scored highest. One judge wrote that we &ldquo;went beyond informing people and addressed the issue.&rdquo; Others called out the fix it defense, the concept art, the train whistle, and Robin as a gender neutral hero.</p>
-      <p>The critiques taught me more.</p>
+      <p>I learned more from the critiques.</p>
       <div class="cs-cards grid2">
-        <div class="cs-card"><span class="k">01</span><h3>Red and green aren&rsquo;t enough</h3><p>My Oops screen shows wrong answers in red and right answers in green. A kid with red green colorblindness can&rsquo;t tell them apart. The fix is pairing color with shape. Underline wrong letters, and add a border once they&rsquo;re fixed.</p><p class="fixed">Fixed in the playable version.</p></div>
-        <div class="cs-card"><span class="k">02</span><h3>Quizzing isn&rsquo;t teaching</h3><p>One judge asked how kids actually learn new words. Battles check spelling more than they teach it. A miss should show the word&rsquo;s meaning and how to spell it, not just the right answer.</p><p class="fixed">Fixed in the playable version.</p></div>
+        <div class="cs-card"><span class="k">01</span><h3>Red and green look the same to some kids</h3><p>My Oops screen shows wrong answers in red and right answers in green, and a kid with red green colorblindness can&rsquo;t tell them apart. The fix is to add shapes, like an underline on wrong letters and a border once they&rsquo;re fixed.</p><p class="fixed">Fixed in the playable version.</p></div>
+        <div class="cs-card"><span class="k">02</span><h3>The battles quiz more than they teach</h3><p>One judge asked how kids learn new words. When a kid misses one, the game should show what the word means and how to spell it.</p><p class="fixed">Fixed in the playable version.</p></div>
         <div class="cs-card"><span class="k">03</span><h3>The idea wasn&rsquo;t new enough</h3><p>Our lowest score was a 2 in creativity. Spelling battle games already exist, and most faded because they didn&rsquo;t help kids learn. The same judge said a few more weeks would have gotten us there.</p></div>
         <div class="cs-card"><span class="k">04</span><h3>Spelling got lost</h3><p>Part of the audience only noticed the grammar mechanic. If people miss half the core loop in a pitch, the design needs to make it louder.</p></div>
       </div>
@@ -428,7 +431,7 @@
         <div class="cs-card"><h3>From the pivot</h3><ul><li>We should have picked the problem before the mechanic. By Witness had it backwards, and our professor caught it.</li><li>I liked By Witness, and dropping it was still the right call.</li></ul></div>
         <div class="cs-card"><h3>From Wordbound</h3><ul><li>Putting the message inside the mechanic worked. Social impact was our highest score.</li><li>I used red and green to show right and wrong without thinking about colorblind kids. I&rsquo;ll check for that earlier next time.</li></ul></div>
       </div>
-      <p class="cs-note">We finished Wordbound in December 2026 with a 10 page game design doc, a pitch deck, a sell sheet, and a gameplay demo. It&rsquo;s a design concept, not a shipped game. If we kept going, the next step would be playtesting with real kids.</p>
+      <p class="cs-note">We finished Wordbound in December 2026 with a 10 page game design doc, a pitch deck, a sell sheet, and a gameplay demo. It&rsquo;s still a design concept. If we kept going, we&rsquo;d playtest it with real kids next.</p>
     </div>
   </section>
 
@@ -460,7 +463,7 @@
   const capFor = el => { const fig = el.closest('figure'); if (fig && fig.querySelector('figcaption')) return fig.querySelector('figcaption').innerHTML; const n = el.closest('.cs-flow'); const p = n && n.nextElementSibling; return p && p.classList.contains('cs-cap') ? p.innerHTML : el.alt; };
   const show = k => { i = (k + imgs.length) % imgs.length; const el = imgs[i]; big.src = el.currentSrc || el.src; big.alt = el.alt; cap.innerHTML = capFor(el); count.textContent = (i + 1) + ' / ' + imgs.length; };
   imgs.forEach((el, k) => { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Enlarge: ' + el.alt);
-    const open = () => { show(k); lb.showModal(); };
+    const open = () => { show(k); const r = el.getBoundingClientRect(); lb.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`; lb.showModal(); };
     el.addEventListener('click', open); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }); });
   document.getElementById('lb-close').onclick = () => lb.close();
   document.getElementById('lb-prev').onclick = () => show(i - 1);
@@ -500,5 +503,6 @@
 <script src="js/blocked.js"></script>
 <script src="js/battle.js"></script>
 <script src="js/demo.js"></script>
+<script src="js/type.js"></script>
 </body>
 </html>

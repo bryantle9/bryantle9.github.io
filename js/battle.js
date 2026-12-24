@@ -159,7 +159,7 @@
       const go = () => check($('.box input').value);
       ui.innerHTML = `<div class="box spell"><div class="tm"><span></span><i></i></div><div class="txt"><label class="sr-only" for="sp${id}">Your spell</label><input id="sp${id}" ${field} maxlength="26" placeholder="Your word" value="${esc(keep)}"></div><button class="b nt"></button></div>${book(go, 'Cast')}`;
       active = $('.box input'); const run = clock(25, () => spell('Too slow! The spell fizzled.', 'Nothing lost. Try again.'));
-      active.oninput = run; active.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; focus('.box input'); active.setSelectionRange(99, 99);
+      active.oninput = run; active.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; focus('.box input'); active.setSelectionRange(99, 99); if (/^(Fizzle|You already|That word)/.test(old)) $('.box').classList.add('miss');
     }
     async function check(raw) {
       if (!dict) { cat('Hold on.', 'I am still flipping through the dictionary.'); await load(); }

@@ -16,8 +16,9 @@
 <meta name="twitter:image" content="https://bryantle.net/images/og-bryantle.png?v=2">
 <title>Bryant Le</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <style>
   :root {
     --cream: #FBF8F1;
@@ -281,6 +282,7 @@
   @media (max-width: 760px) { #hero { padding: 60px 5vw 64px; } }
 </style>
 <link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to content</a>
@@ -298,12 +300,12 @@
   <div class="hero-inner reveal stagger">
     <div class="hero-row">
       <div>
-        <h1 class="headline serif">Hi, I&rsquo;m Bryant</h1>
+        <h1 class="headline serif" data-rise>Hi, I&rsquo;m Bryant</h1>
         <p class="lede">UI/UX Designer &middot; Informatics Student @ UW&nbsp;Seattle</p>
         <p class="hero-say">I work zero to one, which means I find people a product leaves out, like kids still learning to read or guests who can&rsquo;t read the menu, and design the first version for them.</p>
         <div class="hero-ctas"><a class="cta" href="#work">See my work</a><a class="cta ghost" href="mailto:bryant.le9@outlook.com">Get in touch</a></div>
       </div>
-      <img class="hero-pic" src="images/bryant.webp" width="960" height="1200" alt="Bryant Le smiling in a red &aacute;o d&agrave;i with a gold embroidered dragon.">
+      <img class="hero-pic" fetchpriority="high" src="images/bryant.webp" width="960" height="1200" alt="Bryant Le smiling in a red &aacute;o d&agrave;i with a gold embroidered dragon.">
     </div>
   </div>
 </section>
@@ -325,7 +327,7 @@
       </div>
       <p class="p-desc">A fantasy game for kids 7 to 10 where spelling is how you attack and fixing grammar is how you defend. It started as a detective game called By Witness until we killed it and started over. I designed most of the UI/UX in Figma.</p>
       <ul class="proof"><li><b>16 / 20</b><span>average score from five judges at our final showcase</span></li><li><b>4.4 / 5</b><span>for social impact, our highest category</span></li><li><b>19 days</b><span>from scrapping our first game to finishing this one</span></li></ul>
-      <a class="p-link" href="wordbound.html">View More &rarr;</a>
+      <a class="p-link" href="wordbound.html">Read the Wordbound story &rarr;</a>
     </div>
   </div>
   <div class="project reveal stagger">
@@ -428,7 +430,7 @@
       </div>
       <p class="p-desc">Redesigns Din Tai Fung's handwritten paper ordering system into a QR code menu with photos and five languages, built from firsthand experience running food on the floor.</p>
       <ul class="proof"><li><b>80+</b><span>food running shifts behind the research</span></li><li><b>70</b><span>tables whose food I track on a shift</span></li><li><b>5</b><span>languages, picked before anything else</span></li></ul>
-      <a class="p-link" href="the-ticket.html">View More &rarr;</a>
+      <a class="p-link" href="the-ticket.html">Read The Ticket story &rarr;</a>
     </div>
   </div>
 
@@ -462,5 +464,6 @@
 <script src="js/battle.js"></script>
 <script src="js/order.js"></script>
 <script src="js/demo.js"></script>
+<script src="js/type.js"></script>
 </body>
 </html>

@@ -1,0 +1,53 @@
+/* Loaded last on every page: tap sizes, feedback, image viewer and text animations. */
+
+/* every link and button is at least 44px tall to a finger */
+.nav-links a, .logo { min-height: 44px; display: inline-flex; align-items: center; } .logo .yr { align-self: center; }
+.nav-links a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+a.cs-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 26px; }
+footer a:not(.cta):not(.top) { display: inline-flex !important; align-items: center; justify-content: center; min-height: 44px; margin-block: 0 !important; }
+footer a.top { min-height: 44px; align-items: center; display: flex !important; width: max-content; margin: 8px auto 0 !important; padding: 0 12px; }
+@media (pointer: coarse) { .cs-toc a { min-height: 44px; display: flex; align-items: center; } .cs-toc ol { padding: 4px 0; } .bt .b { position: relative; } .bt .b::after { content: ''; position: absolute; inset: -8px -4px; } }
+/* the cut off link is the hint that the row scrolls, so nothing fades over it */
+.cs-toc ol { -webkit-mask-image: none !important; mask-image: none !important; }
+.p-link, .cta, .download, .ab-btns a, .cs-toc a { transition: background-color .15s ease-out, color .15s ease-out, transform .1s ease-out; } .ab-btns a:active { transform: scale(.97); }
+
+/* image viewer: opens from the picture you tapped, closes faster than it opens, and the page behind stays put */
+html:has(dialog.lb[open]) { overflow: hidden; scrollbar-gutter: stable; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lb { opacity: 0; transform: scale(.97); transition: opacity .11s ease-in, transform .11s ease-in, display .11s allow-discrete, overlay .11s allow-discrete; } dialog.lb::backdrop { opacity: 0; transition: opacity .11s ease-in, display .11s allow-discrete, overlay .11s allow-discrete; }
+  dialog.lb[open] { opacity: 1; transform: none; animation: none; transition: opacity .2s ease-out, transform .28s cubic-bezier(.16, 1, .3, 1), display .28s allow-discrete, overlay .28s allow-discrete; } dialog.lb[open]::backdrop { opacity: 1; transition: opacity .2s ease-out; }
+  @starting-style { dialog.lb[open] { opacity: 0; transform: scale(.82); } dialog.lb[open]::backdrop { opacity: 0; } }
+}
+
+/* demos: small answers right where you tapped */
+.bt .bar i::before { transition: width .4s cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .demo.on .live { animation: dlive .25s ease-out; } @keyframes dlive { from { opacity: 0; } }
+  .ph .qt output.pop { animation: qpop .2s ease-out; } @keyframes qpop { 45% { transform: scale(1.18); } }
+  .bt .box.miss { animation: bshake .3s linear; } @keyframes bshake { 16%, 50%, 84% { transform: translateX(-6px); } 33%, 67% { transform: translateX(6px); } }
+  .bt .xpb i { animation: bxp .8s .25s cubic-bezier(.65, 0, .35, 1) backwards; transform-origin: 0 50%; } @keyframes bxp { from { transform: scaleX(.12); } }
+  .bt .rw { animation: brw .3s cubic-bezier(.16, 1, .3, 1) backwards; } .bt .rw:nth-of-type(2) { animation-delay: .05s; } .bt .rw:nth-of-type(3) { animation-delay: .1s; } .bt .rw:nth-of-type(4) { animation-delay: .15s; } @keyframes brw { from { opacity: 0; transform: translateY(12px); } }
+}
+
+/* text animations. The real text always stays in the page; a copy moves on top of it, then goes away. */
+.ta { position: relative; } .ta.run > .ta-src { color: transparent; }
+.ta-c { position: absolute; overflow: hidden; pointer-events: none; } .ta-c i { display: block; font-style: normal; white-space: pre; will-change: transform; }
+.ta-c.rise i { transform-origin: 0 100%; animation: trise .62s cubic-bezier(.16, 1, .3, 1) both; } @keyframes trise { from { transform: translateY(110%) rotate(9deg); } }
+.ta-c.roll { -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); } .ta-c.roll i { text-align: center; }
+
+/* By Witness becomes Wordbound */
+.swap { position: relative; margin: 8px 0 26px; padding: 34px 20px 38px; border-radius: 22px; overflow: hidden; text-align: center; color: #fbf8f1; background: linear-gradient(rgba(20, 30, 26, .8), rgba(20, 30, 26, .8)), url(../images/play/forest.webp) center / cover; }
+.swap span { display: block; width: max-content; margin: 0 auto; }
+.swap .old { position: relative; font: 700 clamp(22px, 3.4vw, 36px)/1.2 'Newsreader', serif; opacity: .62; } .swap .old::after { content: ''; position: absolute; left: -5%; width: 110%; top: 50%; height: 4px; border-radius: 2px; background: #ff5a3c; transform: rotate(-3deg); }
+.swap .new { position: relative; font: 400 clamp(62px, 11vw, 124px)/1 'Jersey 10', monospace; margin-top: 6px; filter: drop-shadow(0 3px 0 #4a2a0a); background: linear-gradient(#fff3c0 12%, #f2c14e 38%, #a86a17 54%, #f7d672 72%, #d99a2b 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .swap.wait .old { transform: translateY(70%) scale(1.8); opacity: 1; } .swap.wait .old::after { transform: rotate(-3deg) scaleX(0); } .swap.wait .new { opacity: 0; transform: translateY(40px); }
+  .swap.go .old::after { transform-origin: 0 50%; animation: sline .35s .35s cubic-bezier(.65, 0, .35, 1) both; } .swap.go .old { animation: sold .45s .8s cubic-bezier(.65, 0, .35, 1) both; } .swap.go .new { animation: snew .5s .95s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes sline { from { transform: rotate(-3deg) scaleX(0); } } @keyframes sold { from { transform: translateY(70%) scale(1.8); opacity: 1; } } @keyframes snew { from { opacity: 0; transform: translateY(40px); filter: blur(10px) drop-shadow(0 3px 0 #4a2a0a); } }
+  .swap.go::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, .3) 50%, transparent 56%); transform: translateX(-100%); animation: sglint .7s 1.45s cubic-bezier(.65, 0, .35, 1) both; } @keyframes sglint { to { transform: translateX(100%); } }
+}
+
+/* the four judge scores stay together */
+.cs-cards.scores { grid-template-columns: repeat(4, 1fr); gap: 12px; } .scores .cs-card { padding: 20px 18px; } .scores .cs-card .k { letter-spacing: .02em; margin-bottom: 10px; } .scores .cs-card h3 { margin: 0; }
+@media (max-width: 1100px) { .cs-cards.scores { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .cs-next .t { font-size: 13.4vw; } }

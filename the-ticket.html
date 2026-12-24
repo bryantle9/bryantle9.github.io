@@ -16,8 +16,9 @@
 <meta name="twitter:image" content="https://bryantle.net/images/og-the-ticket.png">
 <title>Bryant Le</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <style>
   :root { --cream: #FBF8F1; --ink: #1E1D19; --ink-soft: #6C6A5F; --line: #E3DECD; --accent: #B44B28; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -206,6 +207,7 @@
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 <link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -241,7 +243,7 @@
 
   <section class="cs-sec" id="overview">
     <header><h2>The short version</h2></header>
-    <div class="cs-body"><dl class="short"><div><dt>Problem</dt><dd>Guests order on a paper sheet in English. Dishes look alike, numbers get misread, and the wrong food reaches the table.</dd></div><div><dt>Why now</dt><dd>The 2026 World Cup filled Seattle with fans from all over the world. A lot of them needed pictures to know what they were ordering.</dd></div><div><dt>What I did</dt><dd>I did all of it. I researched it on my own shifts, designed five screens in Figma, and built the playable version below.</dd></div><div><dt>Outcome</dt><dd>A finished concept that guests haven&rsquo;t tested yet. I don&rsquo;t have numbers on wrong orders, so I share what I learned and what I&rsquo;d measure.</dd></div></dl></div>
+    <div class="cs-body"><dl class="short"><div><dt>Problem</dt><dd>Guests order on a paper sheet in English. Dishes look alike, numbers get misread, and the wrong food reaches the table.</dd></div><div><dt>Why now</dt><dd>The 2026 World Cup filled Seattle with fans from all over the world. A lot of them needed pictures to know what they were ordering.</dd></div><div><dt>What I did</dt><dd>I did all of it, from research on my own shifts to five screens in Figma and the playable version below.</dd></div><div><dt>Outcome</dt><dd>A finished concept that guests haven&rsquo;t tested yet. I don&rsquo;t have numbers on wrong orders, so I share what I learned and what I&rsquo;d measure.</dd></div></dl></div>
   </section>
 
   <section class="cs-sec full" id="play">
@@ -274,7 +276,7 @@
         <tr><td>Handwritten numbers get misread</td><td class="arrow">&rarr;</td><td>Tap to add quantities, no handwriting</td></tr>
         <tr><td>Guests who don't read English guess</td><td class="arrow">&rarr;</td><td>Pick a language before anything else</td></tr>
         <tr><td>Mistakes reach the kitchen before anyone catches them</td><td class="arrow">&rarr;</td><td>A server confirms every order at the table</td></tr>
-        <tr><td>Some guests love the paper sheet</td><td class="arrow">&rarr;</td><td>Digital sits next to paper, not instead of it</td></tr>
+        <tr><td>Some guests love the paper sheet</td><td class="arrow">&rarr;</td><td>Keep the paper sheet and add digital next to it</td></tr>
       </table>
     </div>
   </section>
@@ -284,8 +286,8 @@
     <div class="cs-body">
       <div class="cs-cards">
         <div class="cs-card"><span class="k">01</span><h3>Language first</h3><p>The first screen asks guests to pick English, Spanish, Japanese, Vietnamese, or Traditional Chinese. Everything after follows their choice.</p></div>
-        <div class="cs-card"><span class="k">02</span><h3>Photos that tell dishes apart</h3><p>Spicy Wontons say "No broth." Wonton Soup says "clear broth with green onion." Two dishes that looked the same now look clearly different.</p></div>
-        <div class="cs-card"><span class="k">03</span><h3>Server confirms</h3><p>Orders go to the server, not straight to the kitchen. That keeps the human part of service and catches mistakes early.</p></div>
+        <div class="cs-card"><span class="k">02</span><h3>Photos that tell dishes apart</h3><p>Spicy Wontons say "No broth." Wonton Soup says "clear broth with green onion." Guests can tell them apart before they order.</p></div>
+        <div class="cs-card"><span class="k">03</span><h3>Server confirms</h3><p>Orders go to the server first, which keeps the human part of service and catches mistakes early.</p></div>
       </div>
       <p>Badges mark guest favorites, gluten free, vegan, and vegetarian dishes, and the review screen reminds guests that the kitchen uses shared equipment.</p>
     </div>
@@ -293,7 +295,7 @@
 
   <section class="cs-sec" id="decisions">
     <header><h2>Decisions and trade offs</h2></header>
-    <div class="cs-body"><p class="cs-lead">Each of these decisions made ordering easier for guests, and each one had a cost.</p><div class="calls"><div class="call"><h3>A server confirms every order</h3><div><p><b>Instead of</b> sending it straight to the kitchen.</p><p><b>Why.</b> It keeps the human part of service and catches mistakes before food gets made.</p><p><b>What it cost.</b> Servers get one more step during a rush.</p></div></div><div class="call"><h3>Digital sits next to paper</h3><div><p><b>Instead of</b> replacing the sheet.</p><p><b>Why.</b> Some guests love the paper sheet, so I didn&rsquo;t want to take it away.</p><p><b>What it cost.</b> The restaurant has to run two systems at once.</p></div></div><div class="call"><h3>Language comes first</h3><div><p><b>Instead of</b> a small language button in the corner.</p><p><b>Why.</b> Guests who need it most shouldn&rsquo;t have to find it. Every screen after follows their choice.</p><p><b>What it cost.</b> English readers tap one extra time before they see food.</p></div></div><div class="call"><h3>A photo on every dish</h3><div><p><b>Instead of</b> a text list that fits on one screen.</p><p><b>Why.</b> Spicy Wontons say &ldquo;No broth.&rdquo; Wonton Soup says &ldquo;clear broth.&rdquo; Two dishes that looked the same on paper now look different.</p><p><b>What it cost.</b> Guests scroll more, so I used category tabs to keep each list short.</p></div></div></div><h3>The risk I worried about</h3><p>Badges for gluten free, vegan, and vegetarian dishes can promise too much, because the kitchen uses shared equipment. So the review screen says that before the order goes out.</p></div>
+    <div class="cs-body"><p class="cs-lead">Each of these decisions made ordering easier for guests, and each one had a cost.</p><div class="calls"><div class="call"><h3>A server confirms every order</h3><div><p><b>Instead of</b> sending it straight to the kitchen.</p><p><b>Why.</b> It keeps the human part of service and catches mistakes before food gets made.</p><p><b>What it cost.</b> Servers get one more step during a rush.</p></div></div><div class="call"><h3>The paper sheet stays</h3><div><p><b>Instead of</b> replacing the sheet.</p><p><b>Why.</b> Some guests love the paper sheet, so I didn&rsquo;t want to take it away.</p><p><b>What it cost.</b> The restaurant has to run two systems at once.</p></div></div><div class="call"><h3>Language comes first</h3><div><p><b>Instead of</b> a small language button in the corner.</p><p><b>Why.</b> Guests who need it most shouldn&rsquo;t have to find it. Every screen after follows their choice.</p><p><b>What it cost.</b> English readers tap one extra time before they see food.</p></div></div><div class="call"><h3>A photo on every dish</h3><div><p><b>Instead of</b> a text list that fits on one screen.</p><p><b>Why.</b> Spicy Wontons and Wonton Soup look almost the same on paper, and a photo shows the difference in any language.</p><p><b>What it cost.</b> Guests scroll more, so I used category tabs to keep each list short.</p></div></div></div><h3>The risk I worried about</h3><p>Badges for gluten free, vegan, and vegetarian dishes can promise too much, because the kitchen uses shared equipment. So the review screen says that before the order goes out.</p></div>
   </section>
 
   <section class="cs-sec" id="the-flow">
@@ -312,19 +314,19 @@
       <p class="cs-lead">Guests keep getting double the Sea Salt Cream because of how the menu counts it.</p>
       <p>Every Sea Salt Cream order comes with two. When guests mark &ldquo;1,&rdquo; they think they&rsquo;re getting one, and then two show up. The number counts orders, but guests read it as cups. I see this on shift and haven&rsquo;t found a fix I&rsquo;m happy with yet. Here&rsquo;s where I&rsquo;m starting.</p>
       <div class="ssc"><div class="ssc-card" data-cream="today"><span class="ssc-tag">Today</span><div class="ssc-item"><span class="ssc-name">Sea Salt Cream</span><span class="ssc-step"><button data-d="-1" aria-label="Fewer">&minus;</button><output aria-live="polite">1</output><button data-d="1" aria-label="More">+</button></span></div><div class="cups"></div><p class="ssc-note"></p></div><div class="ssc-card" data-cream="idea"><span class="ssc-tag">The idea</span><div class="ssc-item"><span class="ssc-name">Sea Salt Cream<span class="ssc-unit">2 per order</span></span><span class="ssc-step"><button data-d="-1" aria-label="Fewer">&minus;</button><output aria-live="polite">1</output><button data-d="1" aria-label="More">+</button></span></div><div class="cups"></div><p class="ssc-note"></p></div></div>
-      <p class="cs-cap"><b>Tap the plus and minus.</b> This is a sketch, not final. I&rsquo;ll design and test it properly in Figma.</p>
+      <p class="cs-cap"><b>Tap the plus and minus.</b> This is still a sketch, and I&rsquo;ll design and test it properly in Figma.</p>
       <div class="cs-cards">
-        <div class="cs-card"><span class="k">01</span><h3>Name the unit</h3><p>&ldquo;2 per order&rdquo; goes right under the dish name, not in fine print.</p></div>
+        <div class="cs-card"><span class="k">01</span><h3>Name the unit</h3><p>&ldquo;2 per order&rdquo; goes right under the dish name.</p></div>
         <div class="cs-card"><span class="k">02</span><h3>Count what they get</h3><p>The stepper says &ldquo;1 order &middot; 2 cups,&rdquo; so the mistake gets caught at the tap.</p></div>
         <div class="cs-card"><span class="k">03</span><h3>Back it up</h3><p>Show two cups in the photo, and list &ldquo;2 cups&rdquo; on the review screen before it goes to the server.</p></div>
       </div>
-      <p>The open question is whether guests read any of it. Testing with real guests will tell me which fix actually changes what they order.</p>
+      <p>I don&rsquo;t know yet if guests will read any of it. Testing with real guests will tell me which fix changes what they order.</p>
     </div>
   </section>
 
   <section class="cs-sec" id="outcome">
     <header><h2>The outcome</h2></header>
-    <div class="cs-body"><p class="cs-lead">I finished the design, but no guests have used it yet.</p><p>That means I can&rsquo;t say it cuts down on wrong orders. The number I&rsquo;d track is how often the wrong dish reaches a table, on paper compared to the phone.</p>
+    <div class="cs-body"><p class="cs-lead">I finished the design, but no guests have used it yet, so I can&rsquo;t say it cuts down on wrong orders.</p><p>The number I&rsquo;d track is how often the wrong dish reaches a table, on paper compared to the phone.</p>
       <div class="cs-two">
         <div class="cs-card"><h3>Next steps</h3><ul><li>Test the flow with coworkers and a few guests, and see where they hesitate.</li><li>Compare how often orders go wrong on paper vs digital.</li><li>Let guests add items mid meal without starting over.</li></ul></div>
         <div class="cs-card"><h3>What I learned</h3><ul><li>I see this problem every shift, so I already knew where orders go wrong before I opened Figma.</li><li>One line like "No broth" is enough to tell two dishes apart.</li><li>I kept the server in the process because they catch mistakes a phone can&rsquo;t.</li></ul></div>
@@ -361,7 +363,7 @@
   const capFor = el => { const fig = el.closest('figure'); if (fig && fig.querySelector('figcaption')) return fig.querySelector('figcaption').innerHTML; const n = el.closest('.cs-flow'); const p = n && n.nextElementSibling; return p && p.classList.contains('cs-cap') ? p.innerHTML : el.alt; };
   const show = k => { i = (k + imgs.length) % imgs.length; const el = imgs[i]; big.src = el.currentSrc || el.src; big.alt = el.alt; cap.innerHTML = capFor(el); count.textContent = (i + 1) + ' / ' + imgs.length; };
   imgs.forEach((el, k) => { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Enlarge: ' + el.alt);
-    const open = () => { show(k); lb.showModal(); };
+    const open = () => { show(k); const r = el.getBoundingClientRect(); lb.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`; lb.showModal(); };
     el.addEventListener('click', open); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }); });
   document.getElementById('lb-close').onclick = () => lb.close();
   document.getElementById('lb-prev').onclick = () => show(i - 1);

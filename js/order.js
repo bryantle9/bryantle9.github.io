@@ -78,7 +78,7 @@
     const f = s => sc.querySelector(s)?.focus({ preventScroll: true });
     root.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-      if (d.q) { sc.classList.remove('fwd', 'rev'); cart[d.q] = Math.max(0, Math.min(9, (cart[d.q] || 0) + +d.d)); if (!cart[d.q]) delete cart[d.q]; draw(true); f(`[data-q="${d.q}"][data-d="${d.d}"]`); }
+      if (d.q) { sc.classList.remove('fwd', 'rev'); cart[d.q] = Math.max(0, Math.min(9, (cart[d.q] || 0) + +d.d)); if (!cart[d.q]) delete cart[d.q]; draw(true); f(`[data-q="${d.q}"][data-d="${d.d}"]`); sc.querySelector(`[data-q="${d.q}"]`).nextElementSibling.classList.add('pop'); }
       else if (d.l) { sc.classList.remove('fwd', 'rev'); lang = d.l; draw(true); f(`[data-l="${lang}"]`); }
       else if (d.t) { tab = d.t; sc.classList.remove('fwd', 'rev'); draw(); f(`.tabs [data-t="${tab}"]`); }
       else if (d.v) { const o = ['lang', 'menu', 'review', 'done'], back = o.indexOf(d.v) < o.indexOf(view); if (view === 'done') { cart = {}; tab = 'app'; } view = d.v; draw().focus({ preventScroll: true }); sc.classList.remove('fwd', 'rev'); void sc.offsetWidth; sc.classList.add(back ? 'rev' : 'fwd'); }
