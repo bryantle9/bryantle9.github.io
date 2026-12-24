@@ -17,8 +17,8 @@
   // [shown, right, why]. A plain string is already correct.
   const LINES = [
     [['Your', "You're", 'short for you are'], ['probly', 'probably', 'say all three parts, prob ab ly'], ['to', 'too', 'too means more than enough'], 'slow', 'to', 'run', 'farther', ['then', 'than', 'than compares two things'], 'me!'],
-    [['Im', "I'm", 'short for I am'], 'going', ['too', 'to', 'to points at what comes next'], 'bash', ["you're", 'your', 'your means it belongs to you'], 'skull', 'in', ['wit', 'with', 'with ends in th'], 'my', 'head!'],
-    [['Their', 'There', 'their means it belongs to them'], 'is', 'no', 'escaping', 'me,', 'so', 'stop', ["you're", 'your', 'your means it belongs to you'], ['runing', 'running', 'double the n before ing'], ['alredy!', 'already!', 'all plus ready, with one l']]
+    [['Im', "I'm", 'short for I am'], 'going', ['too', 'to', 'to points at what comes next'], 'sneeze', 'on', ["you're", 'your', 'your means it belongs to you'], 'sandwich', ['wit', 'with', 'with ends in th'], 'my', 'big', 'snout!'],
+    [['Their', 'There', 'their means it belongs to them'], 'is', 'mud', 'on', ["you're", 'your', 'your means it belongs to you'], 'shoes,', 'so', 'stop', ['runing', 'running', 'double the n before ing'], ['alredy!', 'already!', 'all plus ready, with one l']]
   ];
   const HINTS = [["Oh brother, I mean look at that thing's honker.", "I'm sure you can come up with something real stinky to make it hurt."], ['Any word works, but he hates bad smells.', 'Try the one that starts with P and stings your nose.'], ['Do I have to do everything?', 'P, U, N, G, E, N, T. Pungent.']];
   const BASE = 12, RUDE = 20; // damage per tier (stinky words double it), and what a bad word costs Robin
