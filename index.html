@@ -248,6 +248,7 @@
   h1.headline .soft { color: #8A857A; }
   .lede { text-align: left; margin: 0 0 36px; max-width: 36em; font-size: clamp(18px, 1.9vw, 22px); color: #4A473F; }
   .hero-ctas { justify-content: flex-start; }
+  @media (max-width: 480px) { .hero-ctas { gap: 8px; } .hero-ctas .cta { padding: 12px 13px; font-size: 15px; } }
   .about-grid { grid-template-columns: 1fr 2fr; align-items: start; }
   .about-statement { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(26px, 3vw, 40px); line-height: 1.22; letter-spacing: -0.01em; max-width: 26ch; color: var(--ink); }
   .about-statement .soft { color: #8A857A; }
@@ -281,7 +282,7 @@
   #hero .lede { font-size: clamp(19px, 1.8vw, 23px); max-width: 40ch; margin-bottom: 34px; }
   @media (max-width: 760px) { #hero { padding: 60px 5vw 64px; } }
 </style>
-<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/demos.css?v=2">
 <link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
@@ -303,7 +304,7 @@
         <h1 class="headline serif" data-rise>Hi, I&rsquo;m Bryant</h1>
         <p class="lede">UI/UX Designer &middot; Informatics Student @ UW&nbsp;Seattle</p>
         <p class="hero-say">I work zero to one, which means I find people a product leaves out, like kids still learning to read or guests who can&rsquo;t read the menu, and design the first version for them.</p>
-        <div class="hero-ctas"><a class="cta" href="#work">See my work</a><a class="cta ghost" href="mailto:bryant.le9@outlook.com">Get in touch</a></div>
+        <div class="hero-ctas"><a class="cta" href="#work">See my work</a><a class="cta ghost" href="resume.html">Resume</a><a class="cta ghost" href="mailto:bryant.le9@outlook.com">Get in touch</a></div>
       </div>
       <img class="hero-pic" fetchpriority="high" src="images/bryant.webp" width="960" height="1200" alt="Bryant Le smiling in a red &aacute;o d&agrave;i with a gold embroidered dragon.">
     </div>
@@ -415,7 +416,7 @@
       </svg>
       <span class="phones">
         <span class="phone-frame back">
-          <img src="images/the-ticket/phone-back.webp" width="542" height="1000" decoding="async" alt="Redesigned menu screen with categories, dish photos, and quantity steppers">
+          <img src="images/the-ticket/phone-back.webp?v=2" width="542" height="1000" decoding="async" alt="Redesigned menu screen with categories, dish photos, and quantity steppers">
         </span>
         <span class="phone-frame front">
           <img src="images/the-ticket/phone-front.webp" width="490" height="1000" decoding="async" alt="Review order screen with itemized list and total">
@@ -462,7 +463,7 @@
 
 <script src="js/blocked.js"></script>
 <script src="js/battle.js"></script>
-<script src="js/order.js"></script>
+<script src="js/order.js?v=2"></script>
 <script src="js/demo.js"></script>
 <script src="js/type.js"></script>
 </body>
