@@ -2,454 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="UI/UX designer and Informatics student at the University of Washington. Case studies for Wordbound and The Ticket.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryant Le, UI/UX designer</title>
+<meta name="description" content="Bryant Le is a UI/UX designer and Informatics student at the University of Washington. Play his two projects, Wordbound and The Ticket.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bryant Le">
-<meta property="og:title" content="Bryant Le | UI/UX Portfolio">
-<meta property="og:description" content="UI/UX designer and Informatics student at the University of Washington. Case studies for Wordbound and The Ticket.">
+<meta property="og:title" content="Bryant Le, UI/UX designer">
+<meta property="og:description" content="Bryant Le is a UI/UX designer and Informatics student at the University of Washington. Play his two projects, Wordbound and The Ticket.">
 <meta property="og:url" content="https://bryantle.net/">
-<meta property="og:image" content="https://bryantle.net/images/og-bryantle.png?v=2">
+<meta property="og:image" content="https://bryantle.net/images/og-bryantle.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bryantle.net/images/og-bryantle.png?v=2">
-<title>Bryant Le</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --cream: #FBF8F1;
-    --ink: #1E1D19;
-    --ink-soft: #6C6A5F;
-    --line: #E3DECD;
-    --glow: #7FB0A0;
-    --accent: #B44B28;
-    --banner: #55575E;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Work Sans', sans-serif;
-    line-height: 1.6;
-  }
-
-  .serif { font-family: 'Newsreader', serif; }
-  a { color: inherit; }
-
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--cream);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 28px 6vw;
-  }
-  .logo { font-family: 'Newsreader', serif; font-weight: 800; font-size: 24px; }
-  .nav-links { display: flex; gap: 34px; font-size: 15px; }
-  .nav-links a { text-decoration: none; }
-  .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-  /* HERO */
-  #hero { position: relative; text-align: center; padding: 60px 6vw 100px; overflow: hidden; }
-  #hero .glow { top: auto; bottom: 40px; }
-  .glow {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle closest-side, var(--glow) 0%, rgba(127,176,160,0) 100%);
-    opacity: 0.55;
-    z-index: 0;
-  }
-  .grain { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.28 0 0 0 0 0.24 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); -webkit-mask-image: radial-gradient(circle closest-side at 50% 55%, #000 0%, transparent 100%); mask-image: radial-gradient(circle closest-side at 50% 55%, #000 0%, transparent 100%); }
-  .hero-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
-  h1.name {
-    font-family: 'Newsreader', serif;
-    font-weight: 800;
-    font-style: italic;
-    font-size: clamp(52px, 8.5vw, 92px);
-    line-height: 1;
-    margin-bottom: 20px;
-  }
-  .pronounce { font-size: clamp(19px, 2.8vw, 25px); margin-bottom: 22px; color: var(--ink-soft); }
-  .pronounce .role { font-style: italic; font-family: 'Newsreader', serif; color: var(--accent); }
-  .rule { width: 100%; height: 1.5px; background: var(--ink); margin: 0 auto 32px; opacity: 0.7; }
-
-  .points { text-align: left; max-width: 560px; margin: 0 auto 60px; }
-  .points p { font-size: clamp(19px, 2.4vw, 23px); margin-bottom: 14px; }
-  .points .num { font-family: 'Newsreader', serif; font-style: italic; color: var(--accent); }
-
-  .look-prompt { font-size: 17px; margin-bottom: 14px; color: var(--ink-soft); }
-  .arrow-down { display: inline-block; font-size: 20px; animation: bob 2.2s ease-in-out infinite; }
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-  @media (prefers-reduced-motion: reduce) { .arrow-down { animation: none; } }
-
-  /* WORK */
-  #work { padding: 40px 5vw 100px; max-width: 1440px; margin: 0 auto; }
-  .work-head { margin-bottom: 50px; }
-  .work-head h2 { font-family: 'Newsreader', serif; font-weight: 700; font-size: clamp(32px, 4.6vw, 46px); margin-bottom: 8px; }
-  .work-head .updated { color: var(--ink-soft); font-size: 14px; }
-
-  .project { display: grid; grid-template-columns: 1.7fr 1fr; gap: 70px; align-items: center; margin-bottom: 110px; }
-  @media (max-width: 860px) { .project { grid-template-columns: 1fr; gap: 28px; } }
-
-  .banner {
-    background: linear-gradient(180deg, var(--banner) 0%, var(--banner) 74%, #47494F 74%, #47494F 100%);
-    border-radius: 10px;
-    aspect-ratio: 5 / 3;
-    position: relative;
-    overflow: hidden;
-  }
-  .props {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.95;
-  }
-  .phones {
-    position: absolute;
-    inset: 0;
-  }
-  .phone-frame {
-    position: absolute;
-  }
-  .phone-frame.back {
-    left: 38%;
-    top: 3%;
-    height: 94%;
-    z-index: 1;
-  }
-  .phone-frame.front {
-    left: 60%;
-    top: 1%;
-    height: 98%;
-    z-index: 2;
-  }
-  .phone-frame img {
-    display: block;
-    height: 100%;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 20px 34px rgba(0,0,0,0.35));
-  }
-  .phone-frame.back img { filter: brightness(0.96); }
-  @media (max-width: 560px) {
-    .phone-frame.back { left: 34%; }
-    .phone-frame.front { left: 54%; }
-  }
-
-  a.banner { display: block; text-decoration: none; transition: transform 0.4s ease; }
-  a.banner:hover { transform: scale(1.01); }
-  @media (prefers-reduced-motion: reduce) { a.banner { transition: none; } }
-  .p-title { font-family: 'Newsreader', serif; font-weight: 700; font-size: clamp(34px, 4vw, 50px); margin-bottom: 16px; }
-  .tags { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tag { border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; font-size: 14px; padding: 6px 16px; border-radius: 999px; }
-  .p-desc { font-size: 17px; color: var(--ink-soft); max-width: 460px; }
-  .p-link { display: inline-block; margin-top: 22px; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; border: 1.5px solid var(--ink); padding: 10px 20px; border-radius: 999px; transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease; }
-  .p-link:hover { background: var(--ink); color: var(--cream); }
-  .bw-banner { display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 5 / 3; background: #F1ECE4; border: 1px solid var(--line); }
-  .bw-banner img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  .bw-banner:hover img { transform: scale(1.02); }
-  @media (prefers-reduced-motion: reduce) { .bw-banner img { transition: none; } }
-
-  #about { padding: 20px 5vw 100px; max-width: 1100px; margin: 0 auto; }
-  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 70px; border-top: 1.5px solid var(--ink); padding-top: 36px; }
-  .about-grid h2 { font-family: 'Newsreader', serif; font-weight: 700; font-size: clamp(32px, 4.6vw, 46px); line-height: 1.1; }
-  .say-it { margin-top: 10px; font-size: 15px; color: var(--ink); }
-  .say-it span { color: var(--ink-soft); }
-  .about-body p { font-size: 18px; margin-bottom: 14px; max-width: 620px; }
-  .about-facts { grid-column: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 6px; }
-  .about-facts dt, .tk-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 600; }
-  .about-facts dd { font-size: 15px; }
-  .about-facts .sub { display: block; font-size: 13px; color: var(--ink-soft); }
-  .toolkit { margin-top: 64px; display: grid; grid-template-columns: 1fr 2fr; column-gap: 70px; }
-  .toolkit h3 { font-family: 'Newsreader', serif; font-weight: 700; font-size: 28px; grid-row: span 3; }
-  .tk-row { grid-column: 2; display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .tk-items { font-size: 16px; }
-  @media (max-width: 760px) { .about-grid, .toolkit { grid-template-columns: 1fr; } .about-facts, .tk-row { grid-column: 1; } .about-facts { grid-template-columns: 1fr 1fr; } .toolkit h3 { grid-row: auto; margin-bottom: 6px; } .tk-row { grid-template-columns: 1fr; gap: 4px; } }
-  footer .top { display: block; margin-top: 18px; font-size: 13px; color: var(--ink-soft); }
-  footer { text-align: center; padding: 60px 6vw 90px; }
-  footer .end { font-family: 'Newsreader', serif; font-style: italic; font-size: 21px; margin-bottom: 10px; }
-  .cta { display: inline-block; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; font-size: 16px; padding: 12px 24px; border-radius: 999px; margin: 6px 0 20px; transition: background 0.2s ease, transform 0.12s ease; }
-  .cta:hover { background: var(--accent); }
-  footer .email { display: inline-block; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; margin-bottom: 6px; }
-  footer .note { display: block; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 6px; }
-
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(.16,1,.3,1), transform 0.6s cubic-bezier(.16,1,.3,1); }
-  .reveal.in { opacity: 1; transform: translateY(0); }
-  .reveal.stagger { opacity: 1; transform: none; }
-  .reveal.stagger > * { opacity: 0; transform: translateY(16px); transition: opacity 0.6s cubic-bezier(.16,1,.3,1), transform 0.6s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i, 0) * 60ms); }
-  .reveal.stagger.in > * { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal, .reveal.stagger > * { opacity: 1; transform: none; transition: none; } }
-
-  /* shared polish */
-  h1, h2, h3, .p-title, .name { text-wrap: balance; }
-  p, li { text-wrap: pretty; }
-  .btn:active, .download:active, .p-link:active, .cta:active { transform: scale(0.97); }
-  a.banner:active, .bw-banner:active { transform: scale(0.99); }
-  .facts dd, .row { font-variant-numeric: tabular-nums; }
-  .nav-links { align-items: center; }
-  .nav-cta { border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 16px; text-decoration: none !important; transition: background 0.2s ease, color 0.2s ease; }
-  .nav-cta:hover, .nav-cta[aria-current] { background: var(--ink); color: var(--cream); }
-  @media (max-width: 520px) { nav { padding: 20px 5vw; } .nav-links { gap: 14px; font-size: 14px; } .nav-links a.nav-cta { padding: 7px 12px; } }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  section[id] { scroll-margin-top: 90px; }
-
-
-  /* revamp: hero */
-  #hero { padding: 90px 6vw 130px; }
-  .eyebrow { font-size: 15px; color: var(--ink-soft); margin-bottom: 22px; letter-spacing: 0.01em; }
-  .eyebrow .me { color: var(--ink); }
-  .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; font-weight: 600; }
-  h1.headline { font-family: 'Newsreader', serif; font-weight: 700; font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -0.015em; max-width: 21ch; margin: 0 auto 26px; }
-  h1.headline em { font-style: italic; font-weight: 800; color: var(--accent); }
-  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-soft); max-width: 34em; margin: 0 auto 34px; }
-  .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .cta.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
-  .cta.ghost:hover { background: var(--ink); color: var(--cream); }
-  .hero-ctas .cta { margin: 0; border: 1.5px solid var(--ink); }
-  .sec-num { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
-  .tk-head { grid-row: span 4; }
-  .toolkit h3 { grid-row: auto; }
-  /* revamp: project image affordance */
-  a.banner, .bw-banner { position: relative; }
-  a.banner::after, .bw-banner::after { content: "View case study \2192"; position: absolute; right: 16px; bottom: 16px; background: var(--cream); color: var(--ink); font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
-  a.banner:hover::after, .bw-banner:hover::after, a.banner:focus-visible::after, .bw-banner:focus-visible::after { opacity: 1; transform: none; }
-  @media (hover: none) { a.banner::after, .bw-banner::after { opacity: 1; transform: none; } }
-
-  /* revamp 2: hero and about */
-  #hero { overflow-x: clip; overflow-y: visible; }
-  body > nav { background: transparent !important; background-image: none !important; transition: background-color 0.25s ease, box-shadow 0.25s ease; }
-  body > nav.scrolled { background: rgba(251,248,241,0.82) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
-  #hero { text-align: left; padding: 70px 6vw 120px; min-height: min(88vh, 900px); display: flex; align-items: center; }
-  #hero .hero-inner { max-width: 1240px; width: 100%; }
-  .blobs { position: absolute; inset: -160px -5% -10%; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%); mask-image: linear-gradient(to bottom, #000 45%, transparent 92%); z-index: 0; pointer-events: none; filter: blur(60px); opacity: 0.55; }
-  .blobs span { position: absolute; border-radius: 50%; }
-  .blobs span:nth-child(1) { width: 46vw; height: 46vw; left: 48%; top: 2%; background: #A9C7B9; }
-  .blobs span:nth-child(2) { width: 40vw; height: 40vw; left: 8%; top: 38%; background: #E8D3B5; }
-  .blobs span:nth-child(3) { width: 30vw; height: 30vw; left: 70%; top: 50%; background: #E4CFC6; }
-  .grain { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent); opacity: 0.22; }
-  .hero-meta { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 48px; }
-  h1.headline { text-align: left; margin: 0 0 32px; max-width: 15ch; font-size: clamp(52px, 8.6vw, 128px); line-height: 0.98; letter-spacing: -0.02em; font-weight: 700; }
-  h1.headline .soft { color: #8A857A; }
-  .lede { text-align: left; margin: 0 0 36px; max-width: 36em; font-size: clamp(18px, 1.9vw, 22px); color: #4A473F; }
-  .hero-ctas { justify-content: flex-start; }
-  .about-grid { grid-template-columns: 1fr 2fr; align-items: start; }
-  .about-statement { font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(26px, 3vw, 40px); line-height: 1.22; letter-spacing: -0.01em; max-width: 26ch; color: var(--ink); }
-  .about-statement .soft { color: #8A857A; }
-  .about-facts { grid-template-columns: repeat(4, 1fr); }
-  @media (max-width: 760px) { #hero { min-height: 0; padding: 50px 6vw 90px; } .hero-meta { flex-direction: column; gap: 6px; margin-bottom: 30px; } .about-facts { grid-template-columns: 1fr 1fr; } .about-statement { max-width: none; } }
-  @media (prefers-reduced-motion: no-preference) { .blobs span { animation: drift 24s ease-in-out infinite alternate; } .blobs span:nth-child(2) { animation-duration: 30s; } .blobs span:nth-child(3) { animation-duration: 36s; } }
-  @keyframes drift { from { transform: translate(0,0); } to { transform: translate(4vw, -3vw); } }
-  /* revamp: shared */
-  body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); background-attachment: fixed; }
-  nav { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); background-attachment: fixed; }
-  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--cream); padding: 10px 16px; border-radius: 8px; z-index: 100; text-decoration: none; font-weight: 600; transition: top 0.2s ease; }
-  .skip:focus { top: 12px; }
-  .nav-links a { padding: 10px 2px; }
-  .nav-links a.nav-cta { padding: 8px 16px; }
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; animation-timing-function: cubic-bezier(.16,1,.3,1); }
-  ::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(.16,1,.3,1); }
-  @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
-  .logo { font-family: 'Newsreader', serif; font-weight: 700; font-size: 25px; text-decoration: none; white-space: nowrap; letter-spacing: -0.005em; }
-  .logo .yr { font-family: 'Work Sans', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; color: var(--ink-soft); margin-left: 8px; vertical-align: 3px; }
-  @media (max-width: 520px) { .logo { font-size: 19px; } .logo .yr { display: none; } }
-  .wb-banner { background: #fff; }
-  .about-more { grid-column: 2; font-size: 16px; font-weight: 500; }
-  .about-more a { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 760px) { .about-more { grid-column: 1; } }
-  /* clean hero */
-  #hero { min-height: 0; padding: 110px 5vw 90px; max-width: 1440px; margin: 0 auto; }
-  #hero .hero-inner { max-width: none; }
-  .hero-eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 22px; }
-  h1.headline { max-width: none; font-size: clamp(44px, 6vw, 84px); line-height: 1.02; margin: 0 0 22px; }
-  #hero .lede { font-size: clamp(19px, 1.8vw, 23px); max-width: 40ch; margin-bottom: 34px; }
-  @media (max-width: 760px) { #hero { padding: 60px 5vw 64px; } }
-</style>
+<meta name="twitter:image" content="https://bryantle.net/images/og-bryantle.png?v=3">
+<meta name="theme-color" content="#c9100e">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="preload" href="fonts/phudu-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<style>:root { --field: #c9100e; --on-field: #fff; }</style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to content</a>
-
-<nav>
-  <a class="logo" href="index.html" aria-label="Bryant Le, home">Bryant Le<span class="yr">UW &rsquo;28</span></a>
-  <div class="nav-links">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="#work">Projects</a>
-    <a href="about.html">About</a>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="index.html">Bryant Le</a>
+  <div class="links"><a href="index.html#work">Projects</a><a href="about.html">About</a><a href="resume.html">Resume</a></div>
+</div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="cut-wide" clipPathUnits="objectBoundingBox"><path d="M.27 0C.26 .13 .2 .19 .12 .28C.04 .37 0 .46 0 .6V1H1V0Z"/></clipPath>
+  <clipPath id="cut-tall" clipPathUnits="objectBoundingBox"><path d="M0 .17C.12 .16 .2 .12 .3 .07C.42 .01 .55 0 .7 0H1V1H0Z"/></clipPath></defs></svg>
+<main id="main">
+<header class="hero">
+  <div class="wrap"><div class="say">
+    <h1>Hi, I&rsquo;m Bryant Le, a UI/UX designer and Informatics student at UW.</h1>
+    <p>I work zero to one. I find people a product leaves out, like kids still learning to read or guests who can&rsquo;t read the menu, and I design the first version for them.</p>
+    <div class="btns"><a class="btn gold" href="#play">Play my game</a><a class="btn line" href="#ticket">Order some wontons</a></div>
+  </div></div>
+  <div class="flap">
+    <img src="images/bryant.webp" width="960" height="1200" fetchpriority="high" alt="Bryant Le smiling in a red &aacute;o d&agrave;i with a gold embroidered dragon.">
+    <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="pipe" d="M27 -1V0C26 13 20 19 12 28C4 37 0 46 0 60V101"/></svg>
+    <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="pipe" d="M-1 17H0C12 16 20 12 30 7C42 1 55 0 70 0H101"/></svg>
+    <span class="wide"><i class="knot" style="left:24.6%;top:11%"></i><i class="knot" style="left:7.6%;top:33.5%"></i><i class="knot" style="left:0;top:66%"></i></span>
+    <span class="tall"><i class="knot" style="left:12%;top:15.2%"></i><i class="knot" style="left:36%;top:4.2%"></i><i class="knot" style="left:80%;top:0"></i></span>
   </div>
-</nav>
+</header>
 
-<section id="hero">
-  <div class="hero-inner reveal stagger">
-    <h1 class="headline serif">Hi, I&rsquo;m Bryant</h1>
-    <p class="lede">UI/UX Designer &middot; Informatics Student @ UW Seattle</p>
-    <div class="hero-ctas"><a class="cta" href="#work">See my work</a><a class="cta ghost" href="mailto:bryant.le9@outlook.com">Get in touch</a></div>
+<div id="work">
+<section class="band wb" id="wordbound" aria-labelledby="h-wb"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2 id="h-wb">Wordbound</h2>
+      <p class="what">A fantasy game for kids 7 to 10. You attack by spelling and defend by fixing grammar.</p>
+      <p class="shows">This one shows my interaction design. I designed most of the UI, from the three button menu to the 20 second shield.</p>
+      <a class="btn gold" href="wordbound.html">Read the Wordbound case study</a>
+    </div>
+    <ul class="nums">
+      <li><b>16 / 20</b><span>average score from five judges at our final showcase</span></li>
+      <li><b>4.4 / 5</b><span>for social impact, our highest category</span></li>
+      <li><b>19 days</b><span>from scrapping our first game to finishing this one</span></li>
+    </ul>
   </div>
-</section>
+  <div class="battle" id="play" data-battle><noscript><img src="images/wordbound/demo-poster.webp" alt="A Wordbound battle against Boarius the boar"></noscript></div>
+  <p class="credit">Go ahead, spell something stinky. I designed this fight in Figma and coded this version with Claude. Kristy Le drew the art. Matthew Nguyen wrote the mechanics.</p>
+</div></section>
 
-<section id="work">
-  <div class="work-head reveal">
-    <p class="sec-num">01 &middot; Work</p>
-    <h2 class="serif">Featured projects</h2>
-    <div class="updated">Updated December 2026</div>
-  </div>
-
-  <div class="project reveal stagger">
-    <a class="bw-banner wb-banner" href="wordbound.html" aria-label="Read the Wordbound case study">
-      <img src="images/wordbound/title-card.webp?v=2" width="1500" height="900" alt="Wordbound logo. Gold block letters with a small train running through them and the tagline Spell it out, on a cream card over a painted forest.">
-    </a>
-    <div class="project-info">
-      <h3 class="p-title serif" style="view-transition-name: wb-title">Wordbound</h3>
-      <div class="tags">
-        <span class="tag">Game Design</span>
-        <span class="tag">UI/UX</span>
-      </div>
-      <p class="p-desc">A fantasy game for kids 7 to 10 where spelling is how you attack and fixing grammar is how you defend. It started as a detective game called By Witness until we killed it and started over. I designed most of the UI/UX in Figma.</p>
-      <a class="p-link" href="wordbound.html">View More &rarr;</a>
+<section class="band tk" id="ticket" aria-labelledby="h-tk"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2 id="h-tk">The Ticket</h2>
+      <p class="what">An unofficial phone menu concept for Din Tai Fung. Photos and five languages help guests get the dish they meant to order.</p>
+      <p class="shows">This one shows what I know from the inside. I run food there, so I&rsquo;m the one carrying the wrong dish to the table.</p>
+      <a class="btn" href="the-ticket.html">Read The Ticket case study</a>
+      <ul class="nums" style="margin-top:36px">
+        <li><b>80+</b><span>food running shifts behind the research</span></li>
+        <li><b>70</b><span>tables whose food I track on a shift</span></li>
+        <li><b>5</b><span>languages, picked before anything else</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone" data-order><noscript><img src="images/the-ticket/3-wontons.webp" alt="The wontons screen of The Ticket"></noscript></div>
+      <p class="credit" style="text-align:center;margin-inline:auto;max-width:27em">Try ordering in a language you don&rsquo;t read. Unofficial concept, so nothing gets sent to a kitchen.</p>
     </div>
   </div>
-  <div class="project reveal stagger">
-    <a class="banner" href="the-ticket.html" aria-label="Read The Ticket case study. Illustration of a receipt and QR code beside two overlapping phone screens showing the redesigned Din Tai Fung ordering flow">
-      <svg class="props" viewBox="0 0 640 384" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-        <!-- big menu board on the wall -->
-        <g>
-          <rect x="50" y="30" width="264" height="186" rx="14" fill="rgba(255,255,255,0.10)"/>
-          <rect x="72" y="52" width="130" height="14" rx="7" fill="rgba(255,255,255,0.22)"/>
-          <g fill="rgba(255,255,255,0.18)">
-            <rect x="72" y="82" width="36" height="36" rx="9"/>
-            <rect x="72" y="130" width="36" height="36" rx="9"/>
-          </g>
-          <g fill="rgba(255,255,255,0.24)">
-            <rect x="120" y="88" width="130" height="10" rx="5"/>
-            <rect x="120" y="104" width="86" height="10" rx="5"/>
-            <rect x="120" y="136" width="130" height="10" rx="5"/>
-            <rect x="120" y="152" width="66" height="10" rx="5"/>
-          </g>
-          <rect x="72" y="182" width="178" height="16" rx="8" fill="rgba(255,255,255,0.16)"/>
-        </g>
+</div></section>
+</div>
 
-        <!-- steam wisps -->
-        <path d="M118 154 C 112 140, 126 128, 119 112" stroke="rgba(255,255,255,0.32)" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M154 146 C 148 132, 162 120, 155 104" stroke="rgba(255,255,255,0.32)" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M190 154 C 184 140, 198 128, 191 112" stroke="rgba(255,255,255,0.32)" stroke-width="5" fill="none" stroke-linecap="round"/>
-
-        <!-- steamer stack ground shadow -->
-        <ellipse cx="163" cy="284" rx="100" ry="12" fill="rgba(0,0,0,0.20)"/>
-
-        <!-- baos in top tier -->
-        <g>
-          <ellipse cx="118" cy="180" rx="22" ry="17" fill="rgba(255,255,255,0.42)"/>
-          <path d="M110 170 Q118 162 126 170 M107 176 Q118 165 129 176" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="156" cy="173" rx="22" ry="17" fill="rgba(255,255,255,0.42)"/>
-          <path d="M148 163 Q156 155 164 163 M145 169 Q156 158 167 169" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="194" cy="180" rx="22" ry="17" fill="rgba(255,255,255,0.42)"/>
-          <path d="M186 170 Q194 162 202 170 M183 176 Q194 165 205 176" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <!-- steamer: two tiers on the floor -->
-        <g>
-          <rect x="78" y="190" width="170" height="18" rx="9" fill="rgba(255,255,255,0.36)"/>
-          <rect x="86" y="206" width="154" height="26" rx="7" fill="rgba(255,255,255,0.20)"/>
-          <g stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round">
-            <line x1="110" y1="209" x2="110" y2="229"/>
-            <line x1="140" y1="209" x2="140" y2="229"/>
-            <line x1="170" y1="209" x2="170" y2="229"/>
-            <line x1="200" y1="209" x2="200" y2="229"/>
-          </g>
-          <rect x="78" y="236" width="170" height="18" rx="9" fill="rgba(255,255,255,0.36)"/>
-          <rect x="86" y="252" width="154" height="28" rx="7" fill="rgba(255,255,255,0.20)"/>
-          <g stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round">
-            <line x1="110" y1="255" x2="110" y2="275"/>
-            <line x1="140" y1="255" x2="140" y2="275"/>
-            <line x1="170" y1="255" x2="170" y2="275"/>
-            <line x1="200" y1="255" x2="200" y2="275"/>
-          </g>
-        </g>
-
-        <!-- soy sauce dispenser (tapered body, metal cap, angled spout) -->
-        <g>
-          <ellipse cx="38" cy="284" rx="24" ry="6" fill="rgba(0,0,0,0.16)"/>
-          <path d="M22 276 Q20 284 27 284 L 49 284 Q56 284 54 276 L 47 218 C 47 213, 29 213, 29 218 Z" fill="rgba(255,255,255,0.34)"/>
-          <path d="M29 236 L 47 236 L 45 222 L 31 222 Z" fill="rgba(255,255,255,0.14)"/>
-          <rect x="26" y="198" width="24" height="16" rx="4" fill="rgba(255,255,255,0.46)"/>
-          <ellipse cx="38" cy="198" rx="12" ry="4.5" fill="rgba(255,255,255,0.52)"/>
-          <path d="M28 204 L 17 193" stroke="rgba(255,255,255,0.5)" stroke-width="5.5" stroke-linecap="round"/>
-        </g>
-
-        <!-- sauce dish with ginger, chopsticks dipping in -->
-        <g>
-          <ellipse cx="106" cy="300" rx="38" ry="8" fill="rgba(0,0,0,0.16)"/>
-          <path d="M72 292 C 72 302, 140 302, 140 292 L 136 288 C 136 296, 76 296, 76 288 Z" fill="rgba(255,255,255,0.36)"/>
-          <ellipse cx="106" cy="290" rx="30" ry="6.5" fill="rgba(255,255,255,0.24)"/>
-          <ellipse cx="106" cy="290" rx="24" ry="5" fill="rgba(0,0,0,0.22)"/>
-          <ellipse cx="100" cy="288" rx="9" ry="4" fill="rgba(255,255,255,0.42)"/>
-          <line x1="112" y1="288" x2="196" y2="192" stroke="rgba(255,255,255,0.44)" stroke-width="5" stroke-linecap="round"/>
-          <line x1="120" y1="291" x2="206" y2="198" stroke="rgba(255,255,255,0.44)" stroke-width="5" stroke-linecap="round"/>
-        </g>
-
-        <!-- ground shadows under the phones -->
-        <ellipse cx="332" cy="371" rx="100" ry="9" fill="rgba(0,0,0,0.24)"/>
-        <ellipse cx="477" cy="377" rx="106" ry="9" fill="rgba(0,0,0,0.28)"/>
-      </svg>
-      <div class="phones">
-        <div class="phone-frame back">
-          <img src="images/the-ticket/phone-back.webp" width="542" height="1000" decoding="async" alt="Redesigned menu screen with categories, dish photos, and quantity steppers">
-        </div>
-        <div class="phone-frame front">
-          <img src="images/the-ticket/phone-front.webp" width="490" height="1000" decoding="async" alt="Review order screen with itemized list and total">
-        </div>
-      </div>
-    </a>
-    <div class="project-info">
-      <h3 class="p-title serif" style="view-transition-name: ticket-title">The Ticket</h3>
-      <div class="tags">
-        <span class="tag">UI/UX</span>
-        <span class="tag">Unofficial concept</span>
-      </div>
-      <p class="p-desc">Redesigns Din Tai Fung's handwritten paper ordering system into a QR code menu with photos and five languages, built from firsthand experience running food on the floor.</p>
-      <a class="p-link" href="the-ticket.html">View More &rarr;</a>
-    </div>
+<section class="band me" aria-labelledby="h-me"><div class="wrap"><div class="split">
+  <h2 id="h-me">I dressed this site the way I dressed for the photo.</h2>
+  <div>
+    <p class="big">The red, the gold trim, and the cloth buttons all come from the &aacute;o d&agrave;i I&rsquo;m wearing up top. I&rsquo;m a first generation Vietnamese American, and I wanted my work to look like it came from me.</p>
+    <p>The headline font is Phudu by <span lang="vi">Dương Trần</span>. He based it on old hand lettered billboards in Vietnam.</p>
+    <a class="btn line" href="about.html">More about me</a>
   </div>
+</div></div></section>
+</main>
 
-</section>
-
-<footer id="footer">
-  <div class="end serif">Looking for a UI/UX or data intern for summer 2027?</div>
-  <a class="cta" href="mailto:bryant.le9@outlook.com">Get in touch</a>
-  <br>
-  <a class="email" href="mailto:bryant.le9@outlook.com" id="email-link">bryant.le9@outlook.com</a>
-  <br>
-<a class="linkedin" href="https://www.linkedin.com/in/le-bryant" target="_blank" rel="noopener">linkedin.com/in/le-bryant</a>
-  <a class="top" href="#hero">Back to top &uarr;</a>
-</footer>
-
-<script>
-  const navEl = document.querySelector('body > nav');
-  const onScroll = () => navEl.classList.toggle('scrolled', window.scrollY > 10);
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const revealEls = document.querySelectorAll('.reveal');
-  document.querySelectorAll('.reveal.stagger').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
-</script>
-
+<footer class="foot"><div class="wrap">
+  <h2>Looking for a UI/UX or data intern for summer 2027?</h2>
+  <a class="btn gold" href="mailto:bryant.le9@outlook.com">Email me</a>
+  <div class="links"><a href="mailto:bryant.le9@outlook.com">bryant.le9@outlook.com</a><a href="https://www.linkedin.com/in/le-bryant" target="_blank" rel="noopener">linkedin.com/in/le-bryant</a><a href="resume.html">Resume</a></div><small>Unofficial concept. Not affiliated with, endorsed by, or made for Din Tai Fung. The name, menu items, and food photos belong to Din Tai Fung and appear only to show the design idea.</small>
+</div></footer>
+<script src="js/battle.js"></script><script src="js/order.js"></script>
 </body>
 </html>
