@@ -94,10 +94,10 @@
       <div class="say bub"></div><div class="cat"></div><div class="ui" style="display:contents"></div><div class="sr-only" aria-live="polite"></div></div>`;
     const $ = s => root.querySelector(s), st = $('.st'), ui = $('.ui'), boar = $('.boar'), live = $('.sr-only');
     const touch = matchMedia('(pointer: coarse)').matches;
-    let foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit, hop, deck;
+    let met = false, foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit, hop, deck;
 
     const say = (t, big) => { $('.say').hidden = !t; $('.say').textContent = t || ''; $('.say').classList.toggle('big', !!big); };
-    const cat = (a, b) => { $('.cat').innerHTML = b ? `<img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat"><div class="bub">${a ? `<b>${a}</b> ` : ''}${b}</div>` : ''; $('.cat').hidden = !b; };
+    const cat = (a, b) => { $('.cat').innerHTML = b ? `<img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat"><div class="bub"><span class="nm2 lbl">Cheese</span>${a ? `<b>${a}</b> ` : ''}${b}</div>` : ''; $('.cat').hidden = !b; };
     const act = c => { boar.classList.remove('hit', 'bash'); void boar.offsetWidth; boar.classList.add(c); };
     const mode = c => { st.className = 'st ' + (c || ''); cancelAnimationFrame(raf); };
     // on a phone, bring the keys into view when it's time to type
@@ -113,10 +113,12 @@
     const top = () => { const y = root.getBoundingClientRect().top; if (y < 60 || y > innerHeight * .6) root.closest('.demo').scrollIntoView({ block: 'start' }); };
     function start() {
       load(); deck = [LINES[0], ...LINES.slice(1).map(l => [Math.random(), l]).sort((a, b) => a[0] - b[0]).map(l => l[1])]; foe = 100; robin = 100; used = []; turn = 1; round = 0; hint = 0; fixed = 0; total = 0; crits = 0; potion = true; t0 = performance.now();
-      boar.classList.remove('down'); menu("OINK! OINK! This little piggy's gonna kick your butt!");
+      boar.classList.remove('down'); const go = () => menu("OINK! OINK! This little piggy's gonna kick your butt!"); if (met) return go();
+      // two players missed Cheese, so he gets the first word before the fight starts
+      met = true; mode('intro'); hud('Player'); say(''); const hi = ["The name's Cheese.", 'I know what hurts this guy, so read my hints before you cast.']; cat(...hi); live.textContent = hi.join(' '); next('Got it', go);
     }
     function menu(line) {
-      mode(); hud('Player'); say(line); cat('', turn === 1 ? "Press Cast and spell any word to attack. I'm here if you get stuck." : 'Your turn. Try a rarer word this time.');
+      mode(); hud('Player'); say(line); cat('', turn === 1 ? "Press Cast and spell any word to attack. Press Cheese if you get stuck." : 'Your turn. Try a rarer word this time.');
       ui.innerHTML = `<div class="menu"><div><img src="images/play/icon-cast.webp" alt=""><button class="b" data-a="cast">Cast</button></div><div><img src="images/play/cheese.webp" alt=""><button class="b" data-a="cheese">Cheese</button></div><div><img src="images/play/icon-item.webp" alt=""><button class="b" data-a="item">Item</button></div></div>`;
       ui.querySelector('.menu').onclick = e => {
         const a = e.target.dataset.a; if (a === 'cast') return spell('', 'Spell any word you want. Rare words hit harder, and stinky ones do double.');

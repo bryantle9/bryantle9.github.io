@@ -230,7 +230,7 @@
   }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
-<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/demos.css?v=3">
 <link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
@@ -262,7 +262,7 @@
   </section>
 
   <div class="cs-layout">
-  <div class="cs-toc" role="navigation" aria-label="On this page"><p class="lbl">On this page</p><ol><li><a href="#overview">Short version</a></li><li><a href="#play">Play it</a></li><li><a href="#problem">The problem</a></li><li><a href="#where-it-started">The pivot</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#designing-the-ui">Designing the UI</a></li><li><a href="#design-pillars">Design pillars</a></li><li><a href="#core-loop">Core loop</a></li><li><a href="#one-battle-start-to-finish">One battle</a></li><li><a href="#how-it-grows">How it grows</a></li><li><a href="#the-world">The world</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#playtest">Playtest</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></div>
+  <div class="cs-toc" role="navigation" aria-label="On this page"><p class="lbl">On this page</p><ol><li><a href="#overview">Short version</a></li><li><a href="#play">Play it</a></li><li><a href="#problem">The problem</a></li><li><a href="#where-it-started">The pivot</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#designing-the-ui">Designing the UI</a></li><li><a href="#design-pillars">Design pillars</a></li><li><a href="#core-loop">Core loop</a></li><li><a href="#one-battle-start-to-finish">One battle</a></li><li><a href="#how-it-grows">How it grows</a></li><li><a href="#the-world">The world</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#playtest">Playtests</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></div>
   <div class="cs-content">
 
   <section class="cs-sec" id="overview">
@@ -427,16 +427,18 @@
   </section>
 
   <section class="cs-sec" id="playtest">
-    <header><h2>First playtest</h2></header>
+    <header><h2>Playtests</h2></header>
     <div class="cs-body">
-      <p class="cs-lead">I handed the playable version to my brother, and he found three problems.</p>
-      <p>He&rsquo;s 24 and plays a lot of games. I fixed all three the same day.</p>
+      <p class="cs-lead">My brother and a friend played it, and neither of them noticed Cheese.</p>
+      <p>My brother went first. He&rsquo;s 24 and plays a lot of games. He found three problems, and I fixed them the same day.</p>
       <div class="cs-cards">
         <div class="cs-card"><span class="k">01</span><h3>He didn&rsquo;t see Cheese</h3><p>Cheese sat in the bottom left. I moved him to the top middle, right above Boarius.</p></div>
         <div class="cs-card"><span class="k">02</span><h3>He wanted more words</h3><p>He didn&rsquo;t think every spell had to be about smells. Now you can cast about 33,000 words, and Cheese tells you what each one means.</p></div>
         <div class="cs-card"><span class="k">03</span><h3>Clicking ate up the timer</h3><p>He had to click each word to fix it while the clock ran. Now you type the fix and move with the arrow keys or space.</p></div>
       </div>
-      <p>He&rsquo;s one player and much older than the kids we made it for, so I still want to test it with kids 7 to 10.</p>
+      <p>Then a friend played the new version. They could explain both halves of the game, spelling words to attack and fixing the boar&rsquo;s spelling to block, and the timer felt fine to them. But they still didn&rsquo;t notice Cheese, even though I had moved him.</p>
+      <p>His hints looked just like Boarius talking, so I changed that. Cheese now opens the fight by himself, his name is on his speech bubble, and his bubble is yellow while Boarius&rsquo;s stays gray.</p>
+      <p>I need to see if the next player spots him. I also still want to test it with kids 7 to 10, since that&rsquo;s who we made it for.</p>
     </div>
   </section>
 
@@ -517,7 +519,7 @@
 })();
 </script>
 <script src="js/blocked.js"></script>
-<script src="js/battle.js"></script>
+<script src="js/battle.js?v=3"></script>
 <script src="js/demo.js"></script>
 <script src="js/type.js"></script>
 </body>
