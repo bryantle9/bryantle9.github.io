@@ -51,3 +51,18 @@ html:has(dialog.lb[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .cs-cards.scores { grid-template-columns: repeat(4, 1fr); gap: 12px; } .scores .cs-card { padding: 20px 18px; } .scores .cs-card .k { letter-spacing: .02em; margin-bottom: 10px; } .scores .cs-card h3 { margin: 0; }
 @media (max-width: 1100px) { .cs-cards.scores { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .cs-next .t { font-size: 13.4vw; } }
+
+/* Space bar for kids without a keyboard: it types a space on your turn and jumps to the next word on the fix turn */
+.bt .pad .sp { grid-column: 1 / -1; }
+@container (max-width: 699px) { .bt .kb .last { display: flex; gap: 3px; } .bt .kb .last button { margin: 0; } .bt .kb .last .sp { flex: 3 1 0; background: #fff; } .bt .kb .last .ar { flex: 1.1 1 0; } }
+.bt button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (hover: none) { .bt .b:not(.wide):hover { background: #b5b1b3; color: #111; } .bt .menu.next .b:hover { background: #000; color: #fff; } }
+/* phone keyboard: four even rows with bigger keys */
+@container (max-width: 699px) {
+  .bt .st:not(.end2) { height: 712px; } .bt .kb { grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px 5px 7px; align-content: stretch; } .bt .kb div { align-items: stretch; } .bt .kb div span { align-items: stretch; } .bt .kb .wd { padding: 0 2px; white-space: nowrap; }
+}
+@container (max-width: 350px) { .bt .kb .wd { font-size: 15px; border-width: 2px; } .bt .cat .bub { font-size: 15.500px; } }
+/* shorter phones: tuck the fight up so the sentence and the keys fit on one screen */
+@media (max-height: 780px) { @container (max-width: 699px) {
+  .bt .st:not(.end2) { height: 634px; } .bt .boar { top: 104px; width: 122px; } .bt .say { top: 122px; } .bt .cat { top: 246px; } .bt .box { top: 326px; } .bt .box.spell { top: 330px; } .bt .box.in { top: 336px; } .bt .oops2 { top: 322px; } .bt .shout, .bt .crit { top: 140px; } .bt .kb { top: 434px; }
+} }

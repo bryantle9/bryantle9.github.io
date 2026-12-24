@@ -98,6 +98,8 @@
     const cat = (a, b) => { $('.cat').innerHTML = b ? `<img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat"><div class="bub">${a ? `<b>${a}</b> ` : ''}${b}</div>` : ''; $('.cat').hidden = !b; };
     const act = c => { boar.classList.remove('hit', 'bash'); void boar.offsetWidth; boar.classList.add(c); };
     const mode = c => { st.className = 'st ' + (c || ''); cancelAnimationFrame(raf); };
+    // on a phone, bring the keys into view when it's time to type
+    const reach = () => { if (!touch) return; const o = st.getBoundingClientRect().bottom - innerHeight + 6; if (o > 0) scrollBy({ top: o, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
     const focus = s => { const el = $(s); if (el) el.focus({ preventScroll: true }); };
     function hud(who) {
       $('.turn').textContent = `${who} Turn ${turn}`; $('.prev p').textContent = used.map(w => w[0].toUpperCase() + w.slice(1)).join(', ');
@@ -126,9 +128,9 @@
     function book(done, label, apos) {
       submit = done;
       const key = l => `<button tabindex="-1" data-k="${l.toLowerCase()}">${l}</button>`, half = t => `<span>${[...t].map(key).join('')}</span>`;
-      return `<div class="pad"><button class="b wide" data-k="go">${label}</button>${apos ? `<button class="b" data-k="prev" aria-label="Previous word">&larr;</button><button class="b" data-k="nxt" aria-label="Next word">&rarr;</button>` : ''}<button class="b" data-k="del">Erase</button>${apos ? `<button class="b" data-k="'" aria-label="Apostrophe">'</button>` : `<button class="b" data-k="back">Back</button>`}</div>
+      return `<div class="pad"><button class="b wide" data-k="go">${label}</button>${apos ? `<button class="b" data-k="prev" aria-label="Previous word">&larr;</button><button class="b" data-k="nxt" aria-label="Next word">&rarr;</button>` : ''}<button class="b" data-k="del">Erase</button>${apos ? `<button class="b" data-k="'" aria-label="Apostrophe">'</button>` : `<button class="b" data-k="back">Back</button>`}<button class="b sp" data-k="space">Space</button></div>
         <div class="book" aria-hidden="true">${Object.entries(KEYS).map(([l, [x, y]]) => `<button tabindex="-1" data-k="${l.toLowerCase()}" ${x > 1095 ? 'class="r"' : ''} style="left:${(x - 470) / 11.3}%;top:${(y - 560) / 3.4}%">${l}</button>`).join('')}</div>
-        <div class="kb"><div>${half('QWERT')}${half('YUIOP')}</div><div>${half('ASDFG')}${half('HJKL')}</div><div>${half('ZXCVB')}<span>${[...'NM'].map(key).join('')}${apos ? `<button class="wd" data-k="'" aria-label="Apostrophe">'</button>` : ''}<button class="wd" data-k="del">Erase</button></span></div><div><span>${apos ? '<button class="wd" data-k="timer">No timer</button><button class="wd" data-k="prev" aria-label="Previous word">&larr;</button>' : '<button class="wd" data-k="back">Back</button>'}</span><span>${apos ? '<button class="wd" data-k="nxt" aria-label="Next word">&rarr;</button>' : ''}<button class="wd cast" data-k="go">${label}</button></span></div></div>`;
+        <div class="kb"><div>${half('QWERT')}${half('YUIOP')}</div><div>${half('ASDFG')}${half('HJKL')}</div><div>${half('ZXCVB')}<span>${[...'NM'].map(key).join('')}${apos ? `<button class="wd" data-k="'" aria-label="Apostrophe">'</button>` : ''}<button class="wd" data-k="del">Erase</button></span></div><div class="last">${apos ? '<button class="wd" data-k="timer">No timer</button><button class="wd ar" data-k="prev" aria-label="Previous word">&larr;</button>' : '<button class="wd" data-k="back">Back</button>'}<button class="wd sp" data-k="space">Space</button>${apos ? '<button class="wd ar" data-k="nxt" aria-label="Next word">&rarr;</button>' : ''}<button class="wd cast" data-k="go">${label}</button></div></div>`;
     }
     const press = k => {
       if (!active) return; const el = active, a = el.selectionStart, b = el.selectionEnd, v = el.value;
@@ -140,7 +142,7 @@
     st.addEventListener('mousedown', e => { if (e.target.closest('[data-k]')) e.preventDefault(); });
     st.addEventListener('click', e => {
       const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return;
-      if (k === 'go') submit(); else if (k === 'prev' || k === 'nxt') hop(k === 'nxt' ? 1 : -1); else if (k === 'back') menu('OINK! Running away?'); else if (k === 'timer') $('.nt')?.click(); else press(k);
+      if (k === 'go') submit(); else if (k === 'prev' || k === 'nxt') hop(k === 'nxt' ? 1 : -1); else if (k === 'space') { if ($('.w')) hop(1); else press(' '); } else if (k === 'back') menu('OINK! Running away?'); else if (k === 'timer') $('.nt')?.click(); else press(k);
     });
     st.addEventListener('keydown', e => { const b = $(`.book [data-k="${e.key.toLowerCase().replace(/[^a-z]/g, '') || '-'}"]`); if (b && e.key.length === 1) { b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 130); } });
     const field = `type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${touch ? 'inputmode="none"' : ''}`;
@@ -159,7 +161,7 @@
       const go = () => check($('.box input').value);
       ui.innerHTML = `<div class="box spell"><div class="tm"><span></span><i></i></div><div class="txt"><label class="sr-only" for="sp${id}">Your spell</label><input id="sp${id}" ${field} maxlength="26" placeholder="Your word" value="${esc(keep)}"></div><button class="b nt"></button></div>${book(go, 'Cast')}`;
       active = $('.box input'); const run = clock(25, () => spell('Too slow! The spell fizzled.', 'Nothing lost. Try again.'));
-      active.oninput = run; active.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; focus('.box input'); active.setSelectionRange(99, 99); if (/^(Fizzle|You already|That word)/.test(old)) $('.box').classList.add('miss');
+      active.oninput = run; active.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; focus('.box input'); active.setSelectionRange(99, 99); reach(); if (/^(Fizzle|You already|That word)/.test(old)) $('.box').classList.add('miss');
     }
     async function check(raw) {
       if (!dict) { cat('Hold on.', 'I am still flipping through the dictionary.'); await load(); }
@@ -196,7 +198,7 @@
     }
     const strip = s => s.replace(/[!,.]+$/, ''), tail = s => s.slice(strip(s).length), ok = (x, v) => norm(v) === norm(x[1]), cased = (x, v) => x[1][0] === x[1][0].toUpperCase() ? v.charAt(0).toUpperCase() + v.slice(1) : v;
     function fix() {
-      mode('typing'); hud('Enemy'); const how = touch ? 'Tap the arrows to move between words. Press Block when you are done.' : 'Use the arrow keys or space to move between words. Press Enter to block.'; cat('Fix 4 mistakes.', how); live.textContent = how;
+      mode('typing'); hud('Enemy'); const how = touch ? 'Tap Space or the arrows to change words, then press Block.' : 'Use the arrow keys or space to move between words. Press Enter to block.'; cat('Fix 4 mistakes.', how); live.textContent = how;
       const go = () => block([...ui.querySelectorAll('.w input')].map(i => i.value.trim()));
       ui.innerHTML = `<div class="box fix"><div class="tm"><span></span><i></i></div><div class="txt">${line.map((x, i) => `<span class="w"><b></b><input ${field} data-i="${i}" maxlength="14" value="${esc(strip(x[0]))}" aria-label="Word ${i + 1}"></span>${tail(x[0])}`).join(' ')}</div><div class="tag2 lbl">FIX IT!</div><button class="b nt"></button></div>${book(go, 'Block', true)}`;
       const run = clock(20, go), ins = [...ui.querySelectorAll('.w input')];
@@ -209,7 +211,7 @@
       const at = () => ins.indexOf(active), to = i => ins[Math.max(0, Math.min(ins.length - 1, i))].focus({ preventScroll: true });
       hop = d => to(at() + d);
       const row = d => { const a = active.getBoundingClientRect(), near = ins.map((el, i) => ({ i, b: el.getBoundingClientRect() })).filter(o => d > 0 ? o.b.top > a.top + 5 : o.b.top < a.top - 5).sort((p, q) => Math.abs(p.b.top - a.top) - Math.abs(q.b.top - a.top) || Math.abs(p.b.left - a.left) - Math.abs(q.b.left - a.left))[0]; if (near) to(near.i); };
-      active = ins[0]; ins[0].focus({ preventScroll: true });
+      active = ins[0]; ins[0].focus({ preventScroll: true }); reach();
     }
     function block(vals) {
       const r = line.map((x, i) => ({ x, v: vals[i], ok: ok(x, vals[i]) })), traps = r.filter(q => q.x.length > 2), miss = r.filter(q => !q.ok), pct = Math.max(0, 100 - miss.length * 25);
