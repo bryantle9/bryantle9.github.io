@@ -18,7 +18,14 @@
   const LINES = [
     [['Your', "You're", 'short for you are'], ['probly', 'probably', 'say all three parts, prob ab ly'], ['to', 'too', 'too means more than enough'], 'slow', 'to', 'run', 'farther', ['then', 'than', 'than compares two things'], 'me!'],
     [['Im', "I'm", 'short for I am'], 'going', ['too', 'to', 'to points at what comes next'], 'sneeze', 'on', ["you're", 'your', 'your means it belongs to you'], 'sandwich', ['wit', 'with', 'with ends in th'], 'my', 'big', 'snout!'],
-    [['Their', 'There', 'their means it belongs to them'], 'is', 'mud', 'on', ["you're", 'your', 'your means it belongs to you'], 'shoes,', 'so', 'stop', ['runing', 'running', 'double the n before ing'], ['alredy!', 'already!', 'all plus ready, with one l']]
+    [['Their', 'There', 'their means it belongs to them'], 'is', 'mud', 'on', ["you're", 'your', 'your means it belongs to you'], 'shoes,', 'so', 'stop', ['runing', 'running', 'double the n before ing'], ['alredy!', 'already!', 'all plus ready, with one l']],
+    ['I', 'ate', ["you're", 'your', 'your means it belongs to you'], 'homework', 'and', 'it', ['taisted', 'tasted', 'tasted is just taste with a d'], ['realy', 'really', 'really is real plus ly, so it has two ls'], ['grate!', 'great!', 'great means very good. You grate cheese']],
+    ['My', ['sox', 'socks', 'socks is sock plus s'], ['smel', 'smell', 'smell ends in two ls'], ['wurse', 'worse', 'worse has or in it, like word'], 'than', 'a', ['hole', 'whole', 'whole means all of it. A hole is in the ground'], 'trash', 'can!'],
+    ['Nobody', ['nose', 'knows', 'knows starts with a silent k'], 'how', ['too', 'to', 'to goes before an action'], ['tickel', 'tickle', 'tickle ends in le'], 'a', 'boar,', 'so', ['dont', "don't", 'short for do not'], 'try!'],
+    ['I', ['herd', 'heard', 'heard has ear in it'], 'you', 'snore,', 'and', ['its', "it's", 'short for it is'], ['lowder', 'louder', 'louder is loud plus er'], 'than', 'a', ['trane!', 'train!', 'train has ai in the middle, like rain']],
+    [['Wach', 'Watch', 'has a t you can barely hear'], 'out,', ['becuse', 'because', 'because is be plus cause'], 'my', ['nekst', 'next', 'next ends in xt'], 'burp', 'will', ['brake', 'break', 'break means to beat or snap. A brake stops a car'], 'a', 'record!'],
+    ['My', ['breth', 'breath', 'breath has ea in it, like bread'], 'could', ['nock', 'knock', 'knock starts with a silent k'], 'a', 'bee', ['rite', 'right', 'right has a silent gh'], 'off', 'its', ['flour!', 'flower!', 'flower is the plant. You bake with flour']],
+    [['Ill', "I'll", 'short for I will'], 'hide', 'your', ['pensils', 'pencils', 'pencils has a c that sounds like s'], ['wear', 'where', 'where asks about a place, like here'], 'you', 'will', ['nevr', 'never', 'never is ever with an n'], 'look!']
   ];
   const HINTS = [["Oh brother, I mean look at that thing's honker.", "I'm sure you can come up with something real stinky to make it hurt."], ['Any word works, but he hates bad smells.', 'Try the one that starts with P and stings your nose.'], ['Do I have to do everything?', 'P, U, N, G, E, N, T. Pungent.']];
   const BASE = 12, RUDE = 20; // damage per tier (stinky words double it), and what a bad word costs Robin
@@ -85,7 +92,7 @@
       <div class="say bub"></div><div class="cat"></div><div class="ui" style="display:contents"></div><div class="sr-only" aria-live="polite"></div></div>`;
     const $ = s => root.querySelector(s), st = $('.st'), ui = $('.ui'), boar = $('.boar'), live = $('.sr-only');
     const touch = matchMedia('(pointer: coarse)').matches;
-    let foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit, hop;
+    let foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit, hop, deck;
 
     const say = (t, big) => { $('.say').hidden = !t; $('.say').textContent = t || ''; $('.say').classList.toggle('big', !!big); };
     const cat = (a, b) => { $('.cat').innerHTML = b ? `<img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat"><div class="bub">${a ? `<b>${a}</b> ` : ''}${b}</div>` : ''; $('.cat').hidden = !b; };
@@ -101,7 +108,7 @@
     // the end card is taller on phones, so bring the top back into view
     const top = () => { const y = root.getBoundingClientRect().top; if (y < 60 || y > innerHeight * .6) root.closest('.demo').scrollIntoView({ block: 'start' }); };
     function start() {
-      load(); foe = 100; robin = 100; used = []; turn = 1; round = 0; hint = 0; fixed = 0; total = 0; crits = 0; potion = true; t0 = performance.now();
+      load(); deck = [LINES[0], ...LINES.slice(1).map(l => [Math.random(), l]).sort((a, b) => a[0] - b[0]).map(l => l[1])]; foe = 100; robin = 100; used = []; turn = 1; round = 0; hint = 0; fixed = 0; total = 0; crits = 0; potion = true; t0 = performance.now();
       boar.classList.remove('down'); menu("OINK! OINK! This little piggy's gonna kick your butt!");
     }
     function menu(line) {
@@ -183,7 +190,7 @@
 
     let line; const tip = x => { const t = x[2].replace(new RegExp('^' + strip(x[1]) + ' '), ''); return t[0].toUpperCase() + t.slice(1) + '.'; };
     function enemy() {
-      line = LINES[round++ % LINES.length].map(x => Array.isArray(x) ? x : [x, x]);
+      line = deck[round++ % deck.length].map(x => Array.isArray(x) ? x : [x, x]);
       mode(); hud('Enemy'); say(''); cat('He can\'t spell.', 'Find the 4 mistakes before you press Fix it.'); const t = line.map(x => x[0]).join(' '); live.textContent = `Incoming spell. ${t} Find four mistakes.`;
       next('Fix it!', fix, `<div class="box in"><div class="tm"><span>20</span><i></i></div><div class="txt">${esc(t)}</div><div class="tag2 lbl">INCOMING SPELL</div></div>`);
     }
