@@ -20,9 +20,10 @@
     [['Im', "I'm", 'short for I am'], 'going', ['too', 'to', 'to points at what comes next'], 'bash', ["you're", 'your', 'your means it belongs to you'], 'skull', 'in', ['wit', 'with', 'with ends in th'], 'my', 'head!'],
     [['Their', 'There', 'their means it belongs to them'], 'is', 'no', 'escaping', 'me,', 'so', 'stop', ["you're", 'your', 'your means it belongs to you'], ['runing', 'running', 'double the n before ing'], ['alredy!', 'already!', 'all plus ready, with one l']]
   ];
-  const HINTS = ['Look at that honker. Something real stinky would hurt.', 'Try a word that starts with P. It stings your nose. Seven letters.', 'P, U, N, then G, E, N, T. I cannot make this easier.'];
-  const SHIELD = { 100: 'Blocked', 75: 'Chipped', 50: 'Cracked', 25: 'Breaking', 0: 'Broken' };
-  const POPS = { 1: 'Hit!', 2: 'Critical!', 3: 'Super critical!' };
+  const HINTS = [["Oh brother, I mean look at that thing's honker.", "I'm sure you can come up with something real stinky to make it hurt."], ['Fine. Here is a big one.', 'It starts with P. Seven letters. It stings your nose.'], ['Do I have to do everything?', 'P, U, N, G, E, N, T. Pungent.']];
+  const SHIELD = { 100: ['Blocked!!', '', 0], 75: ['Chipped', '', 1], 50: ['Cracked', 'mid', 2], 25: ['Breaking!!', 'low', 3], 0: ['Broken', 'low', 4] };
+  // where each letter sits on the spellbook, in Figma pixels
+  const KEYS = { Q: [676, 669], W: [741, 685], E: [799, 704], R: [856, 719], T: [912, 732], Y: [967, 752], A: [676, 757], S: [734, 770], D: [791, 784], F: [843, 794], G: [899, 813], Z: [705, 835], X: [764, 851], C: [818, 866], U: [1263, 736], I: [1307, 719], O: [1351, 705], P: [1403, 684], H: [1284, 802], J: [1345, 787], K: [1389, 768], L: [1436, 757], V: [1293, 866], B: [1349, 849], N: [1408, 830], M: [1470, 807] };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = s => s.toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/[^a-z']/g, '');
 
@@ -32,12 +33,12 @@
     for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
     return t;
   }
-  function underline(right, typed) {
+  function mark(right, typed, tag) {
     const a = right.toLowerCase(), b = typed.toLowerCase(), t = table(a, b); let i = 0, j = 0, out = '';
     while (i < a.length) {
       if (j < b.length && a[i] === b[j]) { out += esc(right[i]); i++; j++; }
       else if (j < b.length && t[i][j + 1] >= t[i + 1][j]) j++;
-      else { out += '<mark>' + esc(right[i]) + '</mark>'; i++; }
+      else { out += `<${tag}>${esc(right[i])}</${tag}>`; i++; }
     }
     return out;
   }
@@ -47,92 +48,139 @@
     return p[b.length];
   }
 
-  document.querySelectorAll('[data-battle]').forEach(root => {
-    const cat = `<img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat">`;
-    root.innerHTML = `<div class="b-stage">
-      <div class="b-boar"><img src="images/play/boar.webp" width="445" height="540" alt="Boarius, a masked boar in a red cape"></div>
-      <div class="b-turn"></div><div class="b-hp b-foe"><span>Boarius</span><i></i></div><div class="b-hp b-robin"><span>Robin</span><i></i></div>
-      <div class="b-talk"></div><div class="b-slot"></div></div><div class="b-book"></div><div class="sr" aria-live="polite"></div>`;
-    const $ = s => root.querySelector(s), book = $('.b-book'), boar = $('.b-boar'), live = $('.sr');
-    let foe, robin, used, round, hint, fixed, total, noTimer = false, clock, played = false;
+  document.querySelectorAll('[data-battle]').forEach((root, id) => {
+    root.classList.add('bt');
+    root.innerHTML = `<div class="st">
+      <div class="boar"><img src="images/play/boar.webp" width="445" height="540" alt="Boarius, a masked boar in a red cape"></div>
+      <div class="turn lbl"></div><div class="prev"><span class="lbl">Previous spells</span><p></p></div>
+      <div class="hp foe"><span class="lbl">Boarius</span><div class="bar">HP<i></i></div></div><div class="hp robin"><span class="lbl">Robin</span><div class="bar">HP<i></i></div></div>
+      <div class="say bub"></div><div class="cat"></div><div class="ui" style="display:contents"></div><div class="sr-only" aria-live="polite"></div></div>`;
+    const $ = s => root.querySelector(s), st = $('.st'), ui = $('.ui'), boar = $('.boar'), live = $('.sr-only');
+    const touch = matchMedia('(pointer: coarse)').matches;
+    let foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit;
 
-    const focus = s => { const el = $(s); if (played && el) el.focus({ preventScroll: true }); };
-    const talk = t => { $('.b-talk').textContent = t; $('.b-talk').hidden = !t; };
-    const pop = t => { $('.b-slot').innerHTML = t ? `<div class="b-pop">${t}</div>` : ''; };
+    const say = (t, big) => { $('.say').hidden = !t; $('.say').textContent = t || ''; $('.say').classList.toggle('big', !!big); };
+    const cat = (a, b) => { $('.cat').innerHTML = b ? `${a ? `<div class="bub old">${a}</div>` : ''}<div class="bub">${b}</div><img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat">` : ''; $('.cat').hidden = !b; };
     const act = c => { boar.classList.remove('hit', 'bash'); void boar.offsetWidth; boar.classList.add(c); };
+    const mode = c => { st.className = 'st ' + (c || ''); cancelAnimationFrame(raf); };
+    const focus = s => { const el = $(s); if (el) el.focus({ preventScroll: true }); };
     function hud(who) {
-      $('.b-foe i').style.setProperty('--v', foe + '%'); $('.b-robin i').style.setProperty('--v', robin + '%');
-      $('.b-turn').innerHTML = `${who}<small>${who && used.length ? 'Used ' + used.join(', ') : ''}</small>`;
+      $('.turn').textContent = `${who} Turn ${turn}`; $('.prev p').textContent = used.map(w => w[0].toUpperCase() + w.slice(1)).join(', ');
+      $('.foe i').style.setProperty('--v', foe + '%'); $('.robin i').style.setProperty('--v', robin + '%');
     }
+    const next = (t, fn, extra = '') => { ui.innerHTML = `${extra}<div class="menu next"><div><button class="b">${t}</button></div></div>`; $('.next .b').onclick = fn; focus('.next .b'); };
+
+    // the end card is taller on phones, so bring the top back into view
+    const top = () => { const y = root.getBoundingClientRect().top; if (y < 60 || y > innerHeight * .6) root.closest('.demo').scrollIntoView({ block: 'start' }); };
     function start() {
-      foe = 100; robin = 100; used = []; round = 0; hint = 0; fixed = 0; total = 0; boar.classList.remove('down');
-      talk("OINK! This little piggy's gonna kick your butt!"); pop(''); hud('Your turn');
-      cast('Boarius has a huge nose', 'Type a word for something that smells awful. Harder words hit harder.');
+      foe = 100; robin = 100; used = []; turn = 1; round = 0; hint = 0; fixed = 0; total = 0; crits = 0; potion = true; t0 = performance.now();
+      boar.classList.remove('down'); menu("OINK! OINK! This little piggy's gonna kick your butt!");
     }
-    function cast(title, text, extra = '') {
-      book.innerHTML = `<div class="b-row">${cat}<div><h3>${title}</h3>${extra}<p>${text}</p>
-        <form class="b-form"><label class="sr" for="spell-${root.id}">Your spell</label><input id="spell-${root.id}" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="your word">
-        <button class="b-btn">Cast</button><button class="b-btn alt" type="button">Ask Cheese</button></form></div></div>`;
-      $('form').onsubmit = e => { e.preventDefault(); played = true; spell($('form input').value); };
-      $('.b-btn.alt').onclick = () => { played = true; const h = HINTS[Math.min(hint++, 2)]; live.textContent = h; cast('Cheese says', h); focus('form input'); };
+    function menu(line) {
+      mode(); hud('Player'); say(line); cat();
+      ui.innerHTML = `<div class="menu"><div><img src="images/play/icon-cast.webp" alt=""><button class="b" data-a="cast">Cast</button></div><div><img src="images/play/cheese.webp" alt=""><button class="b" data-a="cheese">Cheese</button></div><div><img src="images/play/icon-item.webp" alt=""><button class="b" data-a="item">Item</button></div></div>`;
+      ui.querySelector('.menu').onclick = e => {
+        const a = e.target.dataset.a; if (a === 'cast') return spell('', 'Type something that smells awful. Harder words hit harder.');
+        if (a === 'cheese') { const h = HINTS[Math.min(hint++, 2)]; cat(...h); live.textContent = h.join(' '); }
+        if (a === 'item') { let t; if (!potion) t = 'You drank the only potion.'; else if (robin > 99) t = 'You are at full health. Save the potion.'; else { potion = false; robin = Math.min(100, robin + 30); hud('Player'); t = 'Potion down. That is 30 HP back.'; } cat('', t); live.textContent = t; }
+      };
+      focus('[data-a=cast]');
     }
-    function spell(raw) {
+
+    // ---- typing, from the keyboard or from the spellbook
+    function book(done, label, apos) {
+      submit = done;
+      const key = l => `<button tabindex="-1" data-k="${l.toLowerCase()}">${l}</button>`, half = t => `<span>${[...t].map(key).join('')}</span>`;
+      return `<div class="pad"><button class="b wide" data-k="go">${label}</button><button class="b" data-k="del">Erase</button>${apos ? `<button class="b" data-k="'" aria-label="Apostrophe">'</button>` : `<button class="b" data-k="back">Back</button>`}</div>
+        <div class="book" aria-hidden="true">${Object.entries(KEYS).map(([l, [x, y]]) => `<button tabindex="-1" data-k="${l.toLowerCase()}" ${x > 1095 ? 'class="r"' : ''} style="left:${(x - 470) / 11.3}%;top:${(y - 560) / 3.4}%">${l}</button>`).join('')}</div>
+        <div class="kb"><div>${half('QWERT')}${half('YUIOP')}</div><div>${half('ASDFG')}${half('HJKL')}</div><div>${half('ZXCVB')}<span>${[...'NM'].map(key).join('')}${apos ? `<button class="wd" data-k="'" aria-label="Apostrophe">'</button>` : ''}<button class="wd" data-k="del">Erase</button></span></div><div><span>${apos ? '<button class="wd" data-k="timer">No timer</button>' : '<button class="wd" data-k="back">Back</button>'}</span><span><button class="wd cast" data-k="go">${label}</button></span></div></div>`;
+    }
+    const press = k => {
+      if (!active) return; const el = active, a = el.selectionStart, b = el.selectionEnd, v = el.value;
+      if (k === 'del') { const s = a === b ? Math.max(0, a - 1) : a; el.value = v.slice(0, s) + v.slice(b); el.setSelectionRange(s, s); }
+      else { el.value = v.slice(0, a) + k + v.slice(b); el.setSelectionRange(a + 1, a + 1); }
+      el.dispatchEvent(new Event('input')); if (document.activeElement !== el) el.focus({ preventScroll: true });
+    };
+    st.addEventListener('pointerdown', e => { if (e.target.closest('[data-k]')) e.preventDefault(); });
+    st.addEventListener('mousedown', e => { if (e.target.closest('[data-k]')) e.preventDefault(); });
+    st.addEventListener('click', e => {
+      const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return;
+      if (k === 'go') submit(); else if (k === 'back') menu('OINK! Running away?'); else if (k === 'timer') $('.nt')?.click(); else press(k);
+    });
+    st.addEventListener('keydown', e => { const b = $(`.book [data-k="${e.key.toLowerCase().replace(/[^a-z]/g, '') || '-'}"]`); if (b && e.key.length === 1) { b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 130); } });
+    const field = `type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${touch ? 'inputmode="none"' : ''}`;
+    // the clock starts on the first letter, so reading time is free
+    function clock(sec, out) {
+      let s0 = 0; const n = $('.tm span'), bar = $('.tm i'), nt = $('.nt');
+      const show = l => { bar.style.setProperty('--v', l * 100 + '%'); n.textContent = noTimer ? '' : Math.ceil(l * sec); };
+      const tick = () => { if (!bar.isConnected || noTimer) return; const l = Math.max(0, 1 - (performance.now() - s0) / 1000 / sec); show(l); l ? raf = requestAnimationFrame(tick) : out(); };
+      const label = () => { const t = noTimer ? 'Timer on' : 'No timer'; nt.textContent = t; const m = $('.kb [data-k=timer]'); if (m) m.textContent = t; };
+      nt.onclick = () => { noTimer = !noTimer; cancelAnimationFrame(raf); label(); show(1); if (s0 && !noTimer) { s0 = performance.now(); tick(); } active?.focus({ preventScroll: true }); };
+      label(); show(1); return () => { if (!s0) { s0 = performance.now(); tick(); } };
+    }
+
+    function spell(old, msg, keep = '') {
+      mode('typing'); say(''); cat(old, msg); live.textContent = `${old} ${msg.replace(/<[^>]+>/g, '')}`;
+      const go = () => check($('.box input').value);
+      ui.innerHTML = `<div class="box spell"><div class="tm"><span></span><i></i></div><div class="txt"><label class="sr-only" for="sp${id}">Your spell</label><input id="sp${id}" ${field} maxlength="26" placeholder="Your word" value="${esc(keep)}"></div><button class="b nt"></button></div>${book(go, 'Cast')}`;
+      active = $('.box input'); const run = clock(25, () => spell('Too slow! The spell fizzled.', 'Nothing lost. Try again.'));
+      active.oninput = run; active.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; focus('.box input'); active.setSelectionRange(99, 99);
+    }
+    function check(raw) {
       const toks = raw.toLowerCase().split(/[^a-z]+/).filter(Boolean);
-      const again = (a, b, c) => { live.textContent = a + '. ' + b; cast(a, b, c); focus('form input'); };
-      if (!toks.length) return again('The spellbook is waiting', 'Type any word for something that smells awful.');
+      if (!toks.length) return spell('The spellbook is waiting.', 'Type a word for something that smells awful.');
       const hits = toks.filter(t => WORDS[t]), fresh = hits.filter(t => !used.includes(t)).sort((a, b) => WORDS[b][0] - WORDS[a][0]);
-      if (!fresh.length && hits.length) return again(`You already used ${hits[0]}`, 'You can only cast a word once per battle. Reach for a synonym.');
+      if (!fresh.length && hits.length) return spell(`You already used ${hits[0]}.`, 'One cast per word. Reach for a synonym.');
       if (!fresh.length) {
         let best = null;
         for (const t of toks) for (const w in WORDS) { const d = dist(t, w); if (t.length > 3 && d <= (w.length > 6 ? 3 : 2) && (!best || d < best.d)) best = { w, t, d }; }
-        if (best) return again('Fizzle! So close', `It means ${WORDS[best.w][1]}. Nothing lost. Try it again.`, `<div class="b-word">${underline(best.w, best.t)}</div>`);
-        return again(`${esc(toks[0])} is not stinky enough`, 'Boarius has a sensitive nose. Think rotten food, old socks, wet dog.');
+        if (best) return spell('Fizzle! So close.', `It's spelled ${mark(best.w, best.t, 'u')}. It means ${WORDS[best.w][1]}.`);
+        return spell(`${esc(toks[0])} isn't stinky enough.`, 'Think rotten food, old socks, or wet dog.');
       }
-      const w = fresh[0], tier = WORDS[w][0]; used.push(w); foe = Math.max(0, foe - tier * 20);
-      hud('Your turn'); act('hit'); pop(POPS[tier]); talk('OINK!!!');
-      live.textContent = `${w} hits for ${tier} times damage. Boarius has ${foe} HP left.`;
-      book.innerHTML = `<div class="b-row">${cat}<div><h3>${w} hits for ${tier}x damage</h3><p>It means ${WORDS[w][1]}.</p><button class="b-btn">${foe ? 'Brace for his turn' : 'Finish him'}</button></div></div>`;
-      $('.b-btn').onclick = () => { pop(''); foe ? defend() : win(); }; focus('.b-btn');
+      const w = fresh[0], tier = WORDS[w][0]; used.push(w); foe = Math.max(0, foe - tier * 20); if (tier > 1) crits++;
+      mode(); hud('Player'); act('hit'); say('OINK!!!', true); cat(`${w} does ${tier}x damage!`, `It means ${WORDS[w][1]}.`);
+      live.textContent = `${w} does ${tier} times damage. Boarius has ${foe} HP left.`;
+      next(foe ? 'Next' : 'Finish him', foe ? enemy : win, `<div class="crit"><span class="lbl">${tier > 1 ? 'CRITICAL!' : 'HIT!'}</span><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 8l10 14 18-9 1 19 21 3-10 17 13 16-19 6 1 19-19-4-9 15-13-13-17 9-4-18-20-1 9-17L8 50l18-9-3-20 20 4z" fill="none" stroke="#ffe94a" stroke-width="7" stroke-linejoin="round"/></svg></div>`);
     }
-    function defend() {
-      const line = LINES[round++ % LINES.length].map(x => Array.isArray(x) ? x : [x, x]); let t0 = 0; const LIMIT = 20000;
-      hud("Boarius's turn"); talk(line.map(x => x[0]).join(' '));
-      live.textContent = 'Boarius attacks with a broken sentence. Fix four mistakes to build your shield.';
-      book.innerHTML = `<h3>Fix it! He made 4 mistakes</h3><div class="b-time"><i></i></div>
-        <div class="b-fix">${line.map((x, i) => { const [, w, p] = x[0].match(/^(.*?)([!,.]*)$/); return `<span><input data-i="${i}" value="${esc(w)}" style="width:${Math.max(w.length, norm(x[1]).length) * .5 + .9}em" aria-label="Word ${i + 1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${p}</span>`; }).join('')}</div>
-        <div class="b-form"><button class="b-btn">Raise shield</button><label class="b-opt"><input type="checkbox" ${noTimer ? 'checked' : ''}> No timer</label></div>`;
-      const ins = [...book.querySelectorAll('.b-fix input')], bar = $('.b-time i');
-      const right = (x, el) => norm(el.value) === norm(x[1]);
-      const tick = () => { if (!root.isConnected) return; if (noTimer) { bar.style.width = '100%'; return; } const left = 1 - (performance.now() - t0) / LIMIT; bar.style.width = Math.max(0, left * 100) + '%'; left <= 0 ? block() : clock = requestAnimationFrame(tick); };
-      const go = () => { if (!t0) { t0 = performance.now(); if (!noTimer) tick(); } };
+
+    let line; const tip = x => { const t = x[2].replace(new RegExp('^' + strip(x[1]) + ' '), ''); return t[0].toUpperCase() + t.slice(1) + '.'; };
+    function enemy() {
+      line = LINES[round++ % LINES.length].map(x => Array.isArray(x) ? x : [x, x]);
+      mode(); hud('Enemy'); say(''); cat(); const t = line.map(x => x[0]).join(' '); live.textContent = `Incoming spell. ${t} Find four mistakes.`;
+      next('Fix it!', fix, `<div class="box in"><div class="tm"><span>20</span><i></i></div><div class="txt">${esc(t)}</div><div class="tag2 lbl">INCOMING SPELL</div></div>`);
+    }
+    const strip = s => s.replace(/[!,.]+$/, ''), tail = s => s.slice(strip(s).length), ok = (x, v) => norm(v) === norm(x[1]), cased = (x, v) => x[1][0] === x[1][0].toUpperCase() ? v.charAt(0).toUpperCase() + v.slice(1) : v;
+    function fix() {
+      mode('typing'); hud('Enemy'); cat(); live.textContent = 'Fix four mistakes. Tab moves between words.';
+      const go = () => block([...ui.querySelectorAll('.w input')].map(i => i.value.trim()));
+      ui.innerHTML = `<div class="box fix"><div class="tm"><span></span><i></i></div><div class="txt">${line.map((x, i) => `<span class="w"><b></b><input ${field} data-i="${i}" maxlength="14" value="${esc(strip(x[0]))}" aria-label="Word ${i + 1}"></span>${tail(x[0])}`).join(' ')}</div><div class="tag2 lbl">FIX IT!</div><button class="b nt"></button></div>${book(go, 'Block', true)}`;
+      const run = clock(20, go), ins = [...ui.querySelectorAll('.w input')];
       ins.forEach((el, i) => {
-        el.onfocus = () => el.select();
-        el.oninput = () => { played = true; go(); el.classList.toggle('ok', line[i].length > 2 && right(line[i], el)); };
-        el.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); block(); } };
+        const x = line[i], b = el.previousSibling, draw = () => { const v = el.value; b.innerHTML = x.length > 2 && ok(x, v) ? mark(cased(x, v), strip(x[0]), 'em') : esc(v) || '&nbsp;&nbsp;'; };
+        el.onfocus = () => { active = el; el.select(); }; el.oninput = () => { run(); draw(); }; el.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; draw();
       });
-      $('.b-opt input').onchange = e => { noTimer = e.target.checked; cancelAnimationFrame(clock); bar.style.width = '100%'; if (!noTimer && t0) { t0 = performance.now(); tick(); } };
-      $('.b-btn').onclick = block;
-      function block() {
-        cancelAnimationFrame(clock); played = true;
-        const bad = line.map((x, i) => ({ x, v: ins[i].value.trim(), ok: right(x, ins[i]) })), traps = bad.filter(b => b.x.length > 2), miss = bad.filter(b => !b.ok).length;
-        const shield = Math.max(0, 100 - miss * 25); robin = Math.max(0, robin - (100 - shield) * .3); fixed += traps.filter(b => b.ok).length; total += traps.length;
-        hud("Boarius's turn"); act('bash'); pop(SHIELD[shield] + '!'); talk('');
-        live.textContent = `Shield at ${shield} percent. Robin has ${Math.round(robin)} HP.`;
-        const w = s => s.replace(/[!,.]+$/, '');
-        book.innerHTML = `<h3>${miss ? 'Oops. Here is what you missed' : 'Perfect shield'}</h3><ul class="b-ans">${miss
-          ? bad.filter(b => !b.ok).map(b => `<li class="n"><s>${esc(b.v || 'blank')}</s> <b>${underline(w(b.x[1]), b.v)}</b> <span>${b.x[2] ? '(' + b.x[2] + ')' : ''}</span></li>`).join('')
-          : traps.map(b => `<li class="y"><b class="right">${esc(w(b.x[1]))}</b><span>${b.x[2]}</span></li>`).join('')}</ul><div><button class="b-btn">${robin ? 'Your turn' : 'Try again'}</button></div>`;
-        $('.b-btn').onclick = () => { pop(''); if (!robin) return start(); talk('Snort. Is that all you got?'); hud('Your turn'); cast('Hit him again', 'Pick a new word. The rarer it is, the harder it hits.'); focus('form input'); };
-        focus('.b-btn');
-      }
+      active = ins[0]; ins[0].focus({ preventScroll: true });
+    }
+    function block(vals) {
+      const r = line.map((x, i) => ({ x, v: vals[i], ok: ok(x, vals[i]) })), traps = r.filter(q => q.x.length > 2), miss = r.filter(q => !q.ok), pct = Math.max(0, 100 - miss.length * 25);
+      robin = Math.max(0, robin - (100 - pct) * .3); fixed += traps.filter(q => q.ok).length; total += traps.length;
+      const [name, cls, cracks] = SHIELD[pct], cr = ['', 'M44 14l8 10-6 8 7 9', 'M24 26l9 5-3 8 8 6', 'M70 20l-7 9 6 6-5 9', 'M56 8l4 9'].slice(1, cracks + 1).map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="2.5"/>`).join('');
+      mode('end'); hud('Enemy'); act('bash'); say('');
+      const good = r.map(q => (q.x.length > 2 ? mark(strip(q.x[1]), strip(q.x[0]), 'em') : esc(strip(q.x[0]))) + tail(q.x[1])).join(' '), mine = r.map(q => (q.ok ? (q.x.length > 2 ? mark(cased(q.x, q.v), strip(q.x[0]), 'em') : esc(q.v)) : `<s>${esc(q.v || '___')}</s>`) + tail(q.x[1])).join(' ');
+      const why = (miss[0] || traps[0]).x; cat(miss.length ? `You missed ${miss.length}.` : 'Huh. You got them all.', why[2] ? `<u>${esc(strip(why[1]))}</u><br>${tip(why)}` : 'That word was fine before you touched it.');
+      live.textContent = `${name}. Shield at ${pct} percent. Robin has ${Math.round(robin)} HP.`;
+      const box = (c, t, l) => `<div class="box ${c}"><div class="txt">${t}</div><div class="tag2 lbl">${l}</div></div>`;
+      next(robin ? 'Your turn' : 'Try again', () => { if (!robin) return start(); turn++; menu('Snort. Is that all you got?'); }, `<div class="shout lbl">${miss.length ? 'OOPS!!' : 'BLOCKED!!'}</div><div class="oops2">${box('good', good, 'CORRECT ANSWER')}${miss.length ? box('bad', mine, 'YOUR ANSWER') : ''}</div>
+        <div class="sh ${cls}"><svg viewBox="0 0 100 52" aria-hidden="true"><path d="M4 50a46 46 0 0192 0z" fill="#7fb7a8" stroke="#76c6ff" stroke-width="3"/>${cr}</svg><b>${name}</b>${pct}%</div>`);
     }
     function win() {
-      boar.classList.add('down'); talk("OINK! You... you seasoned me! I guess I'm bacon..."); pop('Victory!'); hud('');
-      live.textContent = 'Victory. You beat Boarius.';
-      book.innerHTML = `<div class="b-row">${cat}<div><h3>Not terrible. Don't let it go to your head</h3><p>${total ? `You fixed ${fixed} of ${total} mistakes. ` : ''}New in your spellbook</p>
-        <ul class="b-ans">${used.map(w => `<li class="y"><b class="right">${w}</b><span>${WORDS[w][1]}</span></li>`).join('')}</ul><button class="b-btn">Play again</button></div></div>`;
-      $('.b-btn').onclick = () => { start(); focus('form input'); }; focus('.b-btn');
+      const s = Math.round((performance.now() - t0) / 1000), acc = total ? Math.round(fixed / total * 100) : 100;
+      mode('end2'); hud('Player'); boar.classList.add('down'); say(''); cat(); live.textContent = 'Victory! You beat Boarius.';
+      const rw = (i, a, b, c = '') => `<div class="rw ${c}"><img src="images/play/${i}.webp" alt=""><span><b>${a}</b>${b}</span></div>`;
+      ui.innerHTML = `<div class="vic"><h4>VICTORY!</h4><div class="vc"><div><h5>Words learned</h5>${used.slice(-3).map(w => `<div class="wd"><b>${w[0].toUpperCase() + w.slice(1)}</b><span>${WORDS[w][1]}</span></div>`).join('')}<hr><h5>Battle stats</h5><dl><dt>Mistakes fixed</dt><dd>${fixed} / ${total}</dd><dt>Accuracy</dt><dd>${acc}%</dd><dt>Critical</dt><dd>${crits}</dd><dt>Time</dt><dd>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</dd></dl><hr><div class="xp"><span>Robin Lv 21 to 22</span><b>+120 XP, level up!</b></div><div class="xpb"><i></i></div></div>
+        <div><h5>Rewards</h5>${rw('icon-truffle', 'Smelly truffle', 'Item drop')}${rw('icon-page', 'Page 3 of ??? recovered', 'The dictionary grows')}${rw('icon-ency', 'Boarius added', 'Spellacon encyclopedia')}${rw('cheese', 'Cheese', '&ldquo;Not terrible. Don&rsquo;t let it go to your head.&rdquo;', 'ch')}</div></div><button class="again">Play again</button></div>`;
+      $('.again').onclick = () => { start(); top(); }; focus('.again'); top();
     }
-    start();
+    root.addEventListener('demo:start', start);
   });
 })();
