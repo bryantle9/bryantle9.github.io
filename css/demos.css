@@ -191,3 +191,4 @@
 @media (max-width: 480px) { .demo.on .stage { padding: 20px 0 24px; } }
 @container (max-width: 400px) { .ph .top, .ph .key { font-size: 11px; } .ph .key { gap: 4px; } .ph .key > span { gap: 3px; } .ph .key .bg { width: 15px; height: 15px; font-size: 7px; } .ph .key .leaf { width: 14px; } }
 .ph .sc:lang(ja) .rt.one .ds, .ph .sc:lang(zh) .rt.one .ds { word-break: break-all; }
+@media (max-width: 1179px) { .cs-body .demo { scroll-margin-top: 156px; } }
