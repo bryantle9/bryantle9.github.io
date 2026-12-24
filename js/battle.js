@@ -59,6 +59,8 @@
   const SAFE = new Set('rapper rappers fagin kooning panties twinks mofos tortured torture tortures torturer torturers torturing spicing spicer niger eros bonner pollack shiite shiites cummings hells buggers woop woops whoppers whoopin koons shavers pricking cocked cocking asser chaves jaap bulle spiker spikers puddin diddley pricy sniggering snigger tossers boonies riggers hajji eero jigging helly swallower niggardly cockfighting'.split(' '));
   // where each letter sits on the spellbook, in Figma pixels
   const KEYS = { Q: [676, 669], W: [741, 685], E: [799, 704], R: [856, 719], T: [912, 732], Y: [967, 752], A: [676, 757], S: [734, 770], D: [791, 784], F: [843, 794], G: [899, 813], Z: [705, 835], X: [764, 851], C: [818, 866], U: [1263, 736], I: [1307, 719], O: [1351, 705], P: [1403, 684], H: [1284, 802], J: [1345, 787], K: [1389, 768], L: [1436, 757], V: [1293, 866], B: [1349, 849], N: [1408, 830], M: [1470, 807] };
+  // the delete key, shaped like the one on a phone keyboard
+  const DEL = '<svg class="del" viewBox="0 0 30 22" aria-hidden="true"><path d="M10 2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H10L2 11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 7l8 8M22 7l-8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = s => s.toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/[^a-z']/g, '');
 
@@ -128,9 +130,9 @@
     function book(done, label, apos) {
       submit = done;
       const key = l => `<button tabindex="-1" data-k="${l.toLowerCase()}">${l}</button>`, half = t => `<span>${[...t].map(key).join('')}</span>`;
-      return `<div class="pad"><button class="b wide" data-k="go">${label}</button>${apos ? `<button class="b" data-k="prev" aria-label="Previous word">&larr;</button><button class="b" data-k="nxt" aria-label="Next word">&rarr;</button>` : ''}<button class="b" data-k="del">Erase</button>${apos ? `<button class="b" data-k="'" aria-label="Apostrophe">'</button>` : `<button class="b" data-k="back">Back</button>`}<button class="b sp" data-k="space">Space</button></div>
+      return `<div class="pad"><button class="b wide" data-k="go">${label}</button>${apos ? `<button class="b" data-k="prev" aria-label="Previous word">&larr;</button><button class="b" data-k="nxt" aria-label="Next word">&rarr;</button>` : ''}<button class="b" data-k="del" aria-label="Delete">${DEL}</button>${apos ? `<button class="b" data-k="'" aria-label="Apostrophe">'</button>` : `<button class="b" data-k="back">Back</button>`}<button class="b sp" data-k="space">Space</button></div>
         <div class="book" aria-hidden="true">${Object.entries(KEYS).map(([l, [x, y]]) => `<button tabindex="-1" data-k="${l.toLowerCase()}" ${x > 1095 ? 'class="r"' : ''} style="left:${(x - 470) / 11.3}%;top:${(y - 560) / 3.4}%">${l}</button>`).join('')}</div>
-        <div class="kb"><div>${half('QWERT')}${half('YUIOP')}</div><div>${half('ASDFG')}${half('HJKL')}</div><div>${half('ZXCVB')}<span>${[...'NM'].map(key).join('')}${apos ? `<button class="wd" data-k="'" aria-label="Apostrophe">'</button>` : ''}<button class="wd" data-k="del">Erase</button></span></div><div class="last">${apos ? '<button class="wd" data-k="timer">No timer</button><button class="wd ar" data-k="prev" aria-label="Previous word">&larr;</button>' : '<button class="wd" data-k="back">Back</button>'}<button class="wd sp" data-k="space">Space</button>${apos ? '<button class="wd ar" data-k="nxt" aria-label="Next word">&rarr;</button>' : ''}<button class="wd cast" data-k="go">${label}</button></div></div>`;
+        <div class="kb"><div>${half('QWERT')}${half('YUIOP')}</div><div>${half('ASDFG')}${half('HJKL')}</div><div>${half('ZXCVB')}<span>${[...'NM'].map(key).join('')}${apos ? `<button class="wd" data-k="'" aria-label="Apostrophe">'</button>` : ''}<button class="wd" data-k="del" aria-label="Delete">${DEL}</button></span></div><div class="last">${apos ? '<button class="wd" data-k="timer">No timer</button><button class="wd ar" data-k="prev" aria-label="Previous word">&larr;</button>' : '<button class="wd" data-k="back">Back</button>'}<button class="wd sp" data-k="space">Space</button>${apos ? '<button class="wd ar" data-k="nxt" aria-label="Next word">&rarr;</button>' : ''}<button class="wd cast" data-k="go">${label}</button></div></div>`;
     }
     const press = k => {
       if (!active) return; const el = active, a = el.selectionStart, b = el.selectionEnd, v = el.value;
@@ -138,10 +140,17 @@
       else { el.value = v.slice(0, a) + k + v.slice(b); el.setSelectionRange(a + 1, a + 1); }
       el.dispatchEvent(new Event('input')); if (document.activeElement !== el) el.focus({ preventScroll: true });
     };
-    st.addEventListener('pointerdown', e => { if (e.target.closest('[data-k]')) e.preventDefault(); });
+    // hold delete to keep deleting
+    let held = 0, wait, rep; const letGo = () => { clearTimeout(wait); clearInterval(rep); };
+    st.addEventListener('pointerdown', e => {
+      const b = e.target.closest('[data-k]'); if (!b) return; e.preventDefault(); letGo(); held = 0;
+      if (b.dataset.k === 'del') wait = setTimeout(() => { rep = setInterval(() => { if (!b.isConnected || !active?.value) return letGo(); held = 1; press('del'); }, 90); }, 400);
+    });
+    ['pointerup', 'pointercancel', 'blur'].forEach(n => window.addEventListener(n, letGo));
+    st.addEventListener('contextmenu', e => { if (e.target.closest('[data-k]')) e.preventDefault(); });
     st.addEventListener('mousedown', e => { if (e.target.closest('[data-k]')) e.preventDefault(); });
     st.addEventListener('click', e => {
-      const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return;
+      const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; if (k === 'del' && held) { held = 0; return; }
       if (k === 'go') submit(); else if (k === 'prev' || k === 'nxt') hop(k === 'nxt' ? 1 : -1); else if (k === 'space') { if ($('.w')) hop(1); else press(' '); } else if (k === 'back') menu('OINK! Running away?'); else if (k === 'timer') $('.nt')?.click(); else press(k);
     });
     st.addEventListener('keydown', e => { const b = $(`.book [data-k="${e.key.toLowerCase().replace(/[^a-z]/g, '') || '-'}"]`); if (b && e.key.length === 1) { b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 130); } });

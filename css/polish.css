@@ -66,3 +66,7 @@ html:has(dialog.lb[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @media (max-height: 780px) { @container (max-width: 699px) {
   .bt .st:not(.end2) { height: 634px; } .bt .boar { top: 104px; width: 122px; } .bt .say { top: 122px; } .bt .cat { top: 246px; } .bt .box { top: 326px; } .bt .box.spell { top: 330px; } .bt .box.in { top: 336px; } .bt .oops2 { top: 322px; } .bt .shout, .bt .crit { top: 140px; } .bt .kb { top: 434px; }
 } }
+
+/* delete key */
+.bt .del { display: block; height: 1em; width: auto; margin: 0 auto; pointer-events: none; } .bt .b .del { height: .86em; } .bt .kb .wd .del { height: 20px; } .bt .kb button { -webkit-touch-callout: none; }
+@container (max-width: 699px) { .bt .kb .last [data-k=timer] { flex: 2.2 1 0; } .bt .kb .last .sp { flex: 2.6 1 0; } }
