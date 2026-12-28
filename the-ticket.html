@@ -206,7 +206,7 @@
   }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
-<link rel="stylesheet" href="css/demos.css?v=3">
+<link rel="stylesheet" href="css/demos.css?v=4">
 <link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
@@ -238,12 +238,12 @@
   </section>
 
   <div class="cs-layout">
-  <div class="cs-toc" role="navigation" aria-label="On this page"><p class="lbl">On this page</p><ol><li><a href="#overview">Short version</a></li><li><a href="#play">Play it</a></li><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#the-product">The product</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#the-flow">The flow</a></li><li><a href="#before-and-after">Before and after</a></li><li><a href="#first-test">First test</a></li><li><a href="#a-problem-im-still-solving">Still solving</a></li><li><a href="#outcome">Outcome</a></li></ol></div>
+  <div class="cs-toc" role="navigation" aria-label="On this page"><p class="lbl">On this page</p><ol><li><a href="#overview">Short version</a></li><li><a href="#play">Play it</a></li><li><a href="#problem">The problem</a></li><li><a href="#research">Research</a></li><li><a href="#the-product">The product</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#the-flow">The flow</a></li><li><a href="#before-and-after">Before and after</a></li><li><a href="#first-test">Testing</a></li><li><a href="#a-problem-im-still-solving">Still solving</a></li><li><a href="#outcome">Outcome</a></li></ol></div>
   <div class="cs-content">
 
   <section class="cs-sec" id="overview">
     <header><h2>The short version</h2></header>
-    <div class="cs-body"><dl class="short"><div><dt>Problem</dt><dd>Guests order on a paper sheet in English. Dishes look alike, numbers get misread, and the wrong food reaches the table.</dd></div><div><dt>Why now</dt><dd>The 2026 World Cup filled Seattle with fans from all over the world. A lot of them needed pictures to know what they were ordering.</dd></div><div><dt>What I did</dt><dd>I did all of it, from research on my own shifts to five screens in Figma and the playable version below.</dd></div><div><dt>Outcome</dt><dd>A finished concept. One friend has tested it so far, but no real guests. I don&rsquo;t have numbers on wrong orders, so I share what I learned and what I&rsquo;d measure.</dd></div></dl></div>
+    <div class="cs-body"><dl class="short"><div><dt>Problem</dt><dd>Guests order on a paper sheet in English. Dishes look alike, numbers get misread, and the wrong food reaches the table.</dd></div><div><dt>Why now</dt><dd>The 2026 World Cup filled Seattle with fans from all over the world. A lot of them needed pictures to know what they were ordering.</dd></div><div><dt>What I did</dt><dd>I did all of it, from research on my own shifts to five screens in Figma and the playable version below.</dd></div><div><dt>Outcome</dt><dd>A finished concept. Two friends have tested it so far, but no real guests. I don&rsquo;t have numbers on wrong orders, so I share what I learned and what I&rsquo;d measure.</dd></div></dl></div>
   </section>
 
   <section class="cs-sec full" id="play">
@@ -320,14 +320,16 @@
         <div class="cs-card"><span class="k">02</span><h3>The key sits by the dishes</h3><p>Guests see what each badge means right above the food that uses it.</p></div>
         <div class="cs-card"><span class="k">03</span><h3>One left edge</h3><p>Every dish name starts at the same spot now, and the tabs are taller and easier to tap.</p></div>
       </div>
-      <p>A friend tested the new version next and found something I missed.</p>
+      <p>Two friends tested the new version next and found more to fix.</p>
     </div>
   </section>
 
   <section class="cs-sec" id="first-test">
-    <header><h2>First test</h2></header>
+    <header><h2>Testing with friends</h2></header>
     <div class="cs-body">
-      <p class="cs-lead">A friend ordered from the playable version and got confused when the top of the menu disappeared.</p>
+      <p class="cs-lead">Two friends ordered from the playable version, and each of them found problems I had missed.</p>
+      <h3>The menu changed on them</h3>
+      <p>My first friend got confused when the top of the menu disappeared.</p>
       <p>Appetizers showed the guest&rsquo;s name, table, and badge key. When my friend tapped another category, all of that went away and a back arrow took its place. I had only cleaned up Appetizers, so the other screens didn&rsquo;t match it.</p>
       <div class="cs-flow" style="grid-template-columns: repeat(2, 1fr)"><img loading="lazy" decoding="async" src="images/the-ticket/3-wontons-before.webp" width="981" height="1920" alt="Before. Wontons screen with a back arrow and logo, and no guest details or badge key"><img loading="lazy" decoding="async" src="images/the-ticket/3-wontons.webp?v=2" width="981" height="1920" alt="After. Wontons screen with the same guest details, tabs, and badge key as Appetizers"></div>
       <p class="cs-cap"><b>Wontons before the test, then after.</b> I made these changes in code with Claude.</p>
@@ -336,7 +338,15 @@
         <div class="cs-card"><span class="k">02</span><h3>A limit that explains itself</h3><p>My friend tried to buy 67 cucumber salads and the plus button just stopped at 9. Now the menu says to ask your server for more.</p></div>
         <div class="cs-card"><span class="k">03</span><h3>Faded categories</h3><p>They tapped Xiao Long Bao and found nothing there. The categories this demo leaves out are faded now.</p></div>
       </div>
-      <p>That&rsquo;s one person. More friends are testing it next.</p>
+      <h3>They lost track of their order</h3>
+      <p>My second friend picked the cucumber salad and the spicy pork wontons, partly because both were marked as favorites. After they submitted, they went back to add more and had no way to check what they had already ordered. They also wanted to zoom in on the photos to see what was in each dish, and they couldn&rsquo;t.</p>
+      <div class="cs-flow" style="grid-template-columns: repeat(2, 1fr)"><img loading="lazy" decoding="async" src="images/the-ticket/test-second-round.webp" width="981" height="1920" alt="Review screen with new dishes under Adding now and earlier dishes under Already ordered"><img loading="lazy" decoding="async" src="images/the-ticket/test-photo-zoom.webp" width="981" height="1920" alt="Wontons menu with a large photo of the spicy pork wontons open over it"></div>
+      <p class="cs-cap"><b>A second round on the left, an open photo on the right.</b> These are screens from the playable version. I made them in code with Claude.</p>
+      <div class="cs-cards" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+        <div class="cs-card"><span class="k">01</span><h3>New and already ordered</h3><p>The review screen splits what you&rsquo;re adding from what you already sent. The menu marks those dishes too.</p></div>
+        <div class="cs-card"><span class="k">02</span><h3>Bigger photos</h3><p>Tap any photo to see the dish up close with its price and description.</p></div>
+      </div>
+      <p>Both testers are my friends, so I still want to watch real guests use it.</p>
     </div>
   </section>
 
@@ -360,7 +370,7 @@
     <header><h2>The outcome</h2></header>
     <div class="cs-body"><p class="cs-lead">I finished the design, but no real guests have used it yet, so I can&rsquo;t say it cuts down on wrong orders.</p><p>The number I&rsquo;d track is how often the wrong dish reaches a table, on paper compared to the phone.</p>
       <div class="cs-two">
-        <div class="cs-card"><h3>Next steps</h3><ul><li>Test the flow with coworkers and a few guests, and see where they hesitate.</li><li>Compare how often orders go wrong on paper vs digital.</li><li>Let guests add items mid meal without starting over.</li></ul></div>
+        <div class="cs-card"><h3>Next steps</h3><ul><li>Test the flow with coworkers and a few guests, and see where they hesitate.</li><li>Compare how often orders go wrong on paper vs digital.</li><li>Let guests ask for changes to a dish, like no chili oil.</li></ul></div>
         <div class="cs-card"><h3>What I learned</h3><ul><li>I see this problem every shift, so I already knew where orders go wrong before I opened Figma.</li><li>One line like "No broth" is enough to tell two dishes apart.</li><li>I kept the server in the process because they catch mistakes a phone can&rsquo;t.</li></ul></div>
       </div>
     </div>
@@ -432,7 +442,7 @@
   setNavH();
 })();
 </script>
-<script src="js/order.js?v=3"></script>
+<script src="js/order.js?v=4"></script>
 <script src="js/demo.js"></script>
 </body>
 </html>
