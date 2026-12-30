@@ -94,7 +94,7 @@
       <div class="say bub"></div><div class="cat"></div><div class="ui" style="display:contents"></div><div class="sr-only" aria-live="polite"></div></div>`;
     const $ = s => root.querySelector(s), st = $('.st'), ui = $('.ui'), boar = $('.boar'), live = $('.sr-only');
     const touch = matchMedia('(pointer: coarse)').matches;
-    let met = false, foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit, hop, deck;
+    let met = false, stunk = false, foe, robin, used, turn, round, hint, fixed, total, crits, potion, t0, noTimer = false, raf, active, submit, hop, deck;
 
     const say = (t, big) => { $('.say').hidden = !t; $('.say').textContent = t || ''; $('.say').classList.toggle('big', !!big); };
     const cat = (a, b) => { $('.cat').innerHTML = b ? `<img src="images/play/cheese.webp" width="176" height="118" alt="Cheese the cat"><div class="bub"><span class="nm2 lbl">Cheese</span>${a ? `<b>${a}</b> ` : ''}${b}</div>` : ''; $('.cat').hidden = !b; };
@@ -118,7 +118,7 @@
       met = true; mode('intro'); hud('Player'); say(''); const hi = ["The name's Cheese.", 'I know what hurts this guy, so read my hints before you cast.']; cat(...hi); live.textContent = hi.join(' '); next('Got it', go);
     }
     function menu(line) {
-      mode(); hud('Player'); say(line); cat('', turn === 1 ? "Press Cast and spell any word to attack. Press Cheese if you get stuck." : 'Your turn. Try a rarer word this time.');
+      mode(); hud('Player'); say(line); cat('', turn === 1 ? "Press Cast and spell any word to attack. Press Cheese if you get stuck." : stunk ? 'Yes! He hates that smell. Got a rarer one?' : 'Nice word, but he hates bad smells. Try a stinky one.'); // a tester thought rare words were his weakness
       ui.innerHTML = `<div class="menu"><div><img src="images/play/icon-cast.webp" alt=""><button class="b" data-a="cast">Cast</button></div><div><img src="images/play/cheese.webp" alt=""><button class="b" data-a="cheese">Cheese</button></div><div><img src="images/play/icon-item.webp" alt=""><button class="b" data-a="item">Item</button></div></div>`;
       ui.querySelector('.menu').onclick = e => {
         const a = e.target.dataset.a; if (a === 'cast') return spell('', 'Spell any word you want. Rare words hit harder, and stinky ones do double.');
@@ -188,7 +188,7 @@
         if (best) return spell('Fizzle! So close.', `It's spelled ${mark(best.w, t, 'u')}. It means ${look(best.w)[2]}.`);
         return spell('Fizzle!', "That one isn't in my dictionary. Try another word.");
       }
-      const w = fresh[0], [tier, stinky, means] = look(w), dmg = power(w), W = w[0].toUpperCase() + w.slice(1); used.push(w); foe = Math.max(0, foe - dmg); if (stinky) crits++;
+      const w = fresh[0], [tier, stinky, means] = look(w), dmg = power(w), W = w[0].toUpperCase() + w.slice(1); used.push(w); foe = Math.max(0, foe - dmg); stunk = !!stinky; if (stinky) crits++;
       mode(); hud('Player'); act('hit'); say('OINK!!!', true); cat(`${W} does ${tier}x damage${stinky ? ', doubled for the stink' : ''}!`, `It means ${means}.`);
       live.textContent = `${W} hits for ${dmg}. It means ${means}. Boarius has ${foe} HP left.`;
       next(foe ? 'Next' : 'Finish him', foe ? enemy : win, `<div class="crit"><span class="lbl">${stinky ? 'CRITICAL!' : 'HIT!'}</span><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 8l10 14 18-9 1 19 21 3-10 17 13 16-19 6 1 19-19-4-9 15-13-13-17 9-4-18-20-1 9-17L8 50l18-9-3-20 20 4z" fill="none" stroke="#ffe94a" stroke-width="7" stroke-linejoin="round"/></svg></div>`);
